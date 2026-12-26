@@ -1,6 +1,78 @@
 # VAIDH Agentic AI — Mehta & Rao Legal Assistant
 
-Integrated agentic application for legal matter organization, evolving memory, autonomous legal investigation, proactive workflow execution, and automated evaluation/self-improvement.
+Integrated multi-module agentic AI system for legal matter organization, evolving memory, autonomous legal investigation, proactive workflow execution, and automated evaluation/self-improvement.
+
+## Submission Quick Links
+
+| Deliverable | Direct Link |
+| :--- | :--- |
+| **Demo Video (6m 30s, 1080p)** | [submission/2_vaidh_demo_video.mp4](submission/2_vaidh_demo_video.mp4) ([Download Raw](https://github.com/tthejaswini/vaidh-agentic-ai-assignment/raw/main/submission/2_vaidh_demo_video.mp4)) |
+| **Handwritten Report (17-page PDF)** | [submission/3_handwritten_report.pdf](submission/3_handwritten_report.pdf) |
+| **Code & Results Archive (`.zip`)** | [Download `main.zip`](https://github.com/tthejaswini/vaidh-agentic-ai-assignment/archive/refs/heads/main.zip) |
+| **Consolidated Results (`CSV`)** | [runs/results.csv](runs/results.csv) |
+| **Gradio App Entrypoint** | [ui/app.py](ui/app.py) |
+| **CLI Benchmark Adapter** | [adapter/agent.py](adapter/agent.py) |
+
+---
+
+## Agentic App Flow & Architecture
+
+Both the **6-tab Gradio UI** (`ui/app.py`) and the **CLI benchmark adapter** (`adapter/agent.py`) execute through the same core runtime (`src/vaidh/core/`) with isolated per-case / per-session sandbox state.
+
+```mermaid
+flowchart TD
+    User["User / Benchmark Harness (CLI or Gradio UI)"] --> Gate["Permission & Role Gate\n(story/characters.json: matter + visibility)"]
+    Gate --> Core["Shared Core Runner (src/vaidh/core/)"]
+
+    Core --> Orch["Task 1: DAG Orchestrator\n(single / static / sequential / parallel+adaptive)"]
+    Orch --> Tools["NLP & Retrieval Tools\n(8 NLP units + BGE-M3 NumPy / BM25 fallback)"]
+    Orch --> Mem["Task 2: Evolving Memory\n(qualification-preserving, supersession, lesson gate)"]
+    Orch --> Inv["Task 3: Investigation Engine\n(S1-S4 + verifier + contradiction reopen)"]
+    Orch --> WF["Task 4: Proactive Workflow\n(observation windows, approvals, fault/restart)"]
+
+    Tools --> State["Atomic StateStore (src/vaidh/state.py)\n(idempotency ledger + stale-approval guard)"]
+    Mem --> State
+    Inv --> State
+    WF --> State
+
+    State --> Eval["Task 5: Evaluation & Self-Improvement\n(deterministic checks, 3-way evaluator, prompt optimiser)"]
+```
+
+### How It Was Built (5-Layer Design)
+
+1. **Permissioned Tools & Dual-Profile Retrieval (`src/vaidh/tools/`)**:
+   - Enforces role, matter, and visibility boundaries (`nisha`, `arjun`, `meera`, `kavya`, `dev`, `farah`) from `story/characters.json` before any document or memory is read.
+   - Wraps 8 independent NLP units and runs cosine-similarity search over saved 1,024-dim `BAAI/bge-m3` vectors (`rag/plain/` and `rag/metadata/`), with Okapi BM25 fallback (`bm25_fallback`) when local encoder weights are absent.
+2. **DAG Orchestration & Adaptive Replanning (`src/vaidh/orchestrator/`)**:
+   - Compares 4 execution modes (`single_agent`, `static_pipeline`, `plan_sequential`, `plan_parallel_adaptive`), scheduling independent DAG branches in parallel and replanning mid-run when tool outputs or contradictions change dependencies.
+3. **Evolving Memory with Supersession & Lesson Gate (`src/vaidh/memory/`)**:
+   - Compares 4 memory strategies (`recent_only`, `summary`, `retrieval`, `proposed`), preserving legal qualifications during compression, cleanly superseding/deleting outdated facts, and gating cross-case lessons to prevent pollution.
+4. **Autonomous Investigation & Contradiction Reopen (`src/vaidh/investigation/`)**:
+   - Implements `S1`–`S4` (`S1_retrieve_then_answer` through `S4_adversarial_reopen`), pairing claim extraction with an independent verifier that re-opens investigation when newer evidence (e.g., meeting notes or `response_v2`) contradicts earlier findings.
+5. **Proactive Workflows, Atomic State & Crash Recovery (`src/vaidh/state.py`, `src/vaidh/workflow/`)**:
+   - Persists sandbox state atomically via `StateStore` with an idempotency ledger, exact approval binding (`S05`/`S07`), a generic code-level stale-approval guard, fault injection (`fail_before_commit_once`, `commit_then_timeout_once`), and external `event_cursor.json` tracking so killed worker subprocesses resume without duplicate writes.
+6. **Evaluation Isolation & Prompt Optimiser (`evaluate/`)**:
+   - Strictly isolates `common/expected.json` and `research/reference_evidence.json` inside `evaluate/` and `common/check.py` (never read by agent, tool, or memory code). Includes attribution, 3-way evaluator comparison, and rollback-guarded prompt optimisation.
+
+---
+
+## Repository Structure
+
+```text
+.
+├── submission/                  # Final video (2_vaidh_demo_video.mp4) & handwritten report (3_handwritten_report.pdf)
+├── src/vaidh/                   # Core agentic runtime (core, tools, state, memory, orchestrator, investigation, workflow)
+├── ui/                          # 6-tab Gradio UI sharing src/vaidh/ core with isolated session state
+├── adapter/                     # CLI adapters (agent.py, baseline.py) for common/check.py
+├── evaluate/                    # Task 1–5 evaluators, stress scoring, prompt optimiser, and consolidate.py
+├── runs/                        # Raw & consolidated benchmark traces, CSVs, and summaries
+├── VAIDH_Agentic_AI_Data_230/   # Benchmark dataset, RAG embeddings, story scenario, and common/check.py
+├── package_zip.py               # Reproducible submission zip builder & secret scanner
+├── requirements.txt             # Python dependencies
+└── .env.example                 # Environment variable template (GEMINI_API_KEY, GROQ_API_KEY)
+```
+
+---
 
 ## Setup
 
