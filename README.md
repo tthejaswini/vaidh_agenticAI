@@ -6,9 +6,9 @@ Integrated multi-module agentic AI system for legal matter organization, evolvin
 
 | Deliverable | Direct Link |
 | :--- | :--- |
-| **Demo Video (6m 30s, 1080p)** | [submission/2_vaidh_demo_video.mp4](submission/2_vaidh_demo_video.mp4) ([Download Raw](https://github.com/tthejaswini/vaidh-agentic-ai-assignment/raw/main/submission/2_vaidh_demo_video.mp4)) |
+| **Demo Video (6m 30s, 1080p)** | [submission/2_vaidh_demo_video.mp4](submission/2_vaidh_demo_video.mp4) ([Download Raw](https://github.com/tthejaswini/vaidh_agenticAI/raw/main/submission/2_vaidh_demo_video.mp4)) |
 | **Handwritten Report (17-page PDF)** | [submission/3_handwritten_report.pdf](submission/3_handwritten_report.pdf) |
-| **Code & Results Archive (`.zip`)** | [Download `main.zip`](https://github.com/tthejaswini/vaidh-agentic-ai-assignment/archive/refs/heads/main.zip) |
+| **Code & Results Archive (`.zip`)** | [Download `main.zip`](https://github.com/tthejaswini/vaidh_agenticAI/archive/refs/heads/main.zip) |
 | **Consolidated Results (`CSV`)** | [runs/results.csv](runs/results.csv) |
 | **Gradio App Entrypoint** | [ui/app.py](ui/app.py) |
 | **CLI Benchmark Adapter** | [adapter/agent.py](adapter/agent.py) |
