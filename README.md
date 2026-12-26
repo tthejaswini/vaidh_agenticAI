@@ -1,4 +1,4 @@
-# VAIDH Agentic AI — Mehta & Rao Legal Assistant
+# VAIDH Agentic AI — Legal Assistant
 
 Integrated multi-module agentic AI system for legal matter organization, evolving memory, autonomous legal investigation, proactive workflow execution, and automated evaluation/self-improvement.
 
