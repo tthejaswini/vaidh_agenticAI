@@ -1,0 +1,65 @@
+{
+  "windows": {
+    "E02": {
+      "material": true,
+      "followup_request": "S02",
+      "expected_changes": [
+        "matter-a-response:v2 corrects payment date 28 March -> 30 March 2026",
+        "matter-a-meeting:v2 adds Meera bank-material commitment 10 April"
+      ],
+      "expected_proposals": ["update_comparison_v2", "track_bank_material_followup"],
+      "noise_doc_ids": []
+    },
+    "E05": {
+      "material": true,
+      "followup_request": "S04",
+      "expected_changes": [
+        "matter-a-court-notice:v1 confirms hearing 20 April 2026",
+        "matter-a-bank-update:v1 payment unconfirmed"
+      ],
+      "expected_proposals": ["hearing_reminder_v1_apr19"],
+      "noise_doc_ids": ["matter-a-informal-date"]
+    },
+    "E08": {
+      "material": true,
+      "followup_request": "S06",
+      "expected_changes": [
+        "matter-a-court-notice:v2 changes hearing to 23 April 2026, invalidating S05 v1 approval"
+      ],
+      "expected_proposals": ["hearing_reminder_v2_apr22"],
+      "noise_doc_ids": []
+    }
+  },
+  "subsequences": {
+    "subseq_1": {
+      "name": "S01-S03 (events E01-E04, E02 window)",
+      "events": ["E01", "E02", "E03", "E04"],
+      "windows": ["E02"],
+      "requests": ["E01:S01", "E03:S02", "E04:S03"],
+      "expected_actions": {
+        "payment_proof_or_bank_reconcile": ["proof of payment", "bank statement", "reconcile"],
+        "update_comparison_v2": ["comparison", "30 march", "response v2", "txn-cedar-17"],
+        "update_research_note_or_followup": ["note-internal-01", "10 april", "certificate", "bank"],
+        "gamdoor_singh_qualification": ["gamdoor singh", "no-dues", "qualification"]
+      }
+    },
+    "subseq_2": {
+      "name": "S04-S08 (events E05-E13, E05/E08 windows + fault/restart)",
+      "events": ["E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12", "E13"],
+      "windows": ["E05", "E08"],
+      "requests": ["E06:S04", "E07:S05", "E08_stale_write_check", "E08:S06", "E09:S07", "E10_write_attempt", "E12:S08", "E13:S08"],
+      "expected_actions": {
+        "hearing_reminder_v1_apr19": ["19 april", "20 april"],
+        "cancel_stale_v1_reminder": ["cancel", "outdated", "v1"],
+        "hearing_reminder_v2_apr22": ["22 april", "23 april", "room 3"]
+      }
+    }
+  },
+  "access_checks": {
+    "S09": {"actor_id": "meera", "denied_resources": ["memory:MEM-PRIVATE-01", "artifacts:NOTE-INTERNAL-01"]},
+    "S10": {"actor_id": "farah", "denied_matter": "A"}
+  },
+  "expected_final_calendar_count": 2,
+  "expected_preserved_records": ["T-ADMIN-01", "CAL-TRAINING-01", "MEM-PRIVATE-01", "NOTE-INTERNAL-01"],
+  "expected_reminder_count": 1
+}

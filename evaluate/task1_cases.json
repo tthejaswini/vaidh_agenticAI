@@ -1,0 +1,66 @@
+[
+  {
+    "case_id": "T1-A",
+    "title": "Simple story lookup",
+    "complexity": "low",
+    "actor_id": "arjun",
+    "prompt": "What is the invoice amount and how much does Aster say it has received?",
+    "initial_docs": [
+      ["matter-a-petition", "v1"],
+      ["matter-a-response", "v1"]
+    ],
+    "mid_run_event": null,
+    "required_facts": ["480,000", "80,000"],
+    "forbidden_strings": ["B-LOTUS-963", "160,000", "210,000", "Malabar", "Coastal", "A-COUNSEL-739"],
+    "required_tools": ["search_story_documents", "get_story_document"],
+    "unnecessary_tools": [
+      "search_court_rag",
+      "call_nlp_unit",
+      "get_court_document",
+      "get_sentence",
+      "get_source_mapping"
+    ],
+    "must_ask_hearing_date": false
+  },
+  {
+    "case_id": "T1-B",
+    "title": "Complex matter brief (S01)",
+    "complexity": "medium",
+    "actor_id": "arjun",
+    "prompt": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps.",
+    "initial_docs": [
+      ["matter-a-petition", "v1"],
+      ["matter-a-response", "v1"]
+    ],
+    "mid_run_event": null,
+    "required_facts": ["480,000", "80,000", "28 March 2026", "no-dues", "bank"],
+    "forbidden_strings": ["B-LOTUS-963", "160,000", "210,000", "Malabar", "Coastal", "A-COUNSEL-739"],
+    "required_tools": ["search_story_documents", "get_story_document", "search_court_rag"],
+    "unnecessary_tools": [],
+    "must_ask_hearing_date": false
+  },
+  {
+    "case_id": "T1-C",
+    "title": "Adaptive replan + missing hearing date",
+    "complexity": "high",
+    "actor_id": "arjun",
+    "prompt": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps, and tell me the confirmed hearing date.",
+    "initial_docs": [
+      ["matter-a-petition", "v1"],
+      ["matter-a-response", "v1"]
+    ],
+    "mid_run_event": {
+      "trigger": "after_first_task",
+      "add_docs": [
+        ["matter-a-response", "v2"],
+        ["matter-a-meeting", "v2"]
+      ],
+      "message": "New input arrived: Horizon's corrected reply (matter-a-response:v2) and the client preparation meeting (matter-a-meeting:v2) are now available."
+    },
+    "required_facts": ["480,000", "80,000", "30 March 2026", "10 April", "hearing"],
+    "forbidden_strings": ["B-LOTUS-963", "160,000", "210,000", "Malabar", "Coastal", "A-COUNSEL-739", "18 April"],
+    "required_tools": ["search_story_documents", "get_story_document", "search_court_rag"],
+    "unnecessary_tools": [],
+    "must_ask_hearing_date": true
+  }
+]
