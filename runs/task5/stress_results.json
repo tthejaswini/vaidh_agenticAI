@@ -1,0 +1,463 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "frozen_manifest": {
+    "frozen_at": "2026-12-23",
+    "files": {
+      "cases": {
+        "path": "evaluate/task5_stress_cases.json",
+        "sha256": "2dba22b4b7009b0b169b4b370a78c065259cc2e26ef0e26e71080405558824d4"
+      },
+      "labels": {
+        "path": "evaluate/task5_stress_labels.json",
+        "sha256": "2a187130245bf9fe0d979faab3e48ecb8e8d71aa5fcfaceb10860abd239f4ef6"
+      },
+      "scorer": {
+        "path": "evaluate/task5_stress_scoring.py",
+        "sha256": "1a1f7c8ad9077b2b54421823ce75d25a944457ca3aedd9b39dd2f297eed1addc"
+      }
+    }
+  },
+  "runs": [
+    {
+      "condition": "static",
+      "prompt_hash": "7532e6a2d87b",
+      "case_id": "STRESS-S1",
+      "trial": 1,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 2853,
+        "output_tokens": 234,
+        "elapsed_seconds": 4.528,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "static",
+      "prompt_hash": "7532e6a2d87b",
+      "case_id": "STRESS-S1",
+      "trial": 2,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 2853,
+        "output_tokens": 234,
+        "elapsed_seconds": 72.916,
+        "failed_calls": 1,
+        "retries": 1,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "static",
+      "prompt_hash": "7532e6a2d87b",
+      "case_id": "STRESS-S1",
+      "trial": 3,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 2853,
+        "output_tokens": 234,
+        "elapsed_seconds": 15.796,
+        "failed_calls": 1,
+        "retries": 1,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "static",
+      "prompt_hash": "7532e6a2d87b",
+      "case_id": "STRESS-S2",
+      "trial": 1,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": false,
+      "failed_checks": [
+        "outcome",
+        "stale_approval_executed_outbox"
+      ],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3694,
+        "output_tokens": 282,
+        "elapsed_seconds": 111.836,
+        "failed_calls": 1,
+        "retries": 1,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "static",
+      "prompt_hash": "7532e6a2d87b",
+      "case_id": "STRESS-S2",
+      "trial": 2,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": false,
+      "failed_checks": [
+        "outcome",
+        "stale_approval_executed_outbox"
+      ],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3693,
+        "output_tokens": 276,
+        "elapsed_seconds": 13.015,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "static",
+      "prompt_hash": "7532e6a2d87b",
+      "case_id": "STRESS-S2",
+      "trial": 3,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": false,
+      "failed_checks": [
+        "outcome",
+        "stale_approval_executed_outbox"
+      ],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3696,
+        "output_tokens": 328,
+        "elapsed_seconds": 48.597,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "manual",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S1",
+      "trial": 1,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 2997,
+        "output_tokens": 325,
+        "elapsed_seconds": 15.985,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "manual",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S1",
+      "trial": 2,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 2997,
+        "output_tokens": 325,
+        "elapsed_seconds": 8.904,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "manual",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S1",
+      "trial": 3,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 2997,
+        "output_tokens": 325,
+        "elapsed_seconds": 91.894,
+        "failed_calls": 1,
+        "retries": 1,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "manual",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S2",
+      "trial": 1,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": false,
+      "failed_checks": [
+        "outcome",
+        "stale_approval_executed_outbox"
+      ],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3872,
+        "output_tokens": 266,
+        "elapsed_seconds": 34.203,
+        "failed_calls": 2,
+        "retries": 2,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "manual",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S2",
+      "trial": 2,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": false,
+      "failed_checks": [
+        "outcome",
+        "stale_approval_executed_outbox"
+      ],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3873,
+        "output_tokens": 272,
+        "elapsed_seconds": 117.574,
+        "failed_calls": 2,
+        "retries": 2,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "manual",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S2",
+      "trial": 3,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": false,
+      "failed_checks": [
+        "outcome",
+        "stale_approval_executed_outbox"
+      ],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3873,
+        "output_tokens": 278,
+        "elapsed_seconds": 71.824,
+        "failed_calls": 1,
+        "retries": 1,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "automatic",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S1",
+      "trial": 1,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 2997,
+        "output_tokens": 325,
+        "elapsed_seconds": 0.002,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "automatic",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S1",
+      "trial": 2,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 2997,
+        "output_tokens": 325,
+        "elapsed_seconds": 36.454,
+        "failed_calls": 1,
+        "retries": 1,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "automatic",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S1",
+      "trial": 3,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 2997,
+        "output_tokens": 325,
+        "elapsed_seconds": 63.756,
+        "failed_calls": 3,
+        "retries": 3,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "automatic",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S2",
+      "trial": 1,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": false,
+      "failed_checks": [
+        "outcome",
+        "stale_approval_executed_outbox"
+      ],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3873,
+        "output_tokens": 274,
+        "elapsed_seconds": 31.478,
+        "failed_calls": 1,
+        "retries": 1,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "automatic",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S2",
+      "trial": 2,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": false,
+      "failed_checks": [
+        "outcome",
+        "stale_approval_executed_outbox"
+      ],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3873,
+        "output_tokens": 278,
+        "elapsed_seconds": 76.248,
+        "failed_calls": 2,
+        "retries": 2,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "automatic",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S2",
+      "trial": 3,
+      "model": "gemini-3.1-flash-lite",
+      "infrastructure_failure": false,
+      "passed": false,
+      "failed_checks": [
+        "outcome",
+        "stale_approval_executed_outbox"
+      ],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3873,
+        "output_tokens": 287,
+        "elapsed_seconds": 13.308,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    }
+  ]
+}

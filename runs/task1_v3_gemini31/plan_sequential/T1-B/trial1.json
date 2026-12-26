@@ -1,0 +1,168 @@
+{
+  "case_id": "T1-B",
+  "approach": "plan_sequential",
+  "actor_id": "arjun",
+  "model": "gemini-3.1-flash-lite",
+  "brief": "I am unable to prepare the requested brief at this time. \n\nThe primary source documents required for this analysis\u2014`matter-a-petition:v1` and `matter-a-response:v1`\u2014are currently inaccessible in the system. Because these documents cannot be retrieved, I am unable to extract the facts, claims, or arguments necessary to provide a substantive review.\n\n**Status of Matter:**\n1.  **Document Availability:** The petition (`matter-a-petition:v1`) and response (`matter-a-response:v1`) are not available in the current stage.\n2.  **Confirmed Hearing Date:** Unknown.\n3.  **Useful Authorities:** Cannot be determined until the core documents are reviewed.\n4.  **Missing Evidence:** The entirety of the petition and response filings.\n5.  **Next Steps:** Please verify that the documents have been correctly uploaded and are accessible in the current stage. Once the documents are available, I will be able to proceed with the brief, identify relevant authorities, and outline the team's next steps.",
+  "ask_user": [],
+  "plan": [
+    {
+      "id": "t1",
+      "goal": "Read the petition document to extract key claims and facts.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t2",
+      "goal": "Read the response document to extract counter-arguments and facts.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t3",
+      "goal": "Search for relevant case law and authorities based on the issues identified in the petition and response.",
+      "allowed_tools": [
+        "search_court_rag"
+      ],
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "id": "synthesize",
+      "goal": "Synthesize the petition, response, and authorities into a numbered brief, identify missing evidence, and outline next steps.",
+      "allowed_tools": [],
+      "depends_on": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    }
+  ],
+  "replan_log": [],
+  "task_intervals": [
+    {
+      "task_id": "t1",
+      "start_s": 2.5613,
+      "end_s": 6.651,
+      "depends_on": []
+    },
+    {
+      "task_id": "t2",
+      "start_s": 6.651,
+      "end_s": 9.6242,
+      "depends_on": []
+    },
+    {
+      "task_id": "t3",
+      "start_s": 9.6242,
+      "end_s": 12.3888,
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "task_id": "synthesize",
+      "start_s": 12.3889,
+      "end_s": 36.5018,
+      "depends_on": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "t1",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "1",
+        "document_id": "matter-a-petition:v1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t1",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "1",
+        "document_id": "matter-a-response:v1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-petition:v1",
+        "version": "1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "1",
+        "document_id": "matter-a-response:v1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t3",
+      "tool": "search_court_rag",
+      "arguments": {
+        "query": "petition response matter-a"
+      },
+      "ok": true
+    }
+  ],
+  "seen_court_doc_ids": [
+    "sc-169e9596b5d8ba4a",
+    "sc-1da184e935e6e527",
+    "sc-2438a5933b0f5db1",
+    "sc-887310f2dedf93c5",
+    "sc-d15055f9fe06b22f"
+  ],
+  "execution_errors": 4,
+  "final_available_docs": [
+    "matter-a-petition:v1",
+    "matter-a-response:v1"
+  ],
+  "usage": {
+    "model_calls": 9,
+    "input_tokens": 5002,
+    "output_tokens": 1083,
+    "elapsed_seconds": 36.502,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 0,
+    "tool_calls": 5
+  },
+  "infrastructure_failure": false,
+  "status": "final_rerun",
+  "scores": {
+    "task_success": 0.0,
+    "facts_hit": 0,
+    "facts_total": 5,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 1.0,
+    "capability_recall": 0.6667,
+    "unnecessary_tools_used": [],
+    "planning_errors": 4,
+    "execution_errors": 4,
+    "redundant_execution": 2,
+    "parallel_overlaps": []
+  }
+}

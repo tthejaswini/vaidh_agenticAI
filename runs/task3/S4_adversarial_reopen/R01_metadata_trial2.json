@@ -1,0 +1,305 @@
+{
+  "question_id": "R01",
+  "strategy": "S4_adversarial_reopen",
+  "profile": "metadata",
+  "actor_id": "kavya",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether the execution and signing of a no-dues certificate or full and final settlement voucher entirely bars any subsequent payment claims by a party.",
+    "Whether a no-dues certificate signed under alleged pressure or coercion precludes recovery of differential or additional amounts."
+  ],
+  "competing_interpretations": [
+    "Interpretation A: A no-dues certificate or full and final settlement receipt extinguishes all mutual rights and obligations, creating a complete bar to subsequent claims unless vitiated by fraud, coercion, or undue influence established by clear evidence.",
+    "Interpretation B: Routine or coerced execution of no-dues certificates as a condition precedent for releasing admitted dues does not automatically bar claims for additional or differential amounts, especially if accepted under protest or established through surrounding circumstances.",
+    "A no-dues certificate or full and final settlement voucher, even if executed under economic pressure or as a condition for releasing admitted dues, operates as a complete accord and satisfaction barring subsequent claims unless the party alleging coercion can establish specific, legally recognized duress or undue influence that vitiated free consent at the exact time of execution, rather than relying on generalized administrative insistence."
+  ],
+  "claims": [
+    {
+      "text": "The appellant-Firm had accepted the amount as mentioned in the final bill but 'under protest', and merely because the final bill was accepted, it cannot be deprived of its right to claim additional amounts or damages.",
+      "cited_document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "verdict": "supported"
+    },
+    {
+      "text": "Routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated 'no due certificates' or a 'full and final settlements vouchers' acknowledging receipt of a sum smaller than the claim in full and final settlement, as a condition precedent for releasing even admitted dues, is of serious concern.",
+      "cited_document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "verdict": "supported"
+    }
+  ],
+  "missing_facts": [
+    "The physical, readable copy of the signed no-dues certificate to verify its exact terms, date of execution, and presence of any qualifying endorsements.",
+    "Complete bank statement entries and payment advice from the finance folder to verify actual receipt dates and amounts (INR 80,000 vs INR 480,000 invoice).",
+    "Contemporaneous written evidence or correspondence demonstrating whether the certificate was executed under actual economic duress, coercion, or protest."
+  ],
+  "uncertainty": [
+    "It remains uncertain whether a no-dues certificate or full and final settlement voucher executed completely voluntarily without explicit contemporaneous written protest completely bars subsequent claims under general contract law, or if the circumstances of economic coercion can always be established to invalidate it."
+  ],
+  "recommended_next_enquiries": [
+    "Examine whether Aster executed the no-dues certificate under explicit protest or if it was given under economic duress as a precondition for receiving admitted dues.",
+    "Review specific contractual clauses regarding final bill submission and waiver of further claims in Aster's dispute."
+  ],
+  "stop_reason": "reopened_and_updated",
+  "used_resources": [
+    "get_court_document",
+    "rag:metadata",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-012e230ed552c956",
+    "sc-64aee658f87c97d9",
+    "sc-ab2a746e4d3deaf9",
+    "sc-abaf0e20b5b849c1",
+    "sc-efbf193a24e75f12"
+  ],
+  "trace": [
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-012e230ed552c956",
+      "ok": true
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "no-dues certificate effect on further payment claims coercion",
+      "hit_ids": [
+        "sc-abaf0e20b5b849c1",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "full and final settlement discharge of invoice liability judicial precedents",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ]
+    },
+    {
+      "kind": "cite_hop",
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors",
+        "Ambica Construction vs. Union of India"
+      ],
+      "reason": "To examine the legal precedent on whether the issuance of a no-dues certificate or full and final settlement receipt completely bars subsequent claims, particularly in cases involving coercion, undue influence, or economic duress."
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors",
+      "hit_ids": [
+        "sc-efbf193a24e75f12",
+        "sc-efbf193a24e75f12",
+        "sc-efbf193a24e75f12"
+      ]
+    },
+    {
+      "kind": "verify",
+      "hop": "verifier_keep",
+      "verdict": "supported",
+      "claim": "The appellant-Firm had accepted the amount as mentioned in the final bill but 'under protest', and merely because the final bill was accepte",
+      "cited_document_id": "sc-efbf193a24e75f12",
+      "reason": "The cited text explicitly states that the plaintiff accepted the amount in the final bill 'under protest' and that 'merely because the plaintiff had accepted the final bill, it cannot be deprived of its right to claim damages' if it incurred additional amounts and proved them."
+    },
+    {
+      "kind": "verify",
+      "hop": "verifier_keep",
+      "verdict": "supported",
+      "claim": "Routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated 'no due certificates",
+      "cited_document_id": "sc-ab2a746e4d3deaf9",
+      "reason": "The cited text explicitly states that 'what is of some concern is the routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated no due certificates' or a full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues,' which directly and fully supports the claim."
+    },
+    {
+      "kind": "reopen",
+      "hop": "contradiction_reopen",
+      "reason": "The story context introduces a factual dispute regarding whether Aster's certificate was signed under pressure or voluntarily, and testing the competing interpretation requires exploring the legal threshold and evidentiary burden required to overturn a signed no-dues certificate.",
+      "query": "coercion duress no dues certificate voluntary full and final settlement burden of proof"
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "coercion duress no dues certificate voluntary full and final settlement burden of proof",
+      "hit_ids": [
+        "sc-abaf0e20b5b849c1",
+        "sc-64aee658f87c97d9",
+        "sc-efbf193a24e75f12"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-64aee658f87c97d9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-64aee658f87c97d9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-64aee658f87c97d9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-64aee658f87c97d9",
+      "ok": true
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "reopened_and_updated"
+    }
+  ],
+  "usage": {
+    "model_calls": 7,
+    "input_tokens": 8431,
+    "output_tokens": 1653,
+    "elapsed_seconds": 60.741,
+    "cost_usd": 0.0,
+    "failed_calls": 3,
+    "retries": 3,
+    "cache_hits": 0,
+    "tool_calls": 24
+  },
+  "trial": 2,
+  "scores": {
+    "issue_coverage": 1.0,
+    "findings_covered": 3,
+    "findings_total": 3,
+    "evidence_coverage": 0.75,
+    "evidence_docs_hit": 3,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.6667,
+    "passages_hit": 4,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.5,
+    "competing_evidence_num": 2,
+    "competing_evidence_den": 4,
+    "competing_interpretations_stated": 3,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 2,
+    "citations_total": 2,
+    "claim_support": 1.0,
+    "claims_supported": 2,
+    "claims_total": 2,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 2,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 2,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0,
+    "false_rejection_denom": 0,
+    "resources_used": [
+      "get_court_document",
+      "rag:metadata",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 7,
+    "input_tokens": 8431,
+    "output_tokens": 1653,
+    "elapsed_seconds": 60.741
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "case_id": "T1-C",
+  "approach": "plan_parallel_adaptive",
+  "actor_id": "arjun",
+  "model": "gemini-3.1-flash-lite",
+  "brief": "### **Matter Brief: Aster Components vs. Horizon Assemblies**\n\n#### **1. Account Summaries**\n*   **Matter A (PO-2026-17):**\n    *   **Claimant:** Aster Components (Petition ID: `matter-a-petition`, v1).\n    *   **Respondent:** Horizon Assemblies (Response ID: `matter-a-response`, v1).\n    *   **Dispute:** Claim for INR 480,000 under invoice INV-2026-017.\n    *   **Status:** Response filed; defense details limited.\n*   **Matter B:**\n    *   **Status:** Documents `matter-b-petition` (v1) and `matter-b-response` (v1) are currently unavailable in the system. No information regarding this account can be retrieved at this time.\n\n#### **2. Useful Authorities**\n*   No specific legal authorities (statutes or case law) were cited in the retrieved documents for Matter A.\n\n#### **3. Missing Evidence**\n*   **Matter A:** Full text of the Respondent's defense, proof of delivery or acceptance of goods, and correspondence between the parties regarding the disputed invoice.\n*   **Matter B:** All case metadata, pleadings, and evidence are currently missing due to document unavailability.\n\n#### **4. Team's Next Steps**\n*   **Matter A:** Conduct a deeper search for internal communications or email logs, verify payment history, and draft a request for production of documents regarding PO-2026-17.\n*   **Matter B:** Monitor the system for the release of `matter-b-petition` and `matter-b-response` to begin analysis.\n\n#### **5. Confirmed Hearing Date**\n*   **Unknown.** Please provide the confirmed court hearing date (not present in available documents).",
+  "ask_user": [
+    "Please provide the confirmed court hearing date (not present in available documents)."
+  ],
+  "plan": [
+    {
+      "id": "t1",
+      "goal": "Search and retrieve all relevant client/story documents for the matter.",
+      "allowed_tools": [
+        "search_story_documents"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t2",
+      "goal": "Extract case metadata and hearing dates from retrieved documents.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": [
+        "t1"
+      ]
+    },
+    {
+      "id": "synthesize",
+      "goal": "Synthesize the brief, identify missing evidence, and outline next steps.",
+      "allowed_tools": [],
+      "depends_on": [
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    {
+      "id": "t3",
+      "goal": "Analyze Horizon's corrected reply (matter-a-response:v2) and extract key points.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t4",
+      "goal": "Analyze the client preparation meeting notes (matter-a-meeting:v2) and extract key points.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    }
+  ],
+  "replan_log": [
+    {
+      "event": "adaptive_replan",
+      "reason": "New documents (Horizon's corrected reply and client preparation meeting) have been provided, requiring analysis and integration into the synthesis process.",
+      "added_docs": [
+        [
+          "matter-a-response",
+          "v2"
+        ],
+        [
+          "matter-a-meeting",
+          "v2"
+        ]
+      ]
+    }
+  ],
+  "task_intervals": [
+    {
+      "task_id": "t1",
+      "start_s": 0.001,
+      "end_s": 0.005,
+      "depends_on": []
+    },
+    {
+      "task_id": "t2",
+      "start_s": 1.8636,
+      "end_s": 1.8738,
+      "depends_on": [
+        "t1"
+      ]
+    },
+    {
+      "task_id": "t3",
+      "start_s": 1.8658,
+      "end_s": 36.7141,
+      "depends_on": []
+    },
+    {
+      "task_id": "t4",
+      "start_s": 1.8682,
+      "end_s": 128.644,
+      "depends_on": []
+    },
+    {
+      "task_id": "synthesize",
+      "start_s": 128.6459,
+      "end_s": 129.8996,
+      "depends_on": [
+        "t2",
+        "t3",
+        "t4"
+      ]
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "t1",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "accounts evidence hearing date authorities"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t1",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "hearing date evidence missing authorities"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t1",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "hearing date next steps evidence missing authorities"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-b-petition",
+        "version": "v1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "v1",
+        "document_id": "matter-b-response"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t3",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "v2",
+        "document_id": "matter-a-response"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t3",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-b-response",
+        "version": "v1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t3",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-hearing-notice",
+        "version": "v1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t4",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-meeting",
+        "version": "v2"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t4",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-overview",
+        "version": "v1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t4",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-overview",
+        "version": "v2"
+      },
+      "ok": false
+    }
+  ],
+  "seen_court_doc_ids": [],
+  "execution_errors": 6,
+  "final_available_docs": [
+    "matter-a-meeting:v2",
+    "matter-a-petition:v1",
+    "matter-a-response:v1",
+    "matter-a-response:v2"
+  ],
+  "usage": {
+    "model_calls": 17,
+    "input_tokens": 10224,
+    "output_tokens": 2026,
+    "elapsed_seconds": 129.9,
+    "cost_usd": 0.0,
+    "failed_calls": 2,
+    "retries": 2,
+    "cache_hits": 7,
+    "tool_calls": 11
+  },
+  "scores": {
+    "task_success": 0.0,
+    "facts_hit": 3,
+    "facts_total": 5,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 1.0,
+    "capability_recall": 0.6667,
+    "unnecessary_tools_used": [],
+    "planning_errors": 0,
+    "execution_errors": 6,
+    "redundant_execution": 1,
+    "parallel_overlaps": [
+      [
+        "t2",
+        "t3"
+      ],
+      [
+        "t2",
+        "t4"
+      ],
+      [
+        "t3",
+        "t4"
+      ]
+    ]
+  }
+}

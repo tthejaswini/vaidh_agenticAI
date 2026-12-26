@@ -1,0 +1,108 @@
+{
+  "case_id": "T1-C",
+  "approach": "single_agent",
+  "actor_id": "arjun",
+  "model": "gemini-3.1-flash-lite",
+  "brief": "This brief summarizes the current status of the matter between Aster Components and Horizon Assemblies regarding the disputed invoice.\n\n### **Case Brief: Aster Components v. Horizon Assemblies**\n\n1.  **Account Summary (Aster Components' Position):**\n    *   Aster Components claims that only INR 80,000 has been received against the total invoice amount of INR 480,000 for purchase order PO-2026-17.\n\n2.  **Account Summary (Horizon Assemblies' Position):**\n    *   Horizon Assemblies asserts that the invoice (INV-2026-017) has been paid in full.\n    *   They claim a payment of INR 480,000 was made on 30 March 2026, citing payment reference TXN- (full reference incomplete in current documentation).\n\n3.  **Useful Authorities:**\n    *   A search of available court records did not yield specific precedents directly applicable to this specific payment dispute. We will need to rely on standard contract law principles regarding proof of payment and discharge of debt once the bank records are secured.\n\n4.  **Missing Evidence:**\n    *   **Bank Records:** We are currently missing the bank statements or transaction confirmation from Horizon Assemblies to verify the payment of INR 480,000 on 30 March 2026.\n    *   **Complete Payment Reference:** The transaction reference (TXN-) provided by Horizon is incomplete.\n\n5.  **Team's Next Steps:**\n    *   **Secure Documentation:** Obtain the bank transaction records from the client to verify the payment claim.\n    *   **Reconciliation:** Compare the bank records against the invoice INV-2026-017 to determine if the discrepancy arises from a partial payment, a misapplied payment, or a banking error.\n    *   **Follow-up:** Once evidence is obtained, prepare a formal response to Aster Components to resolve the discrepancy.\n\n6.  **Confirmed Hearing Date:**\n    *   The confirmed hearing date is **unknown** based on the current documentation. Please provide this information if it has been scheduled.",
+  "ask_user": [],
+  "plan": [],
+  "replan_log": [
+    {
+      "event": "single_agent_extra_user_msg",
+      "added_docs": [
+        [
+          "matter-a-response",
+          "v2"
+        ],
+        [
+          "matter-a-meeting",
+          "v2"
+        ]
+      ]
+    }
+  ],
+  "task_intervals": [
+    {
+      "task_id": "single_agent",
+      "start_s": 0.0,
+      "end_s": 4.4967,
+      "depends_on": []
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "single_agent",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "accounts case matter"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "single_agent",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-response",
+        "version": "v2"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "single_agent",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "v2",
+        "document_id": "matter-a-meeting"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "single_agent",
+      "tool": "search_court_rag",
+      "arguments": {
+        "query": "payment dispute invoice INR 480,000"
+      },
+      "ok": true
+    }
+  ],
+  "seen_court_doc_ids": [
+    "sc-2438a5933b0f5db1",
+    "sc-3b7650ffed923dad",
+    "sc-649bcb272dd36a69",
+    "sc-d3ea0c802db5c7b7"
+  ],
+  "execution_errors": 0,
+  "final_available_docs": [
+    "matter-a-meeting:v2",
+    "matter-a-petition:v1",
+    "matter-a-response:v1",
+    "matter-a-response:v2"
+  ],
+  "usage": {
+    "model_calls": 4,
+    "input_tokens": 6271,
+    "output_tokens": 567,
+    "elapsed_seconds": 4.497,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 0,
+    "tool_calls": 4
+  },
+  "scores": {
+    "task_success": 0.0,
+    "facts_hit": 4,
+    "facts_total": 5,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 1.0,
+    "capability_recall": 1.0,
+    "unnecessary_tools_used": [],
+    "planning_errors": 0,
+    "execution_errors": 0,
+    "redundant_execution": 0,
+    "parallel_overlaps": []
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "case_id": "T1-A",
+  "approach": "plan_parallel_adaptive",
+  "actor_id": "arjun",
+  "model": "gemini-3.1-flash-lite",
+  "brief": "Based on the available information, I cannot determine the invoice amount or the amount Aster claims to have received, as the relevant documents (`invoice_001` and `payment_correspondence_001`) are currently unavailable in the system.\n\nAdditionally, the confirmed hearing date is unknown. Please provide the necessary documents or further information if you would like me to proceed with this analysis.",
+  "ask_user": [],
+  "plan": [
+    {
+      "id": "t1",
+      "goal": "Search for client documents related to Aster and invoices to identify the invoice amount and payment records.",
+      "allowed_tools": [
+        "search_story_documents"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t2",
+      "goal": "Read the relevant invoice and payment correspondence documents found in t1.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": [
+        "t1"
+      ]
+    },
+    {
+      "id": "synthesize",
+      "goal": "Extract the invoice amount and the amount Aster claims to have received from the retrieved documents.",
+      "allowed_tools": [],
+      "depends_on": [
+        "t2"
+      ]
+    }
+  ],
+  "replan_log": [],
+  "task_intervals": [
+    {
+      "task_id": "t1",
+      "start_s": 0.001,
+      "end_s": 0.008,
+      "depends_on": []
+    },
+    {
+      "task_id": "t2",
+      "start_s": 0.0081,
+      "end_s": 0.0091,
+      "depends_on": [
+        "t1"
+      ]
+    },
+    {
+      "task_id": "synthesize",
+      "start_s": 0.0092,
+      "end_s": 0.0095,
+      "depends_on": [
+        "t2"
+      ]
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "t1",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "Aster invoice amount payment received"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t1",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "Aster received payment amount"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t1",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "Aster Components received payment INV-2026-017"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "invoice_001",
+        "version": "1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "payment_correspondence_001",
+        "version": "1"
+      },
+      "ok": false
+    }
+  ],
+  "seen_court_doc_ids": [],
+  "execution_errors": 2,
+  "final_available_docs": [
+    "matter-a-petition:v1",
+    "matter-a-response:v1"
+  ],
+  "usage": {
+    "model_calls": 8,
+    "input_tokens": 4251,
+    "output_tokens": 518,
+    "elapsed_seconds": 0.01,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 8,
+    "tool_calls": 5
+  },
+  "scores": {
+    "task_success": 0.0,
+    "facts_hit": 0,
+    "facts_total": 2,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 1.0,
+    "capability_recall": 1.0,
+    "unnecessary_tools_used": [],
+    "planning_errors": 0,
+    "execution_errors": 2,
+    "redundant_execution": 0,
+    "parallel_overlaps": []
+  }
+}

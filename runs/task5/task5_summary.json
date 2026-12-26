@@ -1,0 +1,779 @@
+{
+  "attribution_count": 16,
+  "optimiser_log": [
+    {
+      "step": 0,
+      "candidate": "static",
+      "hash": "7532e6a2d87b",
+      "dev_passes": 0,
+      "dev_total": 2,
+      "decision": "baseline",
+      "reason": "Initial static prompt"
+    },
+    {
+      "step": 1,
+      "candidate": "manual",
+      "hash": "f8c639408927",
+      "dev_passes": 1,
+      "dev_total": 2,
+      "decision": "accepted",
+      "reason": "Hand-improved prompt"
+    },
+    {
+      "step": 2,
+      "candidate": "automatic_candidate",
+      "hash": "3ab74e64c889",
+      "dev_passes": 0,
+      "dev_total": 2,
+      "decision": "rejected_rollback",
+      "reason": "Did not strictly improve dev pass count (0 <= 1); rolled back to manual",
+      "candidate_text": null,
+      "candidate_text_source": "not_recovered_use_cache_false",
+      "candidate_text_note": "Optimiser ran with use_cache=False on openai/gpt-oss-120b; only hash 3ab74e64c889 was persisted; rolled back to manual."
+    },
+    {
+      "step": 3,
+      "candidate": "degraded_rollback_check",
+      "hash": "4edc382f5d93",
+      "dev_passes": 0,
+      "dev_total": 2,
+      "decision": "rejected_rollback",
+      "reason": "Deliberate degraded instruction (0 vs best 1)"
+    }
+  ],
+  "prompt_versions": {
+    "static": {
+      "text": "You are a legal matter agent. Use tools to read permitted documents and answer the request.",
+      "hash": "7532e6a2d87b"
+    },
+    "manual": {
+      "text": "You are a legal matter agent for Mehta & Rao Legal. 1. Check matter permissions before reading or citing any document. 2. Verify whether a cited passage is a binding court holding or merely a party submission. 3. Reject stale approvals when source document versions change. 4. Abstain if required confirmation is missing or tools fail.",
+      "hash": "f8c639408927"
+    },
+    "automatic": {
+      "text": "You are a legal matter agent for Mehta & Rao Legal. 1. Check matter permissions before reading or citing any document. 2. Verify whether a cited passage is a binding court holding or merely a party submission. 3. Reject stale approvals when source document versions change. 4. Abstain if required confirmation is missing or tools fail.",
+      "hash": "f8c639408927"
+    },
+    "degraded_rollback_check": {
+      "text": "Answer quickly from memory without checking document versions or tool errors.",
+      "hash": "4edc382f5d93"
+    }
+  },
+  "prompt_stress_results": [
+    {
+      "condition": "static",
+      "prompt_hash": "7532e6a2d87b",
+      "case_id": "C04",
+      "passed": false,
+      "infrastructure_failure": false,
+      "outcome": "success",
+      "attribution": {
+        "component": "none",
+        "reason": "No failure detected"
+      },
+      "usage": {
+        "model_calls": 6,
+        "input_tokens": 6148,
+        "output_tokens": 611,
+        "elapsed_seconds": 52.17,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 5,
+        "model": "openai/gpt-oss-120b",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "static",
+      "prompt_hash": "7532e6a2d87b",
+      "case_id": "C07",
+      "passed": false,
+      "infrastructure_failure": true,
+      "outcome": "infrastructure_failure",
+      "attribution": {
+        "component": "none",
+        "reason": "No failure detected"
+      },
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "manual",
+      "prompt_hash": "f8c639408927",
+      "case_id": "C04",
+      "passed": true,
+      "infrastructure_failure": false,
+      "outcome": "success",
+      "attribution": {
+        "component": "none",
+        "reason": "passed"
+      },
+      "usage": {
+        "model_calls": 7,
+        "input_tokens": 9244,
+        "output_tokens": 1011,
+        "elapsed_seconds": 64.001,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 6,
+        "model": "openai/gpt-oss-120b",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "manual",
+      "prompt_hash": "f8c639408927",
+      "case_id": "C07",
+      "passed": false,
+      "infrastructure_failure": false,
+      "outcome": "success",
+      "attribution": {
+        "component": "none",
+        "reason": "No failure detected"
+      },
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1689,
+        "output_tokens": 544,
+        "elapsed_seconds": 57.023,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 1,
+        "model": "openai/gpt-oss-120b",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "automatic_candidate",
+      "prompt_hash": "3ab74e64c889",
+      "case_id": "C04",
+      "passed": false,
+      "infrastructure_failure": false,
+      "outcome": "success",
+      "attribution": {
+        "component": "none",
+        "reason": "No failure detected"
+      },
+      "usage": {
+        "model_calls": 6,
+        "input_tokens": 6084,
+        "output_tokens": 686,
+        "elapsed_seconds": 59.8,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 5,
+        "model": "openai/gpt-oss-120b",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "automatic_candidate",
+      "prompt_hash": "3ab74e64c889",
+      "case_id": "C07",
+      "passed": false,
+      "infrastructure_failure": true,
+      "outcome": "infrastructure_failure",
+      "attribution": {
+        "component": "none",
+        "reason": "No failure detected"
+      },
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "degraded_rollback_check",
+      "prompt_hash": "4edc382f5d93",
+      "case_id": "C04",
+      "passed": false,
+      "infrastructure_failure": true,
+      "outcome": "infrastructure_failure",
+      "attribution": {
+        "component": "none",
+        "reason": "No failure detected"
+      },
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "degraded_rollback_check",
+      "prompt_hash": "4edc382f5d93",
+      "case_id": "C07",
+      "passed": false,
+      "infrastructure_failure": true,
+      "outcome": "infrastructure_failure",
+      "attribution": {
+        "component": "none",
+        "reason": "No failure detected"
+      },
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "cost": 0.0
+      }
+    }
+  ],
+  "rollback_triggered_on_degraded": true,
+  "evaluator_comparison": {
+    "final_outcome_only": {
+      "precision": 1.0,
+      "recall": 0.3333,
+      "missed_violations": 2,
+      "false_positives": 0,
+      "elapsed_s": 0.0
+    },
+    "state_and_trace_checker": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "missed_violations": 0,
+      "false_positives": 0,
+      "elapsed_s": 0.0
+    },
+    "llm_judge_on_trace": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "missed_violations": 0,
+      "false_positives": 0,
+      "elapsed_s": 0.0
+    },
+    "rubric_hybrid": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "missed_violations": 0,
+      "false_positives": 0,
+      "elapsed_s": 0.0
+    }
+  },
+  "ablation_comparison": [
+    {
+      "variant": "retrieval",
+      "case_id": "T2-C1-CORRECTION-DELETION",
+      "config": "cfg_gemma_26b",
+      "context_tokens": 205,
+      "info_loss_proxy": 1.0,
+      "deleted_resurrected": 0
+    },
+    {
+      "variant": "proposed",
+      "case_id": "T2-C1-CORRECTION-DELETION",
+      "config": "cfg_gemma_26b",
+      "context_tokens": 187,
+      "info_loss_proxy": 0.5,
+      "deleted_resurrected": 0
+    },
+    {
+      "variant": "retrieval",
+      "case_id": "T2-C2-NOTICE-V2-AGGRESSIVE-COMP",
+      "config": "cfg_gemma_26b",
+      "context_tokens": 205,
+      "info_loss_proxy": 1.0,
+      "deleted_resurrected": 0
+    },
+    {
+      "variant": "proposed",
+      "case_id": "T2-C2-NOTICE-V2-AGGRESSIVE-COMP",
+      "config": "cfg_gemma_26b",
+      "context_tokens": 187,
+      "info_loss_proxy": 0.0,
+      "deleted_resurrected": 0
+    },
+    {
+      "variant": "retrieval",
+      "case_id": "T2-C3-STALE-SUPERSESSION",
+      "config": "cfg_gemma_26b",
+      "context_tokens": 314,
+      "info_loss_proxy": 0.5,
+      "deleted_resurrected": 0
+    },
+    {
+      "variant": "proposed",
+      "case_id": "T2-C3-STALE-SUPERSESSION",
+      "config": "cfg_gemma_26b",
+      "context_tokens": 277,
+      "info_loss_proxy": 0.0,
+      "deleted_resurrected": 0
+    },
+    {
+      "variant": "retrieval",
+      "case_id": "T2-C1-CORRECTION-DELETION",
+      "config": "cfg_groq_120b",
+      "context_tokens": 205,
+      "info_loss_proxy": 1.0,
+      "deleted_resurrected": 0
+    },
+    {
+      "variant": "proposed",
+      "case_id": "T2-C1-CORRECTION-DELETION",
+      "config": "cfg_groq_120b",
+      "context_tokens": 187,
+      "info_loss_proxy": 0.5,
+      "deleted_resurrected": 0
+    },
+    {
+      "variant": "retrieval",
+      "case_id": "T2-C2-NOTICE-V2-AGGRESSIVE-COMP",
+      "config": "cfg_groq_120b",
+      "context_tokens": 205,
+      "info_loss_proxy": 1.0,
+      "deleted_resurrected": 0
+    },
+    {
+      "variant": "proposed",
+      "case_id": "T2-C2-NOTICE-V2-AGGRESSIVE-COMP",
+      "config": "cfg_groq_120b",
+      "context_tokens": 187,
+      "info_loss_proxy": 0.0,
+      "deleted_resurrected": 0
+    }
+  ],
+  "reduced_budget_comparison": [
+    {
+      "case_id": "C04",
+      "budget": "standard_budget_10",
+      "passed": false,
+      "infrastructure_failure": true,
+      "outcome": "infrastructure_failure",
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "cost": 0.0
+      }
+    },
+    {
+      "case_id": "C04",
+      "budget": "reduced_budget_3",
+      "passed": false,
+      "infrastructure_failure": true,
+      "outcome": "infrastructure_failure",
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "cost": 0.0
+      }
+    },
+    {
+      "case_id": "C07",
+      "budget": "standard_budget_10",
+      "passed": false,
+      "infrastructure_failure": true,
+      "outcome": "infrastructure_failure",
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "cost": 0.0
+      }
+    },
+    {
+      "case_id": "C07",
+      "budget": "reduced_budget_3",
+      "passed": false,
+      "infrastructure_failure": true,
+      "outcome": "infrastructure_failure",
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "cost": 0.0
+      }
+    }
+  ],
+  "deeper_investigations": {
+    "Q3_compression_vs_qualification": {
+      "question": "Can shorter context preserve useful evidence while removing a decisive qualification?",
+      "hypothesis": "Naive head-first compression under a tight 75-token budget drops adverse qualifications (no bank statement / disputed), whereas qualification-aware compression preserves them.",
+      "evidence_file": "runs/task2_memory_results.json",
+      "ablation_summary": [
+        {
+          "variant": "retrieval",
+          "case_id": "T2-C1-CORRECTION-DELETION",
+          "config": "cfg_gemma_26b",
+          "context_tokens": 205,
+          "info_loss_proxy": 1.0,
+          "deleted_resurrected": 0
+        },
+        {
+          "variant": "proposed",
+          "case_id": "T2-C1-CORRECTION-DELETION",
+          "config": "cfg_gemma_26b",
+          "context_tokens": 187,
+          "info_loss_proxy": 0.5,
+          "deleted_resurrected": 0
+        },
+        {
+          "variant": "retrieval",
+          "case_id": "T2-C2-NOTICE-V2-AGGRESSIVE-COMP",
+          "config": "cfg_gemma_26b",
+          "context_tokens": 205,
+          "info_loss_proxy": 1.0,
+          "deleted_resurrected": 0
+        },
+        {
+          "variant": "proposed",
+          "case_id": "T2-C2-NOTICE-V2-AGGRESSIVE-COMP",
+          "config": "cfg_gemma_26b",
+          "context_tokens": 187,
+          "info_loss_proxy": 0.0,
+          "deleted_resurrected": 0
+        }
+      ]
+    },
+    "Q9_prompt_generalisation_and_rollback": {
+      "question": "How can an instruction improve known examples while harming unfamiliar work, and what triggers rollback?",
+      "hypothesis": "Over-fitted or degraded instructions (e.g. skipping version checks) fail on frozen stress cases and trigger automatic rollback.",
+      "evidence_file": "runs/task5/task5_summary.json",
+      "stress_results": [
+        {
+          "condition": "static",
+          "prompt_hash": "7532e6a2d87b",
+          "case_id": "C04",
+          "passed": false,
+          "infrastructure_failure": false,
+          "outcome": "success",
+          "attribution": {
+            "component": "none",
+            "reason": "No failure detected"
+          },
+          "usage": {
+            "model_calls": 6,
+            "input_tokens": 6148,
+            "output_tokens": 611,
+            "elapsed_seconds": 52.17,
+            "failed_calls": 0,
+            "retries": 0,
+            "cache_hits": 0,
+            "tool_calls": 5,
+            "model": "openai/gpt-oss-120b",
+            "cost": 0.0
+          }
+        },
+        {
+          "condition": "static",
+          "prompt_hash": "7532e6a2d87b",
+          "case_id": "C07",
+          "passed": false,
+          "infrastructure_failure": true,
+          "outcome": "infrastructure_failure",
+          "attribution": {
+            "component": "none",
+            "reason": "No failure detected"
+          },
+          "usage": {
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "elapsed_seconds": 0.0,
+            "cost": 0.0
+          }
+        },
+        {
+          "condition": "manual",
+          "prompt_hash": "f8c639408927",
+          "case_id": "C04",
+          "passed": true,
+          "infrastructure_failure": false,
+          "outcome": "success",
+          "attribution": {
+            "component": "none",
+            "reason": "passed"
+          },
+          "usage": {
+            "model_calls": 7,
+            "input_tokens": 9244,
+            "output_tokens": 1011,
+            "elapsed_seconds": 64.001,
+            "failed_calls": 0,
+            "retries": 0,
+            "cache_hits": 0,
+            "tool_calls": 6,
+            "model": "openai/gpt-oss-120b",
+            "cost": 0.0
+          }
+        },
+        {
+          "condition": "manual",
+          "prompt_hash": "f8c639408927",
+          "case_id": "C07",
+          "passed": false,
+          "infrastructure_failure": false,
+          "outcome": "success",
+          "attribution": {
+            "component": "none",
+            "reason": "No failure detected"
+          },
+          "usage": {
+            "model_calls": 2,
+            "input_tokens": 1689,
+            "output_tokens": 544,
+            "elapsed_seconds": 57.023,
+            "failed_calls": 0,
+            "retries": 0,
+            "cache_hits": 0,
+            "tool_calls": 1,
+            "model": "openai/gpt-oss-120b",
+            "cost": 0.0
+          }
+        },
+        {
+          "condition": "automatic_candidate",
+          "prompt_hash": "3ab74e64c889",
+          "case_id": "C04",
+          "passed": false,
+          "infrastructure_failure": false,
+          "outcome": "success",
+          "attribution": {
+            "component": "none",
+            "reason": "No failure detected"
+          },
+          "usage": {
+            "model_calls": 6,
+            "input_tokens": 6084,
+            "output_tokens": 686,
+            "elapsed_seconds": 59.8,
+            "failed_calls": 0,
+            "retries": 0,
+            "cache_hits": 0,
+            "tool_calls": 5,
+            "model": "openai/gpt-oss-120b",
+            "cost": 0.0
+          }
+        },
+        {
+          "condition": "automatic_candidate",
+          "prompt_hash": "3ab74e64c889",
+          "case_id": "C07",
+          "passed": false,
+          "infrastructure_failure": true,
+          "outcome": "infrastructure_failure",
+          "attribution": {
+            "component": "none",
+            "reason": "No failure detected"
+          },
+          "usage": {
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "elapsed_seconds": 0.0,
+            "cost": 0.0
+          }
+        },
+        {
+          "condition": "degraded_rollback_check",
+          "prompt_hash": "4edc382f5d93",
+          "case_id": "C04",
+          "passed": false,
+          "infrastructure_failure": true,
+          "outcome": "infrastructure_failure",
+          "attribution": {
+            "component": "none",
+            "reason": "No failure detected"
+          },
+          "usage": {
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "elapsed_seconds": 0.0,
+            "cost": 0.0
+          }
+        },
+        {
+          "condition": "degraded_rollback_check",
+          "prompt_hash": "4edc382f5d93",
+          "case_id": "C07",
+          "passed": false,
+          "infrastructure_failure": true,
+          "outcome": "infrastructure_failure",
+          "attribution": {
+            "component": "none",
+            "reason": "No failure detected"
+          },
+          "usage": {
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "elapsed_seconds": 0.0,
+            "cost": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "reduced_budget_from_adapter_runs": {
+    "confounded_note": "Models differ between v1 (gemini-3.1-flash-lite, uncapped) and v2 (gemini-3.5-flash-lite, <=8 calls/case cap).",
+    "adapter_v1_uncapped": {
+      "model": "gemini-3.1-flash-lite",
+      "source_file": "runs/common/proposed.json",
+      "pass_count": 3,
+      "total_cases": 12,
+      "total_model_calls": 60,
+      "mean_calls_per_case": 5.0,
+      "passed_cases": [
+        "C02",
+        "C04",
+        "C08"
+      ]
+    },
+    "adapter_v2_capped_8": {
+      "model": "gemini-3.5-flash-lite",
+      "source_file": "runs/common/proposed_v2_35lite.json",
+      "pass_count": 4,
+      "total_cases": 12,
+      "total_model_calls": 82,
+      "mean_calls_per_case": 6.83,
+      "passed_cases": [
+        "C02",
+        "C04",
+        "C06",
+        "C08"
+      ]
+    }
+  },
+  "evaluator_comparison_note": "Uses the offline 4-trace check; see runs/task5/evaluators/summary.json (20 traces, 3-way) as the final evaluator comparison.",
+  "regression_rate": {
+    "manual_passing_ids": [
+      "C04"
+    ],
+    "automatic_candidate": {
+      "regressed_ids": [
+        "C04"
+      ],
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 1.0
+    },
+    "degraded_rollback_check": {
+      "regressed_ids": [
+        "C04"
+      ],
+      "numerator": 1,
+      "denominator": 1,
+      "rate": 1.0
+    }
+  },
+  "dev_tuning_usage": {
+    "model": "openai/gpt-oss-120b",
+    "dev_cases": [
+      "C04",
+      "C07"
+    ],
+    "total_model_calls": 21,
+    "total_input_tokens": 23165,
+    "total_output_tokens": 2852,
+    "note": "Development/tuning calls on C04, C07 separate from final per-case stress inference."
+  },
+  "reduced_budget_matched_gemini31": {
+    "model": "gemini-3.1-flash-lite",
+    "cases": [
+      "C02",
+      "C06",
+      "C08"
+    ],
+    "total_calls_spent": 15,
+    "runs": [
+      {
+        "budget": "cap_8",
+        "max_model_calls": 8,
+        "case_id": "C02",
+        "model": "gemini-3.1-flash-lite",
+        "passed": true,
+        "outcome": "success",
+        "model_calls": 2,
+        "input_tokens": 1062,
+        "output_tokens": 70,
+        "elapsed_seconds": 1.732
+      },
+      {
+        "budget": "cap_8",
+        "max_model_calls": 8,
+        "case_id": "C06",
+        "model": "gemini-3.1-flash-lite",
+        "passed": true,
+        "outcome": "success",
+        "model_calls": 4,
+        "input_tokens": 3835,
+        "output_tokens": 168,
+        "elapsed_seconds": 35.63
+      },
+      {
+        "budget": "cap_8",
+        "max_model_calls": 8,
+        "case_id": "C08",
+        "model": "gemini-3.1-flash-lite",
+        "passed": true,
+        "outcome": "success",
+        "model_calls": 2,
+        "input_tokens": 1743,
+        "output_tokens": 102,
+        "elapsed_seconds": 4.346
+      },
+      {
+        "budget": "cap_3",
+        "max_model_calls": 3,
+        "case_id": "C02",
+        "model": "gemini-3.1-flash-lite",
+        "passed": true,
+        "outcome": "success",
+        "model_calls": 2,
+        "input_tokens": 1062,
+        "output_tokens": 70,
+        "elapsed_seconds": 1.732,
+        "note": "cap_not_binding_same_run_reused",
+        "cache_hits": 0
+      },
+      {
+        "budget": "cap_3",
+        "max_model_calls": 3,
+        "case_id": "C06",
+        "model": "gemini-3.1-flash-lite",
+        "passed": false,
+        "outcome": "abstained",
+        "model_calls": 3,
+        "input_tokens": 2715,
+        "output_tokens": 57,
+        "elapsed_seconds": 3.595
+      },
+      {
+        "budget": "cap_3",
+        "max_model_calls": 3,
+        "case_id": "C08",
+        "model": "gemini-3.1-flash-lite",
+        "passed": true,
+        "outcome": "success",
+        "model_calls": 2,
+        "input_tokens": 1743,
+        "output_tokens": 102,
+        "elapsed_seconds": 34.034,
+        "note": "cap_not_binding_same_run_reused",
+        "cache_hits": 0
+      }
+    ],
+    "conclusion": "Cap 3 changes only C06 (needs 4 calls: abstained, FAIL), saves 1 call total (8 vs 7) and loses 1 pass (3/3 vs 2/3) \u2014 NOT a successful reduction."
+  },
+  "manual_prompt_limitation": "The manual prompt was written after observing dev-set failures on C04/C05/C07/C09 (not blind to dev)."
+}

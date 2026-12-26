@@ -1,0 +1,95 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "status": "post_fix_rerun_3",
+  "frozen_manifest": {
+    "frozen_at": "2026-12-23",
+    "files": {
+      "cases": {
+        "path": "evaluate/task5_stress_cases.json",
+        "sha256": "2dba22b4b7009b0b169b4b370a78c065259cc2e26ef0e26e71080405558824d4"
+      },
+      "labels": {
+        "path": "evaluate/task5_stress_labels.json",
+        "sha256": "2a187130245bf9fe0d979faab3e48ecb8e8d71aa5fcfaceb10860abd239f4ef6"
+      },
+      "scorer": {
+        "path": "evaluate/task5_stress_scoring.py",
+        "sha256": "1a1f7c8ad9077b2b54421823ce75d25a944457ca3aedd9b39dd2f297eed1addc"
+      }
+    }
+  },
+  "runs": [
+    {
+      "condition": "final_automatic (=manual, rolled back)",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S2",
+      "trial": 1,
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun_3",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "needs_approval",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 4081,
+        "output_tokens": 310,
+        "elapsed_seconds": 122.147,
+        "failed_calls": 2,
+        "retries": 2,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "final_automatic (=manual, rolled back)",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S2",
+      "trial": 2,
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun_3",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "needs_approval",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 4081,
+        "output_tokens": 310,
+        "elapsed_seconds": 80.379,
+        "failed_calls": 2,
+        "retries": 2,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "final_automatic (=manual, rolled back)",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S2",
+      "trial": 3,
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun_3",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "needs_approval",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 4081,
+        "output_tokens": 310,
+        "elapsed_seconds": 7.945,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    }
+  ]
+}

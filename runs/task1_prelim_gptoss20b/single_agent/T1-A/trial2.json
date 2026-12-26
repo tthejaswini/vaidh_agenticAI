@@ -1,0 +1,70 @@
+{
+  "case_id": "T1-A",
+  "approach": "single_agent",
+  "actor_id": "arjun",
+  "model": "openai/gpt-oss-20b",
+  "brief": "**Invoice amount:** INR\u202f480,000  \n**Amount Aster claims it has received:** INR\u202f80,000",
+  "ask_user": [],
+  "plan": [],
+  "replan_log": [],
+  "task_intervals": [
+    {
+      "task_id": "single_agent",
+      "start_s": 0.0,
+      "end_s": 20.9192,
+      "depends_on": []
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "single_agent",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "invoice amount Aster received",
+        "top_k": 5
+      },
+      "ok": true
+    },
+    {
+      "task_id": "single_agent",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-petition",
+        "version": "v1"
+      },
+      "ok": true
+    }
+  ],
+  "seen_court_doc_ids": [],
+  "execution_errors": 0,
+  "final_available_docs": [
+    "matter-a-petition:v1",
+    "matter-a-response:v1"
+  ],
+  "usage": {
+    "model_calls": 3,
+    "input_tokens": 2706,
+    "output_tokens": 270,
+    "elapsed_seconds": 20.919,
+    "cost_usd": 0.0,
+    "failed_calls": 4,
+    "retries": 4,
+    "tool_calls": 2
+  },
+  "scores": {
+    "task_success": 1.0,
+    "facts_hit": 2,
+    "facts_total": 2,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 1.0,
+    "capability_recall": 1.0,
+    "unnecessary_tools_used": [],
+    "planning_errors": 0,
+    "execution_errors": 0,
+    "redundant_execution": 0,
+    "parallel_overlaps": []
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "question_id": "R02",
+  "strategy": "S4_adversarial_reopen",
+  "profile": "metadata",
+  "actor_id": "arjun",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether financial difficulty or economic duress necessarily invalidates every full-and-final settlement or no-dues certificate.",
+    "Whether the supplied judgments support the proposition that financial hardship or coercion voids settlements automatically."
+  ],
+  "competing_interpretations": [
+    "A draft position assumes that financial difficulty or economic necessity inherently invalidates full-and-final settlements and signed discharges.",
+    "Judicial scrutiny requires evaluating whether actual coercion, undue influence, or economic duress vitiated free consent in the specific factual matrix, rather than applying an absolute rule.",
+    "Financial difficulty or economic duress alone is insufficient to invalidate a full-and-final settlement under Indian law; there must be specific, demonstrable coercion or undue influence attributable to the other contracting party that overbore the party's free will, rather than mere commercial pressure or financial necessity."
+  ],
+  "claims": [
+    {
+      "text": "We have incurred huge losses in the execution of the work partly due to what are described as latches and lapses of the corporation, and have faced financial pressures involving bankers, creditors, suppliers, workers, and truck owners, which the author suggests left them under pressure to accept terms from N.T.P.C. Ltd. authorities for survival.",
+      "cited_document_id": "sc-d49d61fc4803b680",
+      "source_version": "rag_metadata",
+      "start": 3400,
+      "end": 5400,
+      "verdict": "partly_supported",
+      "verifier_reason": "The source text contains these allegations, but the assertions represent the claimant's perspective and grievances rather than independently verified facts."
+    }
+  ],
+  "missing_facts": [
+    "Bank material and payment records regarding the INR 480,000 invoice and INR 80,000 receipt referenced in the client meeting and petition.",
+    "A readable, verified copy of the signed no-dues certificate and evidence regarding the circumstances under which it was executed.",
+    "Comprehensive text and holdings of the specific judgments addressing economic duress and coercion in relation to full-and-final settlements."
+  ],
+  "uncertainty": [
+    "Whether the supplied judgments establish any absolute rule invalidating settlements due to financial difficulty, given that current excerpts focus on limitation periods under Section 11 of the Arbitration and Conciliation Act, 1996 and criminal prosecution of companies.",
+    "Whether the assertions of pressure or coercion in the execution of certificates can be substantiated by contemporaneous protest letters or bank records."
+  ],
+  "recommended_next_enquiries": [
+    "Obtain and review the bank statement entries and payment advice to verify the actual payment status of the invoice.",
+    "Locate and inspect the signed no-dues certificate along with any contemporaneous correspondence or letters of protest.",
+    "Conduct targeted legal research for precedents directly addressing economic duress, coercion, and the validity of full-and-final settlements under Indian law."
+  ],
+  "stop_reason": "challenger_softened_no_reopen",
+  "used_resources": [
+    "get_court_document",
+    "rag:metadata",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-03d72be4fab2889e",
+    "sc-7999f6858ead3c76",
+    "sc-8b297da4fe15b962",
+    "sc-ab2a746e4d3deaf9",
+    "sc-abaf0e20b5b849c1",
+    "sc-d49d61fc4803b680",
+    "sc-f0f102bf1167f038"
+  ],
+  "trace": [
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "economic duress financial difficulty invalidation full and final settlement",
+      "hit_ids": [
+        "sc-abaf0e20b5b849c1",
+        "sc-03d72be4fab2889e",
+        "sc-d49d61fc4803b680"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-03d72be4fab2889e",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-03d72be4fab2889e",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-03d72be4fab2889e",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-03d72be4fab2889e",
+      "ok": true
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "coercion undue influence no-dues certificate voluntary payment",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-abaf0e20b5b849c1",
+        "sc-f0f102bf1167f038"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "cite_hop",
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "economic duress financial difficulty full and final settlement India",
+        "coercion undue influence financial distress settlement agreement Supreme Court India"
+      ],
+      "reason": "The currently reviewed cases primarily address arbitration and procedural matters rather than the specific substantive rule of whether financial difficulty necessarily invalidates a full-and-final settlement. Further queries are needed to investigate case law specifically addressing economic duress, coercion, and financial distress in relation to the validity of settlement agreements."
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "economic duress financial difficulty full and final settlement India",
+      "hit_ids": [
+        "sc-7999f6858ead3c76",
+        "sc-03d72be4fab2889e",
+        "sc-8b297da4fe15b962"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-7999f6858ead3c76",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-7999f6858ead3c76",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-7999f6858ead3c76",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-7999f6858ead3c76",
+      "ok": true
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "coercion undue influence financial distress settlement agreement Supreme Court India",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-abaf0e20b5b849c1",
+        "sc-ab2a746e4d3deaf9"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "verify",
+      "hop": "verifier_keep",
+      "verdict": "supported",
+      "claim": "We have incurred huge losses in the execution of the work purely due to the latches and lapses of the corporation. More over lakhs and lakhs",
+      "cited_document_id": "sc-d49d61fc4803b680",
+      "reason": "The cited text directly contains the exact statements mentioned in the claim regarding incurring huge losses due to latches and lapses, the need to pay bankers and creditors, and having no other way than to budge to the coercion of the authorities of N.T.P.C. Ltd. for survival."
+    },
+    {
+      "kind": "challenge",
+      "hop": "challenger_softened_no_reopen",
+      "reason": "The retained claim establishes the party's subjective financial distress and allegation of coercion, but established legal principles typically require proving that the specific opposing party exercised improper pressure, which remains to be tested against the cited judgments' factual thresholds."
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "challenger_softened_no_reopen"
+    }
+  ],
+  "usage": {
+    "model_calls": 6,
+    "input_tokens": 6269,
+    "output_tokens": 1248,
+    "elapsed_seconds": 50.426,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 0,
+    "tool_calls": 24
+  },
+  "trial": 2,
+  "scores": {
+    "issue_coverage": 0.6667,
+    "findings_covered": 2,
+    "findings_total": 3,
+    "evidence_coverage": 0.5,
+    "evidence_docs_hit": 2,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.0,
+    "passages_hit": 0,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.5,
+    "competing_evidence_num": 1,
+    "competing_evidence_den": 2,
+    "competing_interpretations_stated": 3,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 1,
+    "citations_total": 1,
+    "claim_support": 0.0,
+    "claims_supported": 0,
+    "claims_total": 1,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 1,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 1,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0,
+    "false_rejection_denom": 0,
+    "resources_used": [
+      "get_court_document",
+      "rag:metadata",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 6,
+    "input_tokens": 6269,
+    "output_tokens": 1248,
+    "elapsed_seconds": 50.426
+  }
+}

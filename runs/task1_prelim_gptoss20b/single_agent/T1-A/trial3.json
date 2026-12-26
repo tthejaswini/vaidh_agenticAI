@@ -1,0 +1,139 @@
+{
+  "case_id": "T1-A",
+  "approach": "single_agent",
+  "actor_id": "arjun",
+  "model": "openai/gpt-oss-20b",
+  "brief": "**Invoice amount:**\u202fINR\u202f480,000  \n**Amount Aster says it has received:**\u202fINR\u202f80,000  \n\n*Source: \u201cASTER COMPONENTS \u2013 PETITION\u201d (fictional story document, matter\u202fA, version\u202fv1).*",
+  "ask_user": [],
+  "plan": [],
+  "replan_log": [],
+  "task_intervals": [
+    {
+      "task_id": "single_agent",
+      "start_s": 0.0,
+      "end_s": 121.8964,
+      "depends_on": []
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "single_agent",
+      "tool": "search_court_rag",
+      "arguments": {
+        "profile": "plain",
+        "query": "invoice amount Aster received",
+        "top_k": 5
+      },
+      "ok": true
+    },
+    {
+      "task_id": "single_agent",
+      "tool": "search_court_rag",
+      "arguments": {
+        "profile": "plain",
+        "query": "Aster invoice amount received",
+        "top_k": 10
+      },
+      "ok": true
+    },
+    {
+      "task_id": "single_agent",
+      "tool": "search_court_rag",
+      "arguments": {
+        "profile": "plain",
+        "query": "Aster invoice amount received",
+        "top_k": 10
+      },
+      "ok": true
+    },
+    {
+      "task_id": "single_agent",
+      "tool": "search_court_rag",
+      "arguments": {
+        "profile": "plain",
+        "query": "invoice amount Aster has received",
+        "top_k": 10
+      },
+      "ok": true
+    },
+    {
+      "task_id": "single_agent",
+      "tool": "get_court_document",
+      "arguments": {
+        "document_id": "sc-649bcb272dd36a69",
+        "max_chars": 2000
+      },
+      "ok": true
+    },
+    {
+      "task_id": "single_agent",
+      "tool": "search_court_rag",
+      "arguments": {
+        "profile": "plain",
+        "query": "Aster",
+        "top_k": 5
+      },
+      "ok": true
+    },
+    {
+      "task_id": "single_agent",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "Aster invoice amount",
+        "top_k": 5
+      },
+      "ok": true
+    },
+    {
+      "task_id": "single_agent",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-petition",
+        "version": "v1"
+      },
+      "ok": true
+    }
+  ],
+  "seen_court_doc_ids": [
+    "sc-012e230ed552c956",
+    "sc-2438a5933b0f5db1",
+    "sc-3b7650ffed923dad",
+    "sc-649bcb272dd36a69",
+    "sc-7e4e483983b04ca5",
+    "sc-d3ea0c802db5c7b7"
+  ],
+  "execution_errors": 0,
+  "final_available_docs": [
+    "matter-a-petition:v1",
+    "matter-a-response:v1"
+  ],
+  "usage": {
+    "model_calls": 9,
+    "input_tokens": 16949,
+    "output_tokens": 915,
+    "elapsed_seconds": 121.896,
+    "cost_usd": 0.0,
+    "failed_calls": 17,
+    "retries": 17,
+    "tool_calls": 8
+  },
+  "scores": {
+    "task_success": 1.0,
+    "facts_hit": 2,
+    "facts_total": 2,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 0.5,
+    "capability_recall": 1.0,
+    "unnecessary_tools_used": [
+      "get_court_document",
+      "search_court_rag"
+    ],
+    "planning_errors": 2,
+    "execution_errors": 0,
+    "redundant_execution": 1,
+    "parallel_overlaps": []
+  }
+}

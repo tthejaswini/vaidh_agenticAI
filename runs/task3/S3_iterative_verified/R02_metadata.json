@@ -1,0 +1,301 @@
+{
+  "question_id": "R02",
+  "strategy": "S3_iterative_verified",
+  "profile": "metadata",
+  "actor_id": "arjun",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether financial difficulty necessarily invalidates every full-and-final settlement or no-claim certificate.",
+    "Whether the execution of a no-claim certificate or settlement voucher under alleged pressure/coercion precludes arbitration or claims without further proof of economic duress or coercion."
+  ],
+  "competing_interpretations": [
+    "Interpretation 1: Routine or forced execution of undated no-due certificates or full-and-final settlement vouchers as a condition precedent for releasing admitted dues does not automatically validate the settlement if pressure or economic coercion is established.",
+    "Interpretation 2: A full and final settlement or receipt of final payment without objection concludes the contract/transaction by recording satisfaction of mutual rights and obligations, barring subsequent claims unless specific vitiating factors are proven."
+  ],
+  "claims": [
+    {
+      "text": "routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated `no due certificates' or a `full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues",
+      "cited_document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 57800,
+      "end": 59800,
+      "verdict": "supported",
+      "verifier_reason": "The cited text explicitly states that 'what is of some concern is the routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated no due certificates' or a full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues', which matches the claim precisely."
+    }
+  ],
+  "missing_facts": [
+    "Bank statements and payment records to verify actual receipt and dates of payments (matter-a-meeting)",
+    "A readable copy of the signed no-dues certificate and evidence regarding the precise circumstances of its execution (matter-a-meeting)",
+    "Proof of specific economic duress, coercion, or undue influence exerted at the time of signing the settlement"
+  ],
+  "uncertainty": [
+    "Whether the draft's proposition that financial difficulty 'necessarily' invalidates every settlement is overly broad, given that courts distinguish between voluntary settlements and those vitiated by coercion or undue influence.",
+    "Whether the signed certificate in the underlying dispute was given voluntarily or under legally cognizable pressure."
+  ],
+  "recommended_next_enquiries": [
+    "Inspect the bank material and payment advice to confirm transaction timelines.",
+    "Obtain and examine a readable copy of the signed no-dues certificate.",
+    "Conduct targeted legal research on the threshold required to prove economic duress versus mere financial difficulty in commercial settlements."
+  ],
+  "stop_reason": "completed",
+  "used_resources": [
+    "get_court_document",
+    "rag:metadata",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-4c4284c9c3e39208",
+    "sc-52db978f071281c1",
+    "sc-8b297da4fe15b962",
+    "sc-ab2a746e4d3deaf9",
+    "sc-abaf0e20b5b849c1",
+    "sc-d49d61fc4803b680",
+    "sc-efbf193a24e75f12"
+  ],
+  "trace": [
+    {
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "economic duress financial difficulty invalidation full and final settlement no dues certificate",
+      "hit_ids": [
+        "sc-4c4284c9c3e39208",
+        "sc-abaf0e20b5b849c1",
+        "sc-efbf193a24e75f12"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-4c4284c9c3e39208",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-4c4284c9c3e39208",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-4c4284c9c3e39208",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-4c4284c9c3e39208",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "coercion pressure validity of discharge voucher receipt voluntary settlement",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-abaf0e20b5b849c1",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "economic duress full and final settlement Supreme Court of India",
+        "financial distress coercion full and final settlement contract law"
+      ],
+      "reason": "Need to determine whether Indian jurisprudence supports the proposition that financial difficulty per se invalidates a full-and-final settlement, or if specific elements of coercion/undue influence must be proven.",
+      "kind": "cite_hop"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "economic duress full and final settlement Supreme Court of India",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-8b297da4fe15b962",
+        "sc-52db978f071281c1"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-8b297da4fe15b962",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-8b297da4fe15b962",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-8b297da4fe15b962",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-8b297da4fe15b962",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "financial distress coercion full and final settlement contract law",
+      "hit_ids": [
+        "sc-d49d61fc4803b680",
+        "sc-ab2a746e4d3deaf9",
+        "sc-abaf0e20b5b849c1"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "completed"
+    }
+  ],
+  "usage": {
+    "model_calls": 4,
+    "input_tokens": 5157,
+    "output_tokens": 870,
+    "elapsed_seconds": 15.197,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 1,
+    "tool_calls": 27
+  },
+  "trial": 1,
+  "scores": {
+    "issue_coverage": 0.6667,
+    "findings_covered": 2,
+    "findings_total": 3,
+    "evidence_coverage": 0.5,
+    "evidence_docs_hit": 2,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.1667,
+    "passages_hit": 1,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.5,
+    "competing_evidence_num": 1,
+    "competing_evidence_den": 2,
+    "competing_interpretations_stated": 2,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 1,
+    "citations_total": 1,
+    "claim_support": 1.0,
+    "claims_supported": 1,
+    "claims_total": 1,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 1,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 1,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0,
+    "false_rejection_denom": 0,
+    "resources_used": [
+      "get_court_document",
+      "rag:metadata",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 4,
+    "input_tokens": 5157,
+    "output_tokens": 870,
+    "elapsed_seconds": 15.197
+  }
+}

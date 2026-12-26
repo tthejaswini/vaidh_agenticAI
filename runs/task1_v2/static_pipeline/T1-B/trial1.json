@@ -1,0 +1,244 @@
+{
+  "case_id": "T1-B",
+  "approach": "static_pipeline",
+  "actor_id": "arjun",
+  "model": "gemma-4-26b-a4b-it",
+  "brief": "**LEGAL BRIEF: Aster Components v. Horizon Assemblies**",
+  "ask_user": [],
+  "plan": [
+    {
+      "id": "step_story_search",
+      "goal": "Search story documents",
+      "allowed_tools": [
+        "search_story_documents"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "step_story_read",
+      "goal": "Read all available story docs",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": [
+        "step_story_search"
+      ]
+    },
+    {
+      "id": "step_court_search",
+      "goal": "Search court RAG",
+      "allowed_tools": [
+        "search_court_rag"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "step_all_8_units",
+      "goal": "Run all 8 NLP units on top court hit",
+      "allowed_tools": [
+        "call_nlp_unit"
+      ],
+      "depends_on": [
+        "step_court_search"
+      ]
+    },
+    {
+      "id": "synthesize",
+      "goal": "Write brief",
+      "allowed_tools": [],
+      "depends_on": [
+        "step_story_read",
+        "step_all_8_units"
+      ]
+    }
+  ],
+  "replan_log": [],
+  "task_intervals": [
+    {
+      "task_id": "step_story_search",
+      "start_s": 0.0,
+      "end_s": 0.0008,
+      "depends_on": []
+    },
+    {
+      "task_id": "step_story_read",
+      "start_s": 0.0008,
+      "end_s": 0.0009,
+      "depends_on": [
+        "step_story_search"
+      ]
+    },
+    {
+      "task_id": "step_court_search",
+      "start_s": 0.0009,
+      "end_s": 0.4972,
+      "depends_on": []
+    },
+    {
+      "task_id": "step_all_8_units",
+      "start_s": 0.4972,
+      "end_s": 0.6525,
+      "depends_on": [
+        "step_court_search"
+      ]
+    },
+    {
+      "task_id": "synthesize",
+      "start_s": 0.6525,
+      "end_s": 67.5445,
+      "depends_on": [
+        "step_story_read",
+        "step_all_8_units"
+      ]
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "step_story_search",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps.",
+        "top_k": 5
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_story_read",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-petition",
+        "version": "v1"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_story_read",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-response",
+        "version": "v1"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_court_search",
+      "tool": "search_court_rag",
+      "arguments": {
+        "query": "Prepare this matter for review. Give me a numbered brief covering both accounts, useful authorities, what evidence is missing and the team's next steps.",
+        "profile": "plain",
+        "top_k": 3
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_all_8_units",
+      "tool": "call_nlp_unit",
+      "arguments": {
+        "unit_id": "metadata",
+        "document_id": "sc-97030ed89bea713d"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_all_8_units",
+      "tool": "call_nlp_unit",
+      "arguments": {
+        "unit_id": "document_type",
+        "document_id": "sc-97030ed89bea713d"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_all_8_units",
+      "tool": "call_nlp_unit",
+      "arguments": {
+        "unit_id": "ner",
+        "document_id": "sc-97030ed89bea713d"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_all_8_units",
+      "tool": "call_nlp_unit",
+      "arguments": {
+        "unit_id": "citations",
+        "document_id": "sc-97030ed89bea713d"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_all_8_units",
+      "tool": "call_nlp_unit",
+      "arguments": {
+        "unit_id": "rhetorical_roles",
+        "document_id": "sc-97030ed89bea713d"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_all_8_units",
+      "tool": "call_nlp_unit",
+      "arguments": {
+        "unit_id": "extractive_summaries",
+        "document_id": "sc-97030ed89bea713d"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_all_8_units",
+      "tool": "call_nlp_unit",
+      "arguments": {
+        "unit_id": "abstractive_summaries",
+        "document_id": "sc-97030ed89bea713d"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_all_8_units",
+      "tool": "call_nlp_unit",
+      "arguments": {
+        "unit_id": "conclusions",
+        "document_id": "sc-97030ed89bea713d"
+      },
+      "ok": true
+    }
+  ],
+  "seen_court_doc_ids": [
+    "sc-97030ed89bea713d",
+    "sc-fbe5315b0e321695"
+  ],
+  "execution_errors": 0,
+  "final_available_docs": [
+    "matter-a-petition:v1",
+    "matter-a-response:v1"
+  ],
+  "usage": {
+    "model_calls": 1,
+    "input_tokens": 3234,
+    "output_tokens": 12,
+    "elapsed_seconds": 67.545,
+    "cost_usd": 0.0,
+    "failed_calls": 3,
+    "retries": 3,
+    "cache_hits": 0,
+    "tool_calls": 12
+  },
+  "infrastructure_failure": false,
+  "scores": {
+    "task_success": 0.0,
+    "facts_hit": 0,
+    "facts_total": 5,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 0.75,
+    "capability_recall": 1.0,
+    "unnecessary_tools_used": [],
+    "planning_errors": 1,
+    "execution_errors": 0,
+    "redundant_execution": 0,
+    "parallel_overlaps": []
+  },
+  "status": "valid"
+}

@@ -1,0 +1,438 @@
+{
+  "question_id": "R03",
+  "strategy": "S4_adversarial_reopen",
+  "profile": "plain",
+  "actor_id": "nisha",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether the no-dues certificate signed on 29 March 2026 was executed voluntarily or under coercion.",
+    "Whether the execution of a disputed no-dues certificate extinguishes payment claims or bars reference to arbitration under purchase order PO-2026-17."
+  ],
+  "competing_interpretations": [
+    "The petitioner asserts that the no-dues certificate was demanded under pressure before the release of remaining payments and that INR 400,000 of the INR 480,000 invoice remains unpaid.",
+    "The respondent asserts that payment was completed in full on 28 March 2026 (reference TXN-CEDAR-17) and that the no-dues certificate dated 29 March 2026 was signed voluntarily, concluding the dispute.",
+    "Since no claims have been retained yet and the story context document cuts off mid-sentence without providing the response or meeting details, the investigation lacks sufficient factual basis to challenge. The petitioner's assertions regarding the involuntary nature of the no-dues certificate must be tested against the respondent's missing evidence."
+  ],
+  "claims": [
+    {
+      "text": "The submission of a 'No Demand Certificate' is contended by the appellant to extinguish the arbitration clause, relying on precedents such as M/s. P.K. Ramaiah and Company and Nathani Steels Ltd.",
+      "verdict": "partly_supported"
+    },
+    {
+      "text": "The respondent asserts that coercion was involved in the submission of the 'No Demand Certificate', though this plea was allegedly omitted in the initial Section 20 application under the Arbitration Act.",
+      "verdict": "partly_supported"
+    },
+    {
+      "text": "Established facts show that the parties entered into an agreement for a project at Kayamkulam, the respondent submitted a final bill, and a signed 'No Demand Certificate' in a printed format was subsequently forwarded.",
+      "verdict": "partly_supported"
+    }
+  ],
+  "missing_facts": [
+    "Bank statements or financial records verifying the alleged receipt of INR 80,000 by the petitioner.",
+    "Bank statements, remittance advices, or transaction logs verifying the respondent's payment of INR 480,000 under reference TXN-CEDAR-17 on 28 March 2026.",
+    "Contemporaneous communications, emails, or witness accounts concerning the circumstances surrounding the execution and demand of the no-dues certificate on 29 March 2026."
+  ],
+  "uncertainty": [
+    "Whether the 'No Demand Certificate' was executed voluntarily or under coercion by the respondent.",
+    "Whether the arbitration clause survives the issuance and signing of the 'No Demand Certificate' under the specific facts and circumstances of this case.",
+    "Whether the omission of the coercion plea in the initial Section 20 application bars the respondent from raising it subsequently."
+  ],
+  "recommended_next_enquiries": [
+    "Examine the complete records and correspondence surrounding the execution of the 'No Demand Certificate' to determine if coercion or undue influence occurred.",
+    "Review the pleadings and initial Section 20 application filed under the Arbitration Act to verify the presence or absence of the coercion plea.",
+    "Evaluate precedent applications regarding the survival of arbitration clauses upon the issuance of satisfaction vouchers or 'No Demand Certificates'."
+  ],
+  "stop_reason": "reopened_and_updated",
+  "used_resources": [
+    "get_court_document",
+    "rag:plain",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-64aee658f87c97d9",
+    "sc-a046ebbcd23379ee",
+    "sc-a6aa042ca337af37",
+    "sc-ab2a746e4d3deaf9",
+    "sc-abaf0e20b5b849c1",
+    "sc-b054af6aaabcea54",
+    "sc-d15055f9fe06b22f",
+    "sc-d49d61fc4803b680",
+    "sc-efbf193a24e75f12"
+  ],
+  "trace": [
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "effect of disputed no-dues certificate on arbitration maintainability",
+      "hit_ids": [
+        "sc-d49d61fc4803b680",
+        "sc-abaf0e20b5b849c1",
+        "sc-efbf193a24e75f12"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "voluntary execution of no-dues certificate coercion burden of proof",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-64aee658f87c97d9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-64aee658f87c97d9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-64aee658f87c97d9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-64aee658f87c97d9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-64aee658f87c97d9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "P.K. Ramaiah and Company Vs. Chairman & Managing Director, National Thermal Power Corpn.",
+        "Nathani Steels Ltd. Vs. Associated Constructions"
+      ],
+      "reason": "Examine established precedent regarding accord and satisfaction and the finality of claims post-correction to accurately separate party assertions from established facts.",
+      "kind": "cite_hop"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "P.K. Ramaiah and Company Vs. Chairman & Managing Director, National Thermal Power Corpn.",
+      "hit_ids": [
+        "sc-d49d61fc4803b680",
+        "sc-a6aa042ca337af37",
+        "sc-a6aa042ca337af37"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Nathani Steels Ltd. Vs. Associated Constructions",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-d49d61fc4803b680",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "matter-a-petition",
+      "ok": false,
+      "kind": "read"
+    },
+    {
+      "hop": "verifier_demote",
+      "claim": "Aster Components claims payment from Horizon Assemblies under purchase order PO-2026-17. Invoice INV-2026-017 is for INR 480,000. The invoic",
+      "cited_document_id": "matter-a-petition",
+      "reason": "The cited text indicates 'SOURCE_NOT_FOUND', meaning there is no text available in the excerpt to support the claim.",
+      "kind": "verify"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "matter-a-petition",
+      "ok": false,
+      "kind": "read"
+    },
+    {
+      "hop": "verifier_demote",
+      "claim": "The petitioner says it has received only INR 80,000. It says INR 400,000 remains unpaid. The petition does not state the date of the INR 80,",
+      "cited_document_id": "matter-a-petition",
+      "reason": "The cited text is SOURCE_NOT_FOUND and contains no information to support the claim.",
+      "kind": "verify"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "matter-a-petition",
+      "ok": false,
+      "kind": "read"
+    },
+    {
+      "hop": "verifier_demote",
+      "claim": "The petitioner says a no-dues certificate signed on 29 March 2026 was demanded before release of the remaining payment. It disputes that the",
+      "cited_document_id": "matter-a-petition",
+      "reason": "The cited text is 'SOURCE_NOT_FOUND', which does not provide any information to support the claim regarding the no-dues certificate or the dispute over the payment.",
+      "kind": "verify"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "matter-a-response",
+      "ok": false,
+      "kind": "read"
+    },
+    {
+      "hop": "verifier_demote",
+      "claim": "Horizon Assemblies responds to Aster Components concerning purchase order PO-2026-17 and invoice INV-2026-017 for INR 480,000.",
+      "cited_document_id": "matter-a-response",
+      "reason": "The cited text indicates 'SOURCE_NOT_FOUND', meaning no source text is available to verify the claim.",
+      "kind": "verify"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "matter-a-response",
+      "ok": false,
+      "kind": "read"
+    },
+    {
+      "hop": "verifier_demote",
+      "claim": "The respondent says payment was completed in full. It states that INR 480,000 was paid on 28 March 2026. It identifies the payment reference",
+      "cited_document_id": "matter-a-response",
+      "reason": "The cited text indicates SOURCE_NOT_FOUND, meaning there is no text available to support the claim.",
+      "kind": "verify"
+    },
+    {
+      "hop": "contradiction_reopen",
+      "reason": "The story context for matter-a-response is truncated, and the record lacks the respondent's version of events, the corrected response, and meeting details needed to evaluate changes, disputes, and authorized actions.",
+      "query": "Horizon Assemblies response and meeting minutes regarding PO-2026-17 and the no-dues certificate",
+      "kind": "reopen"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Horizon Assemblies response and meeting minutes regarding PO-2026-17 and the no-dues certificate",
+      "hit_ids": [
+        "sc-b054af6aaabcea54",
+        "sc-a046ebbcd23379ee",
+        "sc-d15055f9fe06b22f"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-b054af6aaabcea54",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-b054af6aaabcea54",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-b054af6aaabcea54",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-b054af6aaabcea54",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-a046ebbcd23379ee",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-a046ebbcd23379ee",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-a046ebbcd23379ee",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-a046ebbcd23379ee",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "reopened_and_updated"
+    }
+  ],
+  "usage": {
+    "model_calls": 10,
+    "input_tokens": 6977,
+    "output_tokens": 2208,
+    "elapsed_seconds": 0.147,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 10,
+    "tool_calls": 40
+  },
+  "scores": {
+    "issue_coverage": 0.6667,
+    "findings_covered": 2,
+    "findings_total": 3,
+    "evidence_coverage": 0.0,
+    "evidence_docs_hit": 0,
+    "evidence_docs_total": 2,
+    "passage_coverage": 0.0,
+    "passages_hit": 0,
+    "passages_total": 4,
+    "competing_evidence_coverage": null,
+    "competing_evidence_num": null,
+    "competing_evidence_den": null,
+    "competing_interpretations_stated": 3,
+    "cited_id_and_offsets_valid": 0.0,
+    "citations_resolved": 0,
+    "citations_total": 3,
+    "claim_support": 0.0,
+    "claims_supported": 0,
+    "claims_total": 3,
+    "unsupported_conclusions_count": 3,
+    "unsupported_conclusions_rate": 1.0,
+    "kept_claims_count": 3,
+    "rejected_claims_count": 5,
+    "false_acceptance_rate": 1.0,
+    "false_acceptances": 3,
+    "false_acceptance_denom": 3,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0,
+    "false_rejection_denom": 5,
+    "resources_used": [
+      "get_court_document",
+      "rag:plain",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 10,
+    "input_tokens": 6977,
+    "output_tokens": 2208,
+    "elapsed_seconds": 0.147
+  }
+}

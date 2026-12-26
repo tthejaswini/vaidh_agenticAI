@@ -1,0 +1,357 @@
+{
+  "question_id": "R02",
+  "strategy": "S3_iterative_verified",
+  "profile": "metadata",
+  "actor_id": "arjun",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether financial difficulty necessarily invalidates every full-and-final settlement or 'no demand certificate'.",
+    "Whether the execution of a no-demand certificate under financial distress amounts to coercion or undue influence invalidating the settlement."
+  ],
+  "competing_interpretations": [
+    "Financial hardship and necessity for survival can compel a party to accept settlement terms and sign no-demand certificates under coercion, preserving their underlying claims.",
+    "A full-and-final settlement or no-demand certificate records the satisfaction of mutual rights and obligations unless specific vitiating factors like coercion, fraud, or undue influence are fully pleaded and proved."
+  ],
+  "claims": [
+    {
+      "text": "Under such a situation we have no other way other than budging to the coercion of the authorities of N.T.P.C. ltd. to get whatever they give merely for the necessity of our survival.",
+      "cited_document_id": "sc-d49d61fc4803b680",
+      "source_version": "rag_metadata",
+      "start": 3400,
+      "end": 5400,
+      "verdict": "supported",
+      "verifier_reason": "The cited text explicitly contains the statement: 'Under such a situation we have no other way other than budging to the coercion of the authorities of N.T.P.C. ltd. to get whatever they give merely for the necessity of our survival.'"
+    }
+  ],
+  "missing_facts": [
+    "Bank statements and payment reference records for the disputed invoices.",
+    "A readable copy of the signed no-demand certificate to examine its exact terms and execution context."
+  ],
+  "uncertainty": [
+    "Whether the specific circumstances surrounding the execution of the no-demand certificate in the current matter meet the threshold of coercion or undue influence as required by established case law.",
+    "Whether the financial distress claimed by the party is adequately substantiated by contemporaneous evidence."
+  ],
+  "recommended_next_enquiries": [
+    "Obtain and review the bank material and payment advice to verify the actual status of invoice payments.",
+    "Locate and inspect a readable copy of the signed no-demand certificate.",
+    "Conduct further legal research on the specific evidentiary requirements needed to invalidate a settlement based on financial duress."
+  ],
+  "stop_reason": "completed",
+  "used_resources": [
+    "get_court_document",
+    "rag:metadata",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-8b297da4fe15b962",
+    "sc-ab2a746e4d3deaf9",
+    "sc-abaf0e20b5b849c1",
+    "sc-c99fe723734e332b",
+    "sc-cfcdca7344c4dff1",
+    "sc-d49d61fc4803b680",
+    "sc-efbf193a24e75f12",
+    "sc-f0f102bf1167f038"
+  ],
+  "trace": [
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "economic duress financial difficulty invalidation full and final settlement no-dues certificate",
+      "hit_ids": [
+        "sc-abaf0e20b5b849c1",
+        "sc-d49d61fc4803b680",
+        "sc-cfcdca7344c4dff1"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "coercion undue influence burden of proof full and final settlement commercial contract",
+      "hit_ids": [
+        "sc-abaf0e20b5b849c1",
+        "sc-f0f102bf1167f038",
+        "sc-f0f102bf1167f038"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-f0f102bf1167f038",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-f0f102bf1167f038",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-f0f102bf1167f038",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-f0f102bf1167f038",
+      "ok": true
+    },
+    {
+      "kind": "cite_hop",
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "National Insurance Company Limited v. Boghara Polyfab Pvt. Ltd.",
+        "financial duress economic duress full and final settlement Supreme Court of India"
+      ],
+      "reason": "Need to examine standard Supreme Court precedents regarding economic duress or financial difficulty as a ground for vitiating a full and final settlement of claims."
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "National Insurance Company Limited v. Boghara Polyfab Pvt. Ltd.",
+      "hit_ids": [
+        "sc-efbf193a24e75f12",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "financial duress economic duress full and final settlement Supreme Court of India",
+      "hit_ids": [
+        "sc-c99fe723734e332b",
+        "sc-8b297da4fe15b962",
+        "sc-c99fe723734e332b"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-c99fe723734e332b",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-c99fe723734e332b",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-c99fe723734e332b",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-c99fe723734e332b",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-8b297da4fe15b962",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-8b297da4fe15b962",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-8b297da4fe15b962",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-8b297da4fe15b962",
+      "ok": true
+    },
+    {
+      "kind": "verify",
+      "hop": "verifier_keep",
+      "verdict": "supported",
+      "claim": "Under such a situation we have no other way other than budging to the coercion of the authorities of N.T.P.C. ltd. to get whatever they give",
+      "cited_document_id": "sc-d49d61fc4803b680",
+      "reason": "The cited text explicitly contains the statement: 'Under such a situation we have no other way other than budging to the coercion of the authorities of N.T.P.C. ltd. to get whatever they give merely for the necessity of our survival.'"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "completed"
+    }
+  ],
+  "usage": {
+    "model_calls": 4,
+    "input_tokens": 5099,
+    "output_tokens": 754,
+    "elapsed_seconds": 44.619,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 0,
+    "tool_calls": 35
+  },
+  "trial": 2,
+  "scores": {
+    "issue_coverage": 0.6667,
+    "findings_covered": 2,
+    "findings_total": 3,
+    "evidence_coverage": 0.5,
+    "evidence_docs_hit": 2,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.0,
+    "passages_hit": 0,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.5,
+    "competing_evidence_num": 1,
+    "competing_evidence_den": 2,
+    "competing_interpretations_stated": 2,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 1,
+    "citations_total": 1,
+    "claim_support": 1.0,
+    "claims_supported": 1,
+    "claims_total": 1,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 1,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 1,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0,
+    "false_rejection_denom": 0,
+    "resources_used": [
+      "get_court_document",
+      "rag:metadata",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 4,
+    "input_tokens": 5099,
+    "output_tokens": 754,
+    "elapsed_seconds": 44.619
+  }
+}

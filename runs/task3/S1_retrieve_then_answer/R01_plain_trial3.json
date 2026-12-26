@@ -1,0 +1,138 @@
+{
+  "question_id": "R01",
+  "strategy": "S1_retrieve_then_answer",
+  "profile": "plain",
+  "actor_id": "kavya",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether the execution of a no-dues certificate or full and final discharge voucher operates as an absolute bar to subsequent payment claims under Indian law.",
+    "Whether Aster Components' no-dues certificate was executed voluntarily or under pressure."
+  ],
+  "competing_interpretations": [
+    "Interpretation 1: A no-dues certificate or full and final discharge voucher completely extinguishes all further claims, barring any subsequent demands or legal actions for additional payments.",
+    "Interpretation 2: A party is not barred from claiming further amounts if they can establish entitlement with adequate materials, even after executing a no-due certificate or full and final discharge, particularly if coercion, pressure, or lack of free consent is established."
+  ],
+  "claims": [
+    {
+      "text": "Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning 'without prejudice' or by issuing `No Due Certificate'.",
+      "cited_document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 15300,
+      "end": 17300,
+      "verdict": "supported"
+    }
+  ],
+  "missing_facts": [
+    "The readable copy of the signed no-dues certificate.",
+    "Definitive bank statement entries and payment advice from the finance folder confirming the actual date and receipt of payment."
+  ],
+  "uncertainty": [
+    "Whether the no-dues certificate was signed under pressure or voluntarily.",
+    "Discrepancy between Horizon's initial claim of payment on 28 March versus the corrected reply stating 30 March."
+  ],
+  "recommended_next_enquiries": [
+    "Retrieve and examine the signed copy of the no-dues certificate.",
+    "Obtain bank statements and payment records to verify if INR 480,000 was fully received and on which exact date.",
+    "Review evidence regarding the circumstances surrounding the execution of the no-dues certificate to test the allegation of pressure."
+  ],
+  "stop_reason": "completed",
+  "used_resources": [
+    "get_court_document",
+    "rag:plain"
+  ],
+  "evidence_doc_ids": [
+    "sc-012e230ed552c956",
+    "sc-ab2a746e4d3deaf9",
+    "sc-efbf193a24e75f12"
+  ],
+  "trace": [
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-012e230ed552c956",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster\u2019s dispute.",
+      "hit_ids": [
+        "sc-efbf193a24e75f12",
+        "sc-ab2a746e4d3deaf9",
+        "sc-efbf193a24e75f12",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "completed"
+    }
+  ],
+  "usage": {
+    "model_calls": 1,
+    "input_tokens": 2391,
+    "output_tokens": 524,
+    "elapsed_seconds": 3.842,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 0,
+    "tool_calls": 6
+  },
+  "trial": 3,
+  "scores": {
+    "issue_coverage": 0.6667,
+    "findings_covered": 2,
+    "findings_total": 3,
+    "evidence_coverage": 0.75,
+    "evidence_docs_hit": 3,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.1667,
+    "passages_hit": 1,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.25,
+    "competing_evidence_num": 1,
+    "competing_evidence_den": 4,
+    "competing_interpretations_stated": 2,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 1,
+    "citations_total": 1,
+    "claim_support": 1.0,
+    "claims_supported": 1,
+    "claims_total": 1,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 1,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 1,
+    "false_rejection_rate": null,
+    "false_rejections": 0,
+    "false_rejection_denom": null,
+    "resources_used": [
+      "get_court_document",
+      "rag:plain"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 1,
+    "input_tokens": 2391,
+    "output_tokens": 524,
+    "elapsed_seconds": 3.842
+  }
+}

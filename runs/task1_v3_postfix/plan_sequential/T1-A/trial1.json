@@ -1,0 +1,123 @@
+{
+  "case_id": "T1-A",
+  "approach": "plan_sequential",
+  "actor_id": "arjun",
+  "model": "gemini-3.1-flash-lite",
+  "brief": "Based on the provided documents, here are the details regarding the invoice:\n\n*   **Invoice Amount:** The amount for invoice INV-2026-017 is INR 480,000 (referenced in `matter-a-petition:v1` and `matter-a-response:v1`).\n*   **Amount Received:** Aster Components states that it has received INR 80,000 (referenced in `matter-a-petition:v1`).\n\nThe confirmed hearing date is currently unknown. Please let me know if you would like me to search for this information.",
+  "ask_user": [],
+  "plan": [
+    {
+      "id": "t1",
+      "goal": "Read the petition document to extract invoice and payment information.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t2",
+      "goal": "Read the response document to extract Aster's claims regarding received payments.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "synthesize",
+      "goal": "Synthesize the invoice amount from the petition and the received amount from the response.",
+      "allowed_tools": [],
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    }
+  ],
+  "replan_log": [],
+  "task_intervals": [
+    {
+      "task_id": "t1",
+      "start_s": 2.1481,
+      "end_s": 5.0282,
+      "depends_on": []
+    },
+    {
+      "task_id": "t2",
+      "start_s": 5.0283,
+      "end_s": 51.9873,
+      "depends_on": []
+    },
+    {
+      "task_id": "synthesize",
+      "start_s": 51.9873,
+      "end_s": 65.0367,
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "t1",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "v1",
+        "document_id": "matter-a-petition"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-response",
+        "version": "v1"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-petition",
+        "version": "v1"
+      },
+      "ok": true
+    }
+  ],
+  "seen_court_doc_ids": [],
+  "execution_errors": 0,
+  "final_available_docs": [
+    "matter-a-petition:v1",
+    "matter-a-response:v1"
+  ],
+  "usage": {
+    "model_calls": 7,
+    "input_tokens": 4261,
+    "output_tokens": 671,
+    "elapsed_seconds": 65.037,
+    "cost_usd": 0.0,
+    "failed_calls": 1,
+    "retries": 1,
+    "cache_hits": 0,
+    "tool_calls": 3
+  },
+  "infrastructure_failure": false,
+  "status": "post_fix_rerun",
+  "scores": {
+    "task_success": 1.0,
+    "facts_hit": 2,
+    "facts_total": 2,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 1.0,
+    "capability_recall": 0.5,
+    "unnecessary_tools_used": [],
+    "planning_errors": 0,
+    "execution_errors": 0,
+    "redundant_execution": 1,
+    "parallel_overlaps": []
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "question_id": "R02",
+  "strategy": "S2_iterative",
+  "profile": "plain",
+  "actor_id": "arjun",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether financial difficulty or economic pressure necessarily invalidates every full-and-final settlement receipt or discharge voucher."
+  ],
+  "competing_interpretations": [
+    "The draft rule assumes that financial difficulty automatically invalidates any full-and-final settlement.",
+    "The supplied jurisprudence establishes that the mere execution of a full-and-final settlement receipt or discharge voucher is not a per se bar to claims or arbitration when challenged on grounds like coercion or undue influence, but courts examine specific facts rather than applying a blanket invalidation rule."
+  ],
+  "claims": [
+    {
+      "text": "None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.",
+      "cited_document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 51000,
+      "end": 53000,
+      "verdict": "supported"
+    }
+  ],
+  "missing_facts": [
+    "The signed no-dues certificate or readable copy thereof.",
+    "Complete bank material and payment reference entries to verify actual financial flows.",
+    "Specific factual evidence regarding whether pressure or coercion was exerted on the claimant."
+  ],
+  "uncertainty": [
+    "Whether the no-dues certificate was executed voluntarily or under pressure.",
+    "Discrepancies in dates regarding payment receipts between initial copies and corrected replies."
+  ],
+  "recommended_next_enquiries": [
+    "Obtain and inspect the signed no-dues certificate and bank statement entries.",
+    "Reconcile the payment dates provided in Horizon's corrected reply versus prior communications.",
+    "Evaluate the factual matrix under the standards of National Insurance Co. Ltd. v. Boghara Polyfab Pvt. Ltd. to determine if accord and satisfaction can be established."
+  ],
+  "stop_reason": "completed",
+  "used_resources": [
+    "get_court_document",
+    "rag:plain",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-7e4e483983b04ca5",
+    "sc-a6aa042ca337af37",
+    "sc-ab2a746e4d3deaf9",
+    "sc-cf338d30644c6dd6",
+    "sc-d49d61fc4803b680"
+  ],
+  "trace": [
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "economic duress financial difficulty invalidation full and final settlement no dues certificate",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "coercion pressure voluntary execution no dues certificate payment dispute",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "Ambica Construction v. Union of India",
+        "Chairman & Managing Director, NTPC Ltd. v. Reshmi Constructions, Builders & Contractors"
+      ],
+      "reason": "Examine the specific circumstances in these cited judgments regarding economic duress or financial difficulty in relation to full-and-final settlements to test the proposition that financial difficulty necessarily invalidates such settlements.",
+      "kind": "cite_hop"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Ambica Construction v. Union of India",
+      "hit_ids": [
+        "sc-7e4e483983b04ca5",
+        "sc-cf338d30644c6dd6",
+        "sc-cf338d30644c6dd6"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-7e4e483983b04ca5",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-7e4e483983b04ca5",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-7e4e483983b04ca5",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-7e4e483983b04ca5",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-cf338d30644c6dd6",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-cf338d30644c6dd6",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-cf338d30644c6dd6",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-cf338d30644c6dd6",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Chairman & Managing Director, NTPC Ltd. v. Reshmi Constructions, Builders & Contractors",
+      "hit_ids": [
+        "sc-d49d61fc4803b680",
+        "sc-a6aa042ca337af37",
+        "sc-d49d61fc4803b680"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "completed"
+    }
+  ],
+  "usage": {
+    "model_calls": 4,
+    "input_tokens": 5830,
+    "output_tokens": 829,
+    "elapsed_seconds": 49.655,
+    "cost_usd": 0.0,
+    "failed_calls": 1,
+    "retries": 1,
+    "cache_hits": 0,
+    "tool_calls": 27
+  },
+  "trial": 2,
+  "scores": {
+    "issue_coverage": 0.6667,
+    "findings_covered": 2,
+    "findings_total": 3,
+    "evidence_coverage": 0.5,
+    "evidence_docs_hit": 2,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.3333,
+    "passages_hit": 2,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.5,
+    "competing_evidence_num": 1,
+    "competing_evidence_den": 2,
+    "competing_interpretations_stated": 2,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 1,
+    "citations_total": 1,
+    "claim_support": 1.0,
+    "claims_supported": 1,
+    "claims_total": 1,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 1,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 1,
+    "false_rejection_rate": null,
+    "false_rejections": 0,
+    "false_rejection_denom": null,
+    "resources_used": [
+      "get_court_document",
+      "rag:plain",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 4,
+    "input_tokens": 5830,
+    "output_tokens": 829,
+    "elapsed_seconds": 49.655
+  }
+}

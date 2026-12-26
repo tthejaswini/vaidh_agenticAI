@@ -1,0 +1,48 @@
+{
+  "proactive": {
+    "strategy": "proactive",
+    "model": "gemma-4-26b-a4b-it",
+    "triage": "review",
+    "ignored_items": [],
+    "proposals": [
+      {
+        "intent": "Verify the official hearing date for Matter A via court records to address Meera's inquiry.",
+        "owner": "nisha",
+        "priority": "medium",
+        "dependencies": [],
+        "action": "create"
+      }
+    ],
+    "noise_proposals_count": 1,
+    "usage": {
+      "model_calls": 1,
+      "input_tokens": 1056,
+      "output_tokens": 246,
+      "elapsed_seconds": 132.889,
+      "cost_usd": 0.0,
+      "failed_calls": 4,
+      "retries": 4,
+      "cache_hits": 0
+    }
+  },
+  "adaptive": {
+    "strategy": "adaptive",
+    "model": "gemma-4-26b-a4b-it",
+    "triage": "ignore",
+    "ignored_items": [
+      "matter-a-informal-date"
+    ],
+    "proposals": [],
+    "noise_proposals_count": 0,
+    "usage": {
+      "model_calls": 1,
+      "input_tokens": 248,
+      "output_tokens": 74,
+      "elapsed_seconds": 16.384,
+      "cost_usd": 0.0,
+      "failed_calls": 1,
+      "retries": 1,
+      "cache_hits": 0
+    }
+  }
+}

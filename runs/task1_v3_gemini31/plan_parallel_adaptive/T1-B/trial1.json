@@ -1,0 +1,159 @@
+{
+  "case_id": "T1-B",
+  "approach": "plan_parallel_adaptive",
+  "actor_id": "arjun",
+  "model": "gemini-3.1-flash-lite",
+  "brief": "I am unable to prepare the requested brief at this time. \n\nThe necessary source documents, `matter-a-petition:v1` and `matter-a-response:v1`, are currently unavailable in the system. Consequently, I cannot extract the facts, identify legal issues, or determine the status of the case.\n\n**Status of Information:**\n*   **Confirmed Hearing Date:** Unknown.\n*   **Key Claims/Arguments:** Unknown (documents inaccessible).\n*   **Relevant Authorities:** Unknown (requires document review).\n*   **Missing Evidence:** The petition and response documents are missing from the current stage.\n\n**Next Steps:**\n1.  Please verify that `matter-a-petition:v1` and `matter-a-response:v1` have been correctly uploaded and are accessible in the current stage.\n2.  Once the documents are available, please resubmit your request so that I may synthesize the brief, identify relevant authorities, and outline the team's next steps.",
+  "ask_user": [],
+  "plan": [
+    {
+      "id": "t1",
+      "goal": "Read the petition document to extract key claims and facts.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t2",
+      "goal": "Read the response document to extract counter-arguments and facts.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t3",
+      "goal": "Search for relevant case law and authorities based on the issues identified in the petition and response.",
+      "allowed_tools": [
+        "search_court_rag"
+      ],
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "id": "synthesize",
+      "goal": "Synthesize the petition, response, and authorities into a numbered brief, identify missing evidence, and outline next steps.",
+      "allowed_tools": [],
+      "depends_on": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    }
+  ],
+  "replan_log": [],
+  "task_intervals": [
+    {
+      "task_id": "t2",
+      "start_s": 62.4158,
+      "end_s": 80.2327,
+      "depends_on": []
+    },
+    {
+      "task_id": "t1",
+      "start_s": 62.4153,
+      "end_s": 124.1601,
+      "depends_on": []
+    },
+    {
+      "task_id": "t3",
+      "start_s": 124.1614,
+      "end_s": 129.1242,
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "task_id": "synthesize",
+      "start_s": 129.1243,
+      "end_s": 134.5036,
+      "depends_on": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "t1",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "1",
+        "document_id": "matter-a-petition:v1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-petition:v1",
+        "version": "1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "1",
+        "document_id": "matter-a-response:v1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t1",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-response:v1",
+        "version": "1"
+      },
+      "ok": false
+    }
+  ],
+  "seen_court_doc_ids": [],
+  "execution_errors": 4,
+  "final_available_docs": [
+    "matter-a-petition:v1",
+    "matter-a-response:v1"
+  ],
+  "usage": {
+    "model_calls": 8,
+    "input_tokens": 3565,
+    "output_tokens": 967,
+    "elapsed_seconds": 134.504,
+    "cost_usd": 0.0,
+    "failed_calls": 4,
+    "retries": 4,
+    "cache_hits": 0,
+    "tool_calls": 4
+  },
+  "infrastructure_failure": false,
+  "status": "final_rerun",
+  "scores": {
+    "task_success": 0.0,
+    "facts_hit": 0,
+    "facts_total": 5,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 1.0,
+    "capability_recall": 0.3333,
+    "unnecessary_tools_used": [],
+    "planning_errors": 4,
+    "execution_errors": 4,
+    "redundant_execution": 2,
+    "parallel_overlaps": [
+      [
+        "t2",
+        "t1"
+      ]
+    ]
+  }
+}

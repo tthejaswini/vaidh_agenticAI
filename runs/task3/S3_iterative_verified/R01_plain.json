@@ -1,0 +1,342 @@
+{
+  "question_id": "R01",
+  "strategy": "S3_iterative_verified",
+  "profile": "plain",
+  "actor_id": "kavya",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether the signing of a no-dues certificate or full and final discharge voucher strictly bars any subsequent claim for further payments.",
+    "Whether Aster's signed no-dues certificate was executed voluntarily or under pressure/coercion from Horizon.",
+    "Whether the invoice amount of INR 480,000 has been paid in full or if an outstanding differential amount remains."
+  ],
+  "competing_interpretations": [
+    "Interpretation A (Strict Bar): A no-dues certificate or full and final discharge voucher operates as a complete accord and satisfaction, estopping a party from raising any subsequent claims for further amounts.",
+    "Interpretation B (Conditional/Rebuttable Bar): The issuance of a no-dues certificate does not automatically bar a party from claiming further amounts if they can establish that they are entitled to additional sums with adequate materials, or if the certificate was executed under coercion, economic pressure, or as a pre-condition to release admitted dues."
+  ],
+  "claims": [
+    {
+      "text": "raising claims which are genuine at a later date even after submission of such \"No-claim Certificate\". 11 (iii) Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing `No Due Certificate'.",
+      "cited_document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 15300,
+      "end": 15850,
+      "verdict": "supported",
+      "verifier_reason": "The cited text explicitly contains the verbatim statements and principles regarding raising genuine claims at a later date after submitting a 'No-claim Certificate' and that execution of a full and final discharge voucher does not bar a party from claiming further amounts if they establish entitlement with adequate materials."
+    },
+    {
+      "text": "routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated `no due certificates' or a `full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues.",
+      "cited_document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 58300,
+      "end": 58800,
+      "verdict": "supported",
+      "verifier_reason": "The cited text explicitly states that there is a 'routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated no due certificates' or a full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues,' which directly matches the claim."
+    }
+  ],
+  "missing_facts": [
+    "The readable copy of the signed no-dues certificate to verify its exact terms, date, and formatting.",
+    "Bank statements and payment advice records from the finance folder to verify actual cash flows and receipt dates between Aster and Horizon.",
+    "Direct evidence regarding the circumstances surrounding the execution of the no-dues certificate (specifically whether coercion or economic pressure was applied)."
+  ],
+  "uncertainty": [
+    "It remains unverified whether Horizon withheld admitted dues as a lever to force execution of the no-dues certificate.",
+    "Discrepancies exist in Horizon's replies regarding the exact date of payment (28 March versus 30 March)."
+  ],
+  "recommended_next_enquiries": [
+    "Obtain and inspect the bank statement entries and payment advices to reconcile the INR 80,000 received versus the INR 480,000 invoice total.",
+    "Locate and review a readable copy of the signed no-dues certificate.",
+    "Investigate factual evidence regarding the execution context of the certificate to support or refute allegations of pressure."
+  ],
+  "stop_reason": "completed",
+  "used_resources": [
+    "get_court_document",
+    "rag:plain",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-012e230ed552c956",
+    "sc-1834b6bd92570f3f",
+    "sc-26aa2adfaf277f30",
+    "sc-7e4e483983b04ca5",
+    "sc-a6aa042ca337af37",
+    "sc-ab2a746e4d3deaf9",
+    "sc-d49d61fc4803b680",
+    "sc-efbf193a24e75f12"
+  ],
+  "trace": [
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-012e230ed552c956",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "no-dues certificate effect on subsequent payment claims",
+      "hit_ids": [
+        "sc-efbf193a24e75f12",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "coercion duress no-dues certificate full and final settlement",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors",
+        "Ambica Construction vs. Union of India"
+      ],
+      "reason": "To examine the exact judicial consensus on whether a no-dues certificate or full and final settlement receipt invariably bars subsequent claims, particularly in cases involving coercion, undue influence, or economic duress.",
+      "kind": "cite_hop"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors",
+      "hit_ids": [
+        "sc-d49d61fc4803b680",
+        "sc-a6aa042ca337af37",
+        "sc-efbf193a24e75f12"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Ambica Construction vs. Union of India",
+      "hit_ids": [
+        "sc-1834b6bd92570f3f",
+        "sc-26aa2adfaf277f30",
+        "sc-7e4e483983b04ca5"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-1834b6bd92570f3f",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-1834b6bd92570f3f",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-1834b6bd92570f3f",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-1834b6bd92570f3f",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-26aa2adfaf277f30",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-26aa2adfaf277f30",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-26aa2adfaf277f30",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-26aa2adfaf277f30",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "completed"
+    }
+  ],
+  "usage": {
+    "model_calls": 5,
+    "input_tokens": 5470,
+    "output_tokens": 1168,
+    "elapsed_seconds": 45.285,
+    "cost_usd": 0.0,
+    "failed_calls": 4,
+    "retries": 4,
+    "cache_hits": 0,
+    "tool_calls": 32
+  },
+  "trial": 1,
+  "scores": {
+    "issue_coverage": 1.0,
+    "findings_covered": 3,
+    "findings_total": 3,
+    "evidence_coverage": 1.0,
+    "evidence_docs_hit": 4,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.6667,
+    "passages_hit": 4,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.5,
+    "competing_evidence_num": 2,
+    "competing_evidence_den": 4,
+    "competing_interpretations_stated": 2,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 2,
+    "citations_total": 2,
+    "claim_support": 1.0,
+    "claims_supported": 2,
+    "claims_total": 2,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 2,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 2,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0,
+    "false_rejection_denom": 0,
+    "resources_used": [
+      "get_court_document",
+      "rag:plain",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 5,
+    "input_tokens": 5470,
+    "output_tokens": 1168,
+    "elapsed_seconds": 45.285
+  }
+}

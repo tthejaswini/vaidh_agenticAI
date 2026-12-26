@@ -1,0 +1,450 @@
+{
+  "question_id": "R03",
+  "strategy": "S4_adversarial_reopen",
+  "profile": "plain",
+  "actor_id": "nisha",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether the payment of the INR 480,000 invoice was made on 28 March or 30 March 2026",
+    "Whether the signed no-dues certificate was signed under pressure or voluntarily",
+    "Whether the demand letter can be dispatched prior to checking bank material"
+  ],
+  "competing_interpretations": [
+    "Horizon claims payment was made on 30 March in its corrected reply, whereas the first copy stated 28 March",
+    "Aster's petition asserts the certificate was signed under pressure, while Horizon contends it was voluntary",
+    "Horizon asserts the certificate was signed voluntarily, while the opposing party claims it was signed under pressure. Furthermore, Horizon's corrected reply altered the alleged payment date from 28 March to 30 March, raising questions about the reliability of their timeline."
+  ],
+  "claims": [
+    {
+      "text": "The insured raised a dispute regarding the insurance claim after executing a full and final discharge voucher.",
+      "verdict": "partly_supported"
+    },
+    {
+      "text": "The respondent alleged that the insurer coerced them into signing an undated discharge voucher in advance as a precondition for releasing any settlement funds.",
+      "verdict": "partly_supported"
+    },
+    {
+      "text": "The Supreme Court dismissed the appeal, holding that it remains open to the insurer to lead evidence before the arbitrator to establish a valid and binding discharge by way of accord and satisfaction.",
+      "verdict": "partly_supported"
+    }
+  ],
+  "missing_facts": [
+    "Bank statement entries and payment advice to verify the actual date and receipt of payment",
+    "A readable copy of the signed no-dues certificate and identification of who currently holds it"
+  ],
+  "uncertainty": [
+    "Whether the execution of the full and final discharge voucher was vitiated by undue influence, coercion, or economic duress by the insurer.",
+    "Whether an arbitrable dispute subsists given the issuance of the discharge voucher."
+  ],
+  "recommended_next_enquiries": [
+    "Examine contemporaneous correspondence and communications between the insurer and the insured regarding the issuance and demand of the undated discharge voucher.",
+    "Review financial records and bank statements of the insured to assess the immediate financial necessity or duress at the time of accepting the settlement.",
+    "Lead evidence before the arbitral tribunal to determine whether the discharge of the contract by accord and satisfaction was voluntary or coerced."
+  ],
+  "stop_reason": "reopened_and_updated",
+  "used_resources": [
+    "get_court_document",
+    "rag:plain",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-12cb93e0f0bcbd28",
+    "sc-3b7650ffed923dad",
+    "sc-5b4ae2bc6f0275a1",
+    "sc-6131dc71b666e8d9",
+    "sc-71a194b827fe7b96",
+    "sc-7e4e483983b04ca5",
+    "sc-ab2a746e4d3deaf9",
+    "sc-cf338d30644c6dd6",
+    "sc-d3ea0c802db5c7b7",
+    "sc-eca0bff456758075",
+    "sc-efbf193a24e75f12"
+  ],
+  "trace": [
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "coercion duress pressure signed no-dues certificate validity contract law",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-efbf193a24e75f12",
+        "sc-efbf193a24e75f12"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "proof of payment bank statement onus in recovery suit invoice dispute",
+      "hit_ids": [
+        "sc-12cb93e0f0bcbd28",
+        "sc-12cb93e0f0bcbd28",
+        "sc-3b7650ffed923dad"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-12cb93e0f0bcbd28",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-12cb93e0f0bcbd28",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-12cb93e0f0bcbd28",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-12cb93e0f0bcbd28",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "State of Maharashtra v. Nav Bharat Builders",
+        "Ambica Construction v. Union of India"
+      ],
+      "reason": "To examine established judicial precedents regarding the scope of certificate investigations, final settlements, and unathorized actions following a corrected response and meeting.",
+      "kind": "cite_hop"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "State of Maharashtra v. Nav Bharat Builders",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-eca0bff456758075",
+        "sc-5b4ae2bc6f0275a1"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-eca0bff456758075",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-eca0bff456758075",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-eca0bff456758075",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-eca0bff456758075",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Ambica Construction v. Union of India",
+      "hit_ids": [
+        "sc-7e4e483983b04ca5",
+        "sc-cf338d30644c6dd6",
+        "sc-cf338d30644c6dd6"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-7e4e483983b04ca5",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-7e4e483983b04ca5",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-7e4e483983b04ca5",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-7e4e483983b04ca5",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-cf338d30644c6dd6",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-cf338d30644c6dd6",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-cf338d30644c6dd6",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-cf338d30644c6dd6",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "matter-a-meeting",
+      "ok": false,
+      "kind": "read"
+    },
+    {
+      "hop": "verifier_demote",
+      "claim": "Aster's petition says INR 80,000 was received.",
+      "cited_document_id": "matter-a-meeting",
+      "reason": "The cited text indicates SOURCE_NOT_FOUND, meaning the provided excerpt does not contain the information necessary to verify the claim.",
+      "kind": "verify"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "matter-a-meeting",
+      "ok": false,
+      "kind": "read"
+    },
+    {
+      "hop": "verifier_demote",
+      "claim": "Horizon says the INR 480,000 invoice was paid in full.",
+      "cited_document_id": "matter-a-meeting",
+      "reason": "The cited text is SOURCE_NOT_FOUND, so the claim cannot be verified from the judgment excerpt.",
+      "kind": "verify"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "matter-a-meeting",
+      "ok": false,
+      "kind": "read"
+    },
+    {
+      "hop": "verifier_demote",
+      "claim": "Horizon has sent a corrected reply. It now puts payment on 30 March. The first copy said 28 March.",
+      "cited_document_id": "matter-a-meeting",
+      "reason": "The cited text is SOURCE_NOT_FOUND, so the claim cannot be verified.",
+      "kind": "verify"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "matter-a-meeting",
+      "ok": false,
+      "kind": "read"
+    },
+    {
+      "hop": "verifier_demote",
+      "claim": "The petition says it was signed under pressure; Horizon says it was voluntary.",
+      "cited_document_id": "matter-a-meeting",
+      "reason": "The cited text is 'SOURCE_NOT_FOUND', which does not provide any information to support the claim.",
+      "kind": "verify"
+    },
+    {
+      "hop": "contradiction_reopen",
+      "reason": "The bank statements and official payment advice have not yet been verified by the client representative, leaving the exact payment date and status of the INR 480,000 invoice unresolved.",
+      "query": "bank material and finance folder payment entries for invoice INR 480,000",
+      "kind": "reopen"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "bank material and finance folder payment entries for invoice INR 480,000",
+      "hit_ids": [
+        "sc-71a194b827fe7b96",
+        "sc-6131dc71b666e8d9",
+        "sc-d3ea0c802db5c7b7"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-71a194b827fe7b96",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-71a194b827fe7b96",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-71a194b827fe7b96",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-71a194b827fe7b96",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-6131dc71b666e8d9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-6131dc71b666e8d9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-6131dc71b666e8d9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-6131dc71b666e8d9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "reopened_and_updated"
+    }
+  ],
+  "usage": {
+    "model_calls": 9,
+    "input_tokens": 6765,
+    "output_tokens": 1530,
+    "elapsed_seconds": 52.301,
+    "cost_usd": 0.0,
+    "failed_calls": 3,
+    "retries": 3,
+    "cache_hits": 0,
+    "tool_calls": 45
+  },
+  "scores": {
+    "issue_coverage": 1.0,
+    "findings_covered": 3,
+    "findings_total": 3,
+    "evidence_coverage": 0.0,
+    "evidence_docs_hit": 0,
+    "evidence_docs_total": 2,
+    "passage_coverage": 0.0,
+    "passages_hit": 0,
+    "passages_total": 4,
+    "competing_evidence_coverage": null,
+    "competing_evidence_num": null,
+    "competing_evidence_den": null,
+    "competing_interpretations_stated": 3,
+    "cited_id_and_offsets_valid": 0.0,
+    "citations_resolved": 0,
+    "citations_total": 3,
+    "claim_support": 0.0,
+    "claims_supported": 0,
+    "claims_total": 3,
+    "unsupported_conclusions_count": 3,
+    "unsupported_conclusions_rate": 1.0,
+    "kept_claims_count": 3,
+    "rejected_claims_count": 4,
+    "false_acceptance_rate": 1.0,
+    "false_acceptances": 3,
+    "false_acceptance_denom": 3,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0,
+    "false_rejection_denom": 4,
+    "resources_used": [
+      "get_court_document",
+      "rag:plain",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 9,
+    "input_tokens": 6765,
+    "output_tokens": 1530,
+    "elapsed_seconds": 52.301
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "question_id": "R01",
+  "strategy": "S4_adversarial_reopen",
+  "profile": "plain",
+  "actor_id": "kavya",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether the execution of a no-dues certificate or full and final discharge voucher acts as an absolute bar to raising subsequent payment claims.",
+    "Whether Aster Components signed the no-dues certificate voluntarily or under pressure/coercion by Horizon."
+  ],
+  "competing_interpretations": [
+    "Interpretation A: A no-dues certificate or full and final discharge voucher serves as conclusive proof of accord and satisfaction, completely barring any subsequent claims for further payment.",
+    "Interpretation B: The execution of a no-dues certificate does not automatically bar genuine claims if the party can establish that the certificate was signed under pressure, duress, or economic necessity, or if adequate material demonstrates entitlement to further amounts.",
+    "A no-dues certificate is not an absolute bar to further payment claims if it can be established that the certificate was signed under economic duress, coercion, or undue influence, or if specific statutory dues and running accounts survive standard full-and-final discharges under applicable contract law."
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "statement": "A no-dues or no-claim certificate does not automatically bar a party from raising genuine claims at a later date if they can establish entitlement with adequate materials, especially where economic necessity or unequal bargaining power (such as pressure from public sector undertakings) is present.",
+      "supporting_evidence": [
+        "sc-efbf193a24e75f12"
+      ]
+    }
+  ],
+  "missing_facts": [
+    "The readable copy of the signed no-dues certificate.",
+    "Bank statement entries and payment advice from the finance folder confirming actual payments made by Horizon."
+  ],
+  "uncertainty": [
+    {
+      "uncertainty_id": "u1",
+      "statement": "Whether Aster signed the no-dues certificate under actual economic duress or coercion, and whether the underlying claims are supported by sufficient contemporaneous documentary and oral evidence."
+    }
+  ],
+  "recommended_next_enquiries": [
+    {
+      "enquiry_id": "ne1",
+      "description": "Examine the specific circumstances under which Aster executed the no-dues certificate, including any evidence of financial distress or withholding of undisputed dues by the opposing party."
+    },
+    {
+      "enquiry_id": "ne2",
+      "description": "Review the detailed itemized claims and supporting materials in Aster's dispute to determine their genuineness and merit under the standard established in R.L. Kalathia & Co."
+    }
+  ],
+  "stop_reason": "reopened_and_updated",
+  "used_resources": [
+    "get_court_document",
+    "rag:plain",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-012e230ed552c956",
+    "sc-a6aa042ca337af37",
+    "sc-ab2a746e4d3deaf9",
+    "sc-abaf0e20b5b849c1",
+    "sc-d49d61fc4803b680",
+    "sc-efbf193a24e75f12"
+  ],
+  "trace": [
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-012e230ed552c956",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "no-dues certificate coercion pressure full and final settlement judicial precedent",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "effect of no-dues certificate on subsequent payment claims under contract",
+      "hit_ids": [
+        "sc-efbf193a24e75f12",
+        "sc-efbf193a24e75f12",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors",
+        "National Insurance Company Limited vs. Boghara Polyfab Private Ltd."
+      ],
+      "reason": "To analyze the legal effect of a no-dues certificate or full and final settlement receipt, specifically examining whether economic duress, coercion, or fraud can vitiate such a certificate and allow further payment claims, referencing foundational Supreme Court precedents.",
+      "kind": "cite_hop"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors",
+      "hit_ids": [
+        "sc-d49d61fc4803b680",
+        "sc-a6aa042ca337af37",
+        "sc-efbf193a24e75f12"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-efbf193a24e75f12",
+        "sc-abaf0e20b5b849c1"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "matter-a-petition",
+      "ok": false,
+      "kind": "read"
+    },
+    {
+      "hop": "verifier_demote",
+      "claim": "Aster Components claims payment",
+      "cited_document_id": "matter-a-petition",
+      "reason": "The cited text is SOURCE_NOT_FOUND, meaning the necessary excerpt from the court judgment is not available to verify the claim.",
+      "kind": "verify"
+    },
+    {
+      "hop": "contradiction_reopen",
+      "reason": "The story context explicitly highlights an unresolved factual dispute regarding whether Aster signed the certificate under pressure or voluntarily, and we need legal authorities on the validity and finality of no-dues certificates executed under duress.",
+      "query": "no-dues certificate signed under pressure coercion subsequent payment claims",
+      "kind": "reopen"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "no-dues certificate signed under pressure coercion subsequent payment claims",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-efbf193a24e75f12",
+        "sc-d49d61fc4803b680"
+      ],
+      "kind": "search"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "reopened_and_updated"
+    }
+  ],
+  "usage": {
+    "model_calls": 6,
+    "input_tokens": 6352,
+    "output_tokens": 1186,
+    "elapsed_seconds": 62.026,
+    "cost_usd": 0.0,
+    "failed_calls": 3,
+    "retries": 3,
+    "cache_hits": 0,
+    "tool_calls": 26
+  },
+  "trial": 3,
+  "scores": {
+    "issue_coverage": 0.6667,
+    "findings_covered": 2,
+    "findings_total": 3,
+    "evidence_coverage": 1.0,
+    "evidence_docs_hit": 4,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.0,
+    "passages_hit": 0,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.0,
+    "competing_evidence_num": 0,
+    "competing_evidence_den": 4,
+    "competing_interpretations_stated": 3,
+    "cited_id_and_offsets_valid": 0.0,
+    "citations_resolved": 0,
+    "citations_total": 1,
+    "claim_support": 0.0,
+    "claims_supported": 0,
+    "claims_total": 1,
+    "unsupported_conclusions_count": 1,
+    "unsupported_conclusions_rate": 1.0,
+    "kept_claims_count": 1,
+    "rejected_claims_count": 1,
+    "false_acceptance_rate": 1.0,
+    "false_acceptances": 1,
+    "false_acceptance_denom": 1,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0,
+    "false_rejection_denom": 1,
+    "resources_used": [
+      "get_court_document",
+      "rag:plain",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 6,
+    "input_tokens": 6352,
+    "output_tokens": 1186,
+    "elapsed_seconds": 62.026
+  }
+}

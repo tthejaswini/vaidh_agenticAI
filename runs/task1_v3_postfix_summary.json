@@ -1,0 +1,199 @@
+{
+  "experiment": "task1_v3_postfix",
+  "model": "gemini-3.1-flash-lite",
+  "valid_runs": 12,
+  "total_cells": 12,
+  "postfix_calls_spent": 52,
+  "per_approach": {
+    "single_agent": {
+      "valid": 3,
+      "total": 3,
+      "passes": 1
+    },
+    "static_pipeline": {
+      "valid": 3,
+      "total": 3,
+      "passes": 2
+    },
+    "plan_sequential": {
+      "valid": 3,
+      "total": 3,
+      "passes": 1
+    },
+    "plan_parallel_adaptive": {
+      "valid": 3,
+      "total": 3,
+      "passes": 1
+    }
+  },
+  "runs": [
+    {
+      "approach": "single_agent",
+      "case_id": "T1-A",
+      "model": "gemini-3.1-flash-lite",
+      "status": "unchanged_from_v3",
+      "source_file": "runs/task1_v3_gemini31/single_agent/T1-A/trial1.json",
+      "task_success": 1.0,
+      "planning_errors": 0,
+      "execution_errors": 0,
+      "get_story_document_errors": 0,
+      "model_calls": 3,
+      "seconds": 77.429,
+      "overlaps": 0
+    },
+    {
+      "approach": "single_agent",
+      "case_id": "T1-B",
+      "model": "gemini-3.1-flash-lite",
+      "status": "unchanged_from_v3",
+      "source_file": "runs/task1_v3_gemini31/single_agent/T1-B/trial1.json",
+      "task_success": 0.0,
+      "planning_errors": 0,
+      "execution_errors": 0,
+      "get_story_document_errors": 0,
+      "model_calls": 6,
+      "seconds": 71.047,
+      "overlaps": 0
+    },
+    {
+      "approach": "single_agent",
+      "case_id": "T1-C",
+      "model": "gemini-3.1-flash-lite",
+      "status": "unchanged_from_v3",
+      "source_file": "runs/task1_v3_gemini31/single_agent/T1-C/trial1.json",
+      "task_success": 0.0,
+      "planning_errors": 0,
+      "execution_errors": 0,
+      "get_story_document_errors": 0,
+      "model_calls": 4,
+      "seconds": 53.823,
+      "overlaps": 0
+    },
+    {
+      "approach": "static_pipeline",
+      "case_id": "T1-A",
+      "model": "gemini-3.1-flash-lite",
+      "status": "unchanged_from_v3",
+      "source_file": "runs/task1_v3_gemini31/static_pipeline/T1-A/trial1.json",
+      "task_success": 1.0,
+      "planning_errors": 3,
+      "execution_errors": 0,
+      "get_story_document_errors": 0,
+      "model_calls": 1,
+      "seconds": 3.658,
+      "overlaps": 0
+    },
+    {
+      "approach": "static_pipeline",
+      "case_id": "T1-B",
+      "model": "gemini-3.1-flash-lite",
+      "status": "unchanged_from_v3",
+      "source_file": "runs/task1_v3_gemini31/static_pipeline/T1-B/trial1.json",
+      "task_success": 1.0,
+      "planning_errors": 1,
+      "execution_errors": 0,
+      "get_story_document_errors": 0,
+      "model_calls": 1,
+      "seconds": 2.616,
+      "overlaps": 0
+    },
+    {
+      "approach": "static_pipeline",
+      "case_id": "T1-C",
+      "model": "gemini-3.1-flash-lite",
+      "status": "unchanged_from_v3",
+      "source_file": "runs/task1_v3_gemini31/static_pipeline/T1-C/trial1.json",
+      "task_success": 0.0,
+      "planning_errors": 2,
+      "execution_errors": 0,
+      "get_story_document_errors": 0,
+      "model_calls": 1,
+      "seconds": 2.9,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_sequential",
+      "case_id": "T1-A",
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun",
+      "source_file": "runs/task1_v3_postfix/plan_sequential/T1-A/trial1.json",
+      "task_success": 1.0,
+      "planning_errors": 0,
+      "execution_errors": 0,
+      "get_story_document_errors": 0,
+      "model_calls": 7,
+      "seconds": 65.037,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_sequential",
+      "case_id": "T1-B",
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun",
+      "source_file": "runs/task1_v3_postfix/plan_sequential/T1-B/trial1.json",
+      "task_success": 0.0,
+      "planning_errors": 0,
+      "execution_errors": 0,
+      "get_story_document_errors": 0,
+      "model_calls": 9,
+      "seconds": 161.819,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_sequential",
+      "case_id": "T1-C",
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun",
+      "source_file": "runs/task1_v3_postfix/plan_sequential/T1-C/trial1.json",
+      "task_success": 0.0,
+      "planning_errors": 1,
+      "execution_errors": 0,
+      "get_story_document_errors": 0,
+      "model_calls": 8,
+      "seconds": 12.836,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_parallel_adaptive",
+      "case_id": "T1-A",
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun",
+      "source_file": "runs/task1_v3_postfix/plan_parallel_adaptive/T1-A/trial1.json",
+      "task_success": 1.0,
+      "planning_errors": 0,
+      "execution_errors": 0,
+      "get_story_document_errors": 0,
+      "model_calls": 7,
+      "seconds": 167.654,
+      "overlaps": 1
+    },
+    {
+      "approach": "plan_parallel_adaptive",
+      "case_id": "T1-B",
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun",
+      "source_file": "runs/task1_v3_postfix/plan_parallel_adaptive/T1-B/trial1.json",
+      "task_success": 0.0,
+      "planning_errors": 0,
+      "execution_errors": 0,
+      "get_story_document_errors": 0,
+      "model_calls": 10,
+      "seconds": 141.64,
+      "overlaps": 1
+    },
+    {
+      "approach": "plan_parallel_adaptive",
+      "case_id": "T1-C",
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun",
+      "source_file": "runs/task1_v3_postfix/plan_parallel_adaptive/T1-C/trial1.json",
+      "task_success": 0.0,
+      "planning_errors": 0,
+      "execution_errors": 0,
+      "get_story_document_errors": 0,
+      "model_calls": 11,
+      "seconds": 67.429,
+      "overlaps": 2
+    }
+  ]
+}

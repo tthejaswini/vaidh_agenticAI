@@ -1,0 +1,51 @@
+{
+  "case_id": "T1-B",
+  "approach": "single_agent",
+  "actor_id": "arjun",
+  "model": "openai/gpt-oss-20b",
+  "brief": "I\u2019m ready to draft the brief, but I need a bit more information to locate the correct case files:\n\n1. **Case name or docket number** (e.g., \u201cSmith v. Jones, 2025\u2011CR\u20111234\u201d or \u201cCivil Action No. 2025\u2011CA\u20115678\u201d).\n2. **Court or jurisdiction** (e.g., \u201cU.S. District Court for the Southern District of New York\u201d).\n3. **Any specific document IDs** you already have (e.g., a docket entry, motion, or judgment ID).\n\nOnce I have those details, I can pull the relevant court documents, extract the two accounts, identify authorities, spot missing evidence, and outline the next steps for the team.",
+  "ask_user": [],
+  "plan": [],
+  "replan_log": [],
+  "task_intervals": [
+    {
+      "task_id": "single_agent",
+      "start_s": 0.0,
+      "end_s": 1.0682,
+      "depends_on": []
+    }
+  ],
+  "tool_history": [],
+  "seen_court_doc_ids": [],
+  "execution_errors": 0,
+  "final_available_docs": [
+    "matter-a-petition:v1",
+    "matter-a-response:v1"
+  ],
+  "usage": {
+    "model_calls": 1,
+    "input_tokens": 568,
+    "output_tokens": 289,
+    "elapsed_seconds": 1.068,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "tool_calls": 0
+  },
+  "scores": {
+    "task_success": 0.0,
+    "facts_hit": 0,
+    "facts_total": 5,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 0.0,
+    "capability_recall": 0.0,
+    "unnecessary_tools_used": [],
+    "planning_errors": 0,
+    "execution_errors": 0,
+    "redundant_execution": 0,
+    "parallel_overlaps": []
+  }
+}

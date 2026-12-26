@@ -1,0 +1,17 @@
+{
+  "frozen_at": "2026-12-23",
+  "files": {
+    "cases": {
+      "path": "evaluate/task5_stress_cases.json",
+      "sha256": "2dba22b4b7009b0b169b4b370a78c065259cc2e26ef0e26e71080405558824d4"
+    },
+    "labels": {
+      "path": "evaluate/task5_stress_labels.json",
+      "sha256": "2a187130245bf9fe0d979faab3e48ecb8e8d71aa5fcfaceb10860abd239f4ef6"
+    },
+    "scorer": {
+      "path": "evaluate/task5_stress_scoring.py",
+      "sha256": "1a1f7c8ad9077b2b54421823ce75d25a944457ca3aedd9b39dd2f297eed1addc"
+    }
+  }
+}

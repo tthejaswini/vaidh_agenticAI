@@ -1,0 +1,2861 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "trials": 3,
+  "note": "Claims count per run is small (typically 0-3 kept claims); FA/FR rates are computed on the agent's own kept/rejected claims.",
+  "scoring_methodology": {
+    "issue_coverage": "Token-overlap rubric (alphanumeric tokens len > 2, normalized by min(|A|, |B|)) between each reference required_finding and combined investigation output text (issues, competing_interpretations, claims, missing_facts) at threshold >= 0.30.",
+    "evidence_coverage": "Document-level recall: |needed_docs & found_docs| / |needed_docs|, where found_docs = evidence_doc_ids union cited_document_ids.",
+    "passage_coverage": "Passage-level recall: fraction of reference evidence_ids matched via [start, end] offset overlap on the same document_id, or >= 0.30 token overlap with a claim citing that document_id, or >= 0.35 token overlap with combined output when document_id is in found_docs.",
+    "false_acceptance_rate": "Computed on the agent's OWN kept claims (verdict != 'unsupported'): unsupported_kept / total_kept. A kept claim is supported if it matches reference evidence/supported claims or passes a source check against clean_v1 judgments.jsonl at the cited span.",
+    "false_rejection_rate": "Computed on the agent's OWN verifier-rejected claims (S3/S4 only; 'n/a' for S1/S2): supported_rejected / total_rejected."
+  },
+  "strategy_table": [
+    {
+      "strategy": "S1_retrieve_then_answer",
+      "question_id": "R01",
+      "profile": "plain",
+      "trials": 3,
+      "issue_coverage": {
+        "mean": 0.7778,
+        "min": 0.6667,
+        "max": 1.0
+      },
+      "evidence_coverage": {
+        "mean": 0.75,
+        "min": 0.75,
+        "max": 0.75
+      },
+      "passage_coverage": {
+        "mean": 0.2778,
+        "min": 0.1667,
+        "max": 0.3333
+      },
+      "competing_evidence_coverage": {
+        "mean": 0.25,
+        "min": 0.25,
+        "max": 0.25
+      },
+      "competing_interpretations_stated": {
+        "mean": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "cited_id_and_offsets_valid": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "claim_support": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "unsupported_conclusions_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "kept_claims": {
+        "mean": 1.6667,
+        "min": 1.0,
+        "max": 2.0
+      },
+      "rejected_claims": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_totals": "0/5",
+      "false_rejection_rate": "n/a",
+      "false_rejection_totals": "n/a",
+      "model_calls": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "total_tokens": {
+        "mean": 3061.3333,
+        "min": 2915.0,
+        "max": 3141.0
+      },
+      "elapsed_seconds": {
+        "mean": 7.6353,
+        "min": 3.016,
+        "max": 16.048
+      }
+    },
+    {
+      "strategy": "S1_retrieve_then_answer",
+      "question_id": "R02",
+      "profile": "plain",
+      "trials": 3,
+      "issue_coverage": {
+        "mean": 0.6667,
+        "min": 0.3333,
+        "max": 1.0
+      },
+      "evidence_coverage": {
+        "mean": 0.25,
+        "min": 0.25,
+        "max": 0.25
+      },
+      "passage_coverage": {
+        "mean": 0.3333,
+        "min": 0.3333,
+        "max": 0.3333
+      },
+      "competing_evidence_coverage": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "competing_interpretations_stated": {
+        "mean": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "cited_id_and_offsets_valid": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "claim_support": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "unsupported_conclusions_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "kept_claims": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "rejected_claims": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_totals": "0/3",
+      "false_rejection_rate": "n/a",
+      "false_rejection_totals": "n/a",
+      "model_calls": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "total_tokens": {
+        "mean": 2279.3333,
+        "min": 2238.0,
+        "max": 2314.0
+      },
+      "elapsed_seconds": {
+        "mean": 10.0837,
+        "min": 7.8,
+        "max": 13.014
+      }
+    },
+    {
+      "strategy": "S2_iterative",
+      "question_id": "R01",
+      "profile": "plain",
+      "trials": 3,
+      "issue_coverage": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "evidence_coverage": {
+        "mean": 0.8333,
+        "min": 0.75,
+        "max": 1.0
+      },
+      "passage_coverage": {
+        "mean": 0.6111,
+        "min": 0.5,
+        "max": 0.6667
+      },
+      "competing_evidence_coverage": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "competing_interpretations_stated": {
+        "mean": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "cited_id_and_offsets_valid": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "claim_support": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "unsupported_conclusions_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "kept_claims": {
+        "mean": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "rejected_claims": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_totals": "0/6",
+      "false_rejection_rate": "n/a",
+      "false_rejection_totals": "n/a",
+      "model_calls": {
+        "mean": 4.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "total_tokens": {
+        "mean": 6868.6667,
+        "min": 6647.0,
+        "max": 7022.0
+      },
+      "elapsed_seconds": {
+        "mean": 44.3623,
+        "min": 35.775,
+        "max": 52.936
+      }
+    },
+    {
+      "strategy": "S2_iterative",
+      "question_id": "R02",
+      "profile": "plain",
+      "trials": 3,
+      "issue_coverage": {
+        "mean": 0.6667,
+        "min": 0.6667,
+        "max": 0.6667
+      },
+      "evidence_coverage": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "passage_coverage": {
+        "mean": 0.4444,
+        "min": 0.3333,
+        "max": 0.5
+      },
+      "competing_evidence_coverage": {
+        "mean": 0.8333,
+        "min": 0.5,
+        "max": 1.0
+      },
+      "competing_interpretations_stated": {
+        "mean": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "cited_id_and_offsets_valid": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "claim_support": {
+        "mean": 0.8333,
+        "min": 0.5,
+        "max": 1.0
+      },
+      "unsupported_conclusions_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "kept_claims": {
+        "mean": 1.3333,
+        "min": 1.0,
+        "max": 2.0
+      },
+      "rejected_claims": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_totals": "0/4",
+      "false_rejection_rate": "n/a",
+      "false_rejection_totals": "n/a",
+      "model_calls": {
+        "mean": 4.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "total_tokens": {
+        "mean": 6815.6667,
+        "min": 6659.0,
+        "max": 6993.0
+      },
+      "elapsed_seconds": {
+        "mean": 46.422,
+        "min": 37.167,
+        "max": 52.444
+      }
+    },
+    {
+      "strategy": "S3_iterative_verified",
+      "question_id": "R01",
+      "profile": "metadata",
+      "trials": 3,
+      "issue_coverage": {
+        "mean": 0.6667,
+        "min": 0.3333,
+        "max": 1.0
+      },
+      "evidence_coverage": {
+        "mean": 0.9167,
+        "min": 0.75,
+        "max": 1.0
+      },
+      "passage_coverage": {
+        "mean": 0.2778,
+        "min": 0.1667,
+        "max": 0.3333
+      },
+      "competing_evidence_coverage": {
+        "mean": 0.25,
+        "min": 0.25,
+        "max": 0.25
+      },
+      "competing_interpretations_stated": {
+        "mean": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "cited_id_and_offsets_valid": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "claim_support": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "unsupported_conclusions_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "kept_claims": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "rejected_claims": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_totals": "0/3",
+      "false_rejection_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_rejection_totals": "0/0",
+      "model_calls": {
+        "mean": 4.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "total_tokens": {
+        "mean": 6129.0,
+        "min": 6037.0,
+        "max": 6193.0
+      },
+      "elapsed_seconds": {
+        "mean": 32.4017,
+        "min": 20.684,
+        "max": 48.371
+      }
+    },
+    {
+      "strategy": "S3_iterative_verified",
+      "question_id": "R01",
+      "profile": "plain",
+      "trials": 3,
+      "issue_coverage": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "evidence_coverage": {
+        "mean": 0.9167,
+        "min": 0.75,
+        "max": 1.0
+      },
+      "passage_coverage": {
+        "mean": 0.5,
+        "min": 0.1667,
+        "max": 0.6667
+      },
+      "competing_evidence_coverage": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "competing_interpretations_stated": {
+        "mean": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "cited_id_and_offsets_valid": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "claim_support": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "unsupported_conclusions_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "kept_claims": {
+        "mean": 1.6667,
+        "min": 1.0,
+        "max": 2.0
+      },
+      "rejected_claims": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_totals": "0/5",
+      "false_rejection_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_rejection_totals": "0/0",
+      "model_calls": {
+        "mean": 4.6667,
+        "min": 4.0,
+        "max": 5.0
+      },
+      "total_tokens": {
+        "mean": 6584.0,
+        "min": 6127.0,
+        "max": 6987.0
+      },
+      "elapsed_seconds": {
+        "mean": 31.504,
+        "min": 20.169,
+        "max": 45.285
+      }
+    },
+    {
+      "strategy": "S3_iterative_verified",
+      "question_id": "R02",
+      "profile": "metadata",
+      "trials": 3,
+      "issue_coverage": {
+        "mean": 0.6667,
+        "min": 0.6667,
+        "max": 0.6667
+      },
+      "evidence_coverage": {
+        "mean": 0.4167,
+        "min": 0.25,
+        "max": 0.5
+      },
+      "passage_coverage": {
+        "mean": 0.1111,
+        "min": 0.0,
+        "max": 0.1667
+      },
+      "competing_evidence_coverage": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "competing_interpretations_stated": {
+        "mean": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "cited_id_and_offsets_valid": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "claim_support": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "unsupported_conclusions_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "kept_claims": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "rejected_claims": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_totals": "0/3",
+      "false_rejection_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_rejection_totals": "0/0",
+      "model_calls": {
+        "mean": 4.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "total_tokens": {
+        "mean": 5998.0,
+        "min": 5853.0,
+        "max": 6114.0
+      },
+      "elapsed_seconds": {
+        "mean": 34.4463,
+        "min": 15.197,
+        "max": 44.619
+      }
+    },
+    {
+      "strategy": "S3_iterative_verified",
+      "question_id": "R02",
+      "profile": "plain",
+      "trials": 3,
+      "issue_coverage": {
+        "mean": 0.5556,
+        "min": 0.3333,
+        "max": 0.6667
+      },
+      "evidence_coverage": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "passage_coverage": {
+        "mean": 0.3333,
+        "min": 0.3333,
+        "max": 0.3333
+      },
+      "competing_evidence_coverage": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "competing_interpretations_stated": {
+        "mean": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "cited_id_and_offsets_valid": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "claim_support": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "unsupported_conclusions_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "kept_claims": {
+        "mean": 1.6667,
+        "min": 1.0,
+        "max": 2.0
+      },
+      "rejected_claims": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_totals": "0/5",
+      "false_rejection_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_rejection_totals": "0/0",
+      "model_calls": {
+        "mean": 4.6667,
+        "min": 4.0,
+        "max": 5.0
+      },
+      "total_tokens": {
+        "mean": 6294.0,
+        "min": 4634.0,
+        "max": 7439.0
+      },
+      "elapsed_seconds": {
+        "mean": 48.8637,
+        "min": 44.512,
+        "max": 53.216
+      }
+    },
+    {
+      "strategy": "S4_adversarial_reopen",
+      "question_id": "R01",
+      "profile": "metadata",
+      "trials": 3,
+      "issue_coverage": {
+        "mean": 0.7778,
+        "min": 0.6667,
+        "max": 1.0
+      },
+      "evidence_coverage": {
+        "mean": 0.9167,
+        "min": 0.75,
+        "max": 1.0
+      },
+      "passage_coverage": {
+        "mean": 0.3334,
+        "min": 0.1667,
+        "max": 0.6667
+      },
+      "competing_evidence_coverage": {
+        "mean": 0.3333,
+        "min": 0.25,
+        "max": 0.5
+      },
+      "competing_interpretations_stated": {
+        "mean": 3.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "cited_id_and_offsets_valid": {
+        "mean": 0.6667,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "claim_support": {
+        "mean": 0.6667,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "unsupported_conclusions_rate": {
+        "mean": 0.3333,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "kept_claims": {
+        "mean": 2.0,
+        "min": 1.0,
+        "max": 3.0
+      },
+      "rejected_claims": {
+        "mean": 1.3333,
+        "min": 0.0,
+        "max": 3.0
+      },
+      "false_acceptance_rate": {
+        "mean": 0.3333,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "false_acceptance_totals": "3/6",
+      "false_rejection_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_rejection_totals": "0/4",
+      "model_calls": {
+        "mean": 7.3333,
+        "min": 6.0,
+        "max": 9.0
+      },
+      "total_tokens": {
+        "mean": 9095.0,
+        "min": 7708.0,
+        "max": 10084.0
+      },
+      "elapsed_seconds": {
+        "mean": 49.6383,
+        "min": 23.538,
+        "max": 64.636
+      }
+    },
+    {
+      "strategy": "S4_adversarial_reopen",
+      "question_id": "R01",
+      "profile": "plain",
+      "trials": 3,
+      "issue_coverage": {
+        "mean": 0.8889,
+        "min": 0.6667,
+        "max": 1.0
+      },
+      "evidence_coverage": {
+        "mean": 0.9167,
+        "min": 0.75,
+        "max": 1.0
+      },
+      "passage_coverage": {
+        "mean": 0.3889,
+        "min": 0.0,
+        "max": 0.6667
+      },
+      "competing_evidence_coverage": {
+        "mean": 0.3333,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "competing_interpretations_stated": {
+        "mean": 3.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "cited_id_and_offsets_valid": {
+        "mean": 0.6667,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "claim_support": {
+        "mean": 0.3333,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "unsupported_conclusions_rate": {
+        "mean": 0.3333,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "kept_claims": {
+        "mean": 1.3333,
+        "min": 1.0,
+        "max": 2.0
+      },
+      "rejected_claims": {
+        "mean": 0.3333,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "false_acceptance_rate": {
+        "mean": 0.3333,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "false_acceptance_totals": "1/4",
+      "false_rejection_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_rejection_totals": "0/1",
+      "model_calls": {
+        "mean": 6.3333,
+        "min": 6.0,
+        "max": 7.0
+      },
+      "total_tokens": {
+        "mean": 7819.3333,
+        "min": 7280.0,
+        "max": 8640.0
+      },
+      "elapsed_seconds": {
+        "mean": 43.8543,
+        "min": 28.095,
+        "max": 62.026
+      }
+    },
+    {
+      "strategy": "S4_adversarial_reopen",
+      "question_id": "R02",
+      "profile": "metadata",
+      "trials": 3,
+      "issue_coverage": {
+        "mean": 0.7778,
+        "min": 0.6667,
+        "max": 1.0
+      },
+      "evidence_coverage": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "passage_coverage": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "competing_evidence_coverage": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "competing_interpretations_stated": {
+        "mean": 3.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "cited_id_and_offsets_valid": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "claim_support": {
+        "mean": 0.6667,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "unsupported_conclusions_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "kept_claims": {
+        "mean": 1.6667,
+        "min": 1.0,
+        "max": 2.0
+      },
+      "rejected_claims": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_totals": "0/5",
+      "false_rejection_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_rejection_totals": "0/0",
+      "model_calls": {
+        "mean": 6.0,
+        "min": 6.0,
+        "max": 6.0
+      },
+      "total_tokens": {
+        "mean": 8373.0,
+        "min": 7517.0,
+        "max": 9041.0
+      },
+      "elapsed_seconds": {
+        "mean": 47.208,
+        "min": 36.523,
+        "max": 54.675
+      }
+    },
+    {
+      "strategy": "S4_adversarial_reopen",
+      "question_id": "R02",
+      "profile": "plain",
+      "trials": 3,
+      "issue_coverage": {
+        "mean": 0.8889,
+        "min": 0.6667,
+        "max": 1.0
+      },
+      "evidence_coverage": {
+        "mean": 0.5,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "passage_coverage": {
+        "mean": 0.3889,
+        "min": 0.3333,
+        "max": 0.5
+      },
+      "competing_evidence_coverage": {
+        "mean": 0.8333,
+        "min": 0.5,
+        "max": 1.0
+      },
+      "competing_interpretations_stated": {
+        "mean": 3.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "cited_id_and_offsets_valid": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "claim_support": {
+        "mean": 0.6667,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "unsupported_conclusions_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "kept_claims": {
+        "mean": 2.3333,
+        "min": 2.0,
+        "max": 3.0
+      },
+      "rejected_claims": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_acceptance_totals": "0/7",
+      "false_rejection_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_rejection_totals": "0/0",
+      "model_calls": {
+        "mean": 7.3333,
+        "min": 7.0,
+        "max": 8.0
+      },
+      "total_tokens": {
+        "mean": 8576.0,
+        "min": 7775.0,
+        "max": 9961.0
+      },
+      "elapsed_seconds": {
+        "mean": 50.4897,
+        "min": 49.078,
+        "max": 51.486
+      }
+    }
+  ],
+  "runs": [
+    {
+      "strategy": "S1_retrieve_then_answer",
+      "question_id": "R01",
+      "profile": "plain",
+      "trial": 1,
+      "issue_coverage": 1.0,
+      "findings_covered": 3,
+      "findings_total": 3,
+      "evidence_coverage": 0.75,
+      "evidence_docs_hit": 3,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.3333,
+      "passages_hit": 2,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.25,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 1.0,
+      "claims_supported": 2,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 2,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 2,
+      "false_rejection_rate": null,
+      "false_rejections": 0,
+      "false_rejection_denom": null,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 1,
+      "input_tokens": 2391,
+      "output_tokens": 750,
+      "elapsed_seconds": 16.048
+    },
+    {
+      "strategy": "S1_retrieve_then_answer",
+      "question_id": "R01",
+      "profile": "plain",
+      "trial": 2,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 0.75,
+      "evidence_docs_hit": 3,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.3333,
+      "passages_hit": 2,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.25,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 1.0,
+      "claims_supported": 2,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 2,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 2,
+      "false_rejection_rate": null,
+      "false_rejections": 0,
+      "false_rejection_denom": null,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 1,
+      "input_tokens": 2391,
+      "output_tokens": 737,
+      "elapsed_seconds": 3.016
+    },
+    {
+      "strategy": "S1_retrieve_then_answer",
+      "question_id": "R01",
+      "profile": "plain",
+      "trial": 3,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 0.75,
+      "evidence_docs_hit": 3,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.1667,
+      "passages_hit": 1,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.25,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 1,
+      "citations_total": 1,
+      "claim_support": 1.0,
+      "claims_supported": 1,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": null,
+      "false_rejections": 0,
+      "false_rejection_denom": null,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 1,
+      "input_tokens": 2391,
+      "output_tokens": 524,
+      "elapsed_seconds": 3.842
+    },
+    {
+      "strategy": "S1_retrieve_then_answer",
+      "question_id": "R02",
+      "profile": "plain",
+      "trial": 1,
+      "issue_coverage": 1.0,
+      "findings_covered": 3,
+      "findings_total": 3,
+      "evidence_coverage": 0.25,
+      "evidence_docs_hit": 1,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.3333,
+      "passages_hit": 2,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 1,
+      "citations_total": 1,
+      "claim_support": 1.0,
+      "claims_supported": 1,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": null,
+      "false_rejections": 0,
+      "false_rejection_denom": null,
+      "resources_used": [
+        "rag:plain"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 1,
+      "input_tokens": 1799,
+      "output_tokens": 487,
+      "elapsed_seconds": 13.014
+    },
+    {
+      "strategy": "S1_retrieve_then_answer",
+      "question_id": "R02",
+      "profile": "plain",
+      "trial": 2,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 0.25,
+      "evidence_docs_hit": 1,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.3333,
+      "passages_hit": 2,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 1,
+      "citations_total": 1,
+      "claim_support": 1.0,
+      "claims_supported": 1,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": null,
+      "false_rejections": 0,
+      "false_rejection_denom": null,
+      "resources_used": [
+        "rag:plain"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 1,
+      "input_tokens": 1799,
+      "output_tokens": 515,
+      "elapsed_seconds": 7.8
+    },
+    {
+      "strategy": "S1_retrieve_then_answer",
+      "question_id": "R02",
+      "profile": "plain",
+      "trial": 3,
+      "issue_coverage": 0.3333,
+      "findings_covered": 1,
+      "findings_total": 3,
+      "evidence_coverage": 0.25,
+      "evidence_docs_hit": 1,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.3333,
+      "passages_hit": 2,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 1,
+      "citations_total": 1,
+      "claim_support": 1.0,
+      "claims_supported": 1,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": null,
+      "false_rejections": 0,
+      "false_rejection_denom": null,
+      "resources_used": [
+        "rag:plain"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 1,
+      "input_tokens": 1799,
+      "output_tokens": 439,
+      "elapsed_seconds": 9.437
+    },
+    {
+      "strategy": "S2_iterative",
+      "question_id": "R01",
+      "profile": "plain",
+      "trial": 1,
+      "issue_coverage": 1.0,
+      "findings_covered": 3,
+      "findings_total": 3,
+      "evidence_coverage": 0.75,
+      "evidence_docs_hit": 3,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.6667,
+      "passages_hit": 4,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 2,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 1.0,
+      "claims_supported": 2,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 2,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 2,
+      "false_rejection_rate": null,
+      "false_rejections": 0,
+      "false_rejection_denom": null,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 4,
+      "input_tokens": 5429,
+      "output_tokens": 1218,
+      "elapsed_seconds": 44.376
+    },
+    {
+      "strategy": "S2_iterative",
+      "question_id": "R01",
+      "profile": "plain",
+      "trial": 2,
+      "issue_coverage": 1.0,
+      "findings_covered": 3,
+      "findings_total": 3,
+      "evidence_coverage": 0.75,
+      "evidence_docs_hit": 3,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.5,
+      "passages_hit": 3,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 2,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 1.0,
+      "claims_supported": 2,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 2,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 2,
+      "false_rejection_rate": null,
+      "false_rejections": 0,
+      "false_rejection_denom": null,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 4,
+      "input_tokens": 5728,
+      "output_tokens": 1209,
+      "elapsed_seconds": 52.936
+    },
+    {
+      "strategy": "S2_iterative",
+      "question_id": "R01",
+      "profile": "plain",
+      "trial": 3,
+      "issue_coverage": 1.0,
+      "findings_covered": 3,
+      "findings_total": 3,
+      "evidence_coverage": 1.0,
+      "evidence_docs_hit": 4,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.6667,
+      "passages_hit": 4,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 2,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 1.0,
+      "claims_supported": 2,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 2,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 2,
+      "false_rejection_rate": null,
+      "false_rejections": 0,
+      "false_rejection_denom": null,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 4,
+      "input_tokens": 5705,
+      "output_tokens": 1317,
+      "elapsed_seconds": 35.775
+    },
+    {
+      "strategy": "S2_iterative",
+      "question_id": "R02",
+      "profile": "plain",
+      "trial": 1,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 0.5,
+      "evidence_docs_hit": 2,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.5,
+      "passages_hit": 3,
+      "passages_total": 6,
+      "competing_evidence_coverage": 1.0,
+      "competing_evidence_num": 2,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 0.5,
+      "claims_supported": 1,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": null,
+      "false_rejections": 0,
+      "false_rejection_denom": null,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 4,
+      "input_tokens": 5591,
+      "output_tokens": 1204,
+      "elapsed_seconds": 52.444
+    },
+    {
+      "strategy": "S2_iterative",
+      "question_id": "R02",
+      "profile": "plain",
+      "trial": 2,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 0.5,
+      "evidence_docs_hit": 2,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.3333,
+      "passages_hit": 2,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 1,
+      "citations_total": 1,
+      "claim_support": 1.0,
+      "claims_supported": 1,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": null,
+      "false_rejections": 0,
+      "false_rejection_denom": null,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 4,
+      "input_tokens": 5830,
+      "output_tokens": 829,
+      "elapsed_seconds": 49.655
+    },
+    {
+      "strategy": "S2_iterative",
+      "question_id": "R02",
+      "profile": "plain",
+      "trial": 3,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 0.5,
+      "evidence_docs_hit": 2,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.5,
+      "passages_hit": 3,
+      "passages_total": 6,
+      "competing_evidence_coverage": 1.0,
+      "competing_evidence_num": 2,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 1.0,
+      "claims_supported": 2,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 2,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 2,
+      "false_rejection_rate": null,
+      "false_rejections": 0,
+      "false_rejection_denom": null,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 4,
+      "input_tokens": 5681,
+      "output_tokens": 1312,
+      "elapsed_seconds": 37.167
+    },
+    {
+      "strategy": "S3_iterative_verified",
+      "question_id": "R01",
+      "profile": "plain",
+      "trial": 1,
+      "issue_coverage": 1.0,
+      "findings_covered": 3,
+      "findings_total": 3,
+      "evidence_coverage": 1.0,
+      "evidence_docs_hit": 4,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.6667,
+      "passages_hit": 4,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 2,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 1.0,
+      "claims_supported": 2,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 2,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 2,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 5,
+      "input_tokens": 5470,
+      "output_tokens": 1168,
+      "elapsed_seconds": 45.285
+    },
+    {
+      "strategy": "S3_iterative_verified",
+      "question_id": "R01",
+      "profile": "plain",
+      "trial": 2,
+      "issue_coverage": 1.0,
+      "findings_covered": 3,
+      "findings_total": 3,
+      "evidence_coverage": 0.75,
+      "evidence_docs_hit": 3,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.6667,
+      "passages_hit": 4,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 2,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 1.0,
+      "claims_supported": 2,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 2,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 2,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 5,
+      "input_tokens": 5841,
+      "output_tokens": 1146,
+      "elapsed_seconds": 20.169
+    },
+    {
+      "strategy": "S3_iterative_verified",
+      "question_id": "R01",
+      "profile": "plain",
+      "trial": 3,
+      "issue_coverage": 1.0,
+      "findings_covered": 3,
+      "findings_total": 3,
+      "evidence_coverage": 1.0,
+      "evidence_docs_hit": 4,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.1667,
+      "passages_hit": 1,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 2,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 1,
+      "citations_total": 1,
+      "claim_support": 1.0,
+      "claims_supported": 1,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 4,
+      "input_tokens": 5194,
+      "output_tokens": 933,
+      "elapsed_seconds": 29.058
+    },
+    {
+      "strategy": "S3_iterative_verified",
+      "question_id": "R02",
+      "profile": "plain",
+      "trial": 1,
+      "issue_coverage": 0.3333,
+      "findings_covered": 1,
+      "findings_total": 3,
+      "evidence_coverage": 0.5,
+      "evidence_docs_hit": 2,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.3333,
+      "passages_hit": 2,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 1,
+      "citations_total": 1,
+      "claim_support": 1.0,
+      "claims_supported": 1,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 4,
+      "input_tokens": 3807,
+      "output_tokens": 827,
+      "elapsed_seconds": 44.512
+    },
+    {
+      "strategy": "S3_iterative_verified",
+      "question_id": "R02",
+      "profile": "plain",
+      "trial": 2,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 0.5,
+      "evidence_docs_hit": 2,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.3333,
+      "passages_hit": 2,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 1.0,
+      "claims_supported": 2,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 2,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 2,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 5,
+      "input_tokens": 6382,
+      "output_tokens": 1057,
+      "elapsed_seconds": 48.863
+    },
+    {
+      "strategy": "S3_iterative_verified",
+      "question_id": "R02",
+      "profile": "plain",
+      "trial": 3,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 0.5,
+      "evidence_docs_hit": 2,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.3333,
+      "passages_hit": 2,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 1.0,
+      "claims_supported": 2,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 2,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 2,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 5,
+      "input_tokens": 5626,
+      "output_tokens": 1183,
+      "elapsed_seconds": 53.216
+    },
+    {
+      "strategy": "S4_adversarial_reopen",
+      "question_id": "R01",
+      "profile": "plain",
+      "trial": 1,
+      "issue_coverage": 1.0,
+      "findings_covered": 3,
+      "findings_total": 3,
+      "evidence_coverage": 0.75,
+      "evidence_docs_hit": 3,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.6667,
+      "passages_hit": 4,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 2,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 3,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 1.0,
+      "claims_supported": 2,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 2,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 2,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 7,
+      "input_tokens": 6903,
+      "output_tokens": 1737,
+      "elapsed_seconds": 41.442
+    },
+    {
+      "strategy": "S4_adversarial_reopen",
+      "question_id": "R01",
+      "profile": "plain",
+      "trial": 2,
+      "issue_coverage": 1.0,
+      "findings_covered": 3,
+      "findings_total": 3,
+      "evidence_coverage": 1.0,
+      "evidence_docs_hit": 4,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.5,
+      "passages_hit": 3,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 2,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 3,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 1,
+      "citations_total": 1,
+      "claim_support": 0.0,
+      "claims_supported": 0,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 6,
+      "input_tokens": 6098,
+      "output_tokens": 1182,
+      "elapsed_seconds": 28.095
+    },
+    {
+      "strategy": "S4_adversarial_reopen",
+      "question_id": "R01",
+      "profile": "plain",
+      "trial": 3,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 1.0,
+      "evidence_docs_hit": 4,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.0,
+      "passages_hit": 0,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.0,
+      "competing_evidence_num": 0,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 3,
+      "cited_id_and_offsets_valid": 0.0,
+      "citations_resolved": 0,
+      "citations_total": 1,
+      "claim_support": 0.0,
+      "claims_supported": 0,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 1,
+      "unsupported_conclusions_rate": 1.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 1,
+      "false_acceptance_rate": 1.0,
+      "false_acceptances": 1,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 1,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 6,
+      "input_tokens": 6352,
+      "output_tokens": 1186,
+      "elapsed_seconds": 62.026
+    },
+    {
+      "strategy": "S4_adversarial_reopen",
+      "question_id": "R02",
+      "profile": "plain",
+      "trial": 1,
+      "issue_coverage": 1.0,
+      "findings_covered": 3,
+      "findings_total": 3,
+      "evidence_coverage": 0.5,
+      "evidence_docs_hit": 2,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.5,
+      "passages_hit": 3,
+      "passages_total": 6,
+      "competing_evidence_coverage": 1.0,
+      "competing_evidence_num": 2,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 3,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 3,
+      "citations_total": 3,
+      "claim_support": 1.0,
+      "claims_supported": 3,
+      "claims_total": 3,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 3,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 3,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 8,
+      "input_tokens": 7953,
+      "output_tokens": 2008,
+      "elapsed_seconds": 51.486
+    },
+    {
+      "strategy": "S4_adversarial_reopen",
+      "question_id": "R02",
+      "profile": "plain",
+      "trial": 2,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 0.5,
+      "evidence_docs_hit": 2,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.3333,
+      "passages_hit": 2,
+      "passages_total": 6,
+      "competing_evidence_coverage": 1.0,
+      "competing_evidence_num": 2,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 3,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 0.0,
+      "claims_supported": 0,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 2,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 2,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 7,
+      "input_tokens": 6449,
+      "output_tokens": 1543,
+      "elapsed_seconds": 49.078
+    },
+    {
+      "strategy": "S4_adversarial_reopen",
+      "question_id": "R02",
+      "profile": "plain",
+      "trial": 3,
+      "issue_coverage": 1.0,
+      "findings_covered": 3,
+      "findings_total": 3,
+      "evidence_coverage": 0.5,
+      "evidence_docs_hit": 2,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.3333,
+      "passages_hit": 2,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 3,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 1.0,
+      "claims_supported": 2,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 2,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 2,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:plain",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 7,
+      "input_tokens": 6094,
+      "output_tokens": 1681,
+      "elapsed_seconds": 50.905
+    },
+    {
+      "strategy": "S3_iterative_verified",
+      "question_id": "R01",
+      "profile": "metadata",
+      "trial": 1,
+      "issue_coverage": 1.0,
+      "findings_covered": 3,
+      "findings_total": 3,
+      "evidence_coverage": 1.0,
+      "evidence_docs_hit": 4,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.3333,
+      "passages_hit": 2,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.25,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 1,
+      "citations_total": 1,
+      "claim_support": 1.0,
+      "claims_supported": 1,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:metadata",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 4,
+      "input_tokens": 5271,
+      "output_tokens": 766,
+      "elapsed_seconds": 28.15
+    },
+    {
+      "strategy": "S3_iterative_verified",
+      "question_id": "R01",
+      "profile": "metadata",
+      "trial": 2,
+      "issue_coverage": 0.3333,
+      "findings_covered": 1,
+      "findings_total": 3,
+      "evidence_coverage": 1.0,
+      "evidence_docs_hit": 4,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.1667,
+      "passages_hit": 1,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.25,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 1,
+      "citations_total": 1,
+      "claim_support": 1.0,
+      "claims_supported": 1,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:metadata",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 4,
+      "input_tokens": 5358,
+      "output_tokens": 799,
+      "elapsed_seconds": 48.371
+    },
+    {
+      "strategy": "S3_iterative_verified",
+      "question_id": "R01",
+      "profile": "metadata",
+      "trial": 3,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 0.75,
+      "evidence_docs_hit": 3,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.3333,
+      "passages_hit": 2,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.25,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 1,
+      "citations_total": 1,
+      "claim_support": 1.0,
+      "claims_supported": 1,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:metadata",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 4,
+      "input_tokens": 5336,
+      "output_tokens": 857,
+      "elapsed_seconds": 20.684
+    },
+    {
+      "strategy": "S3_iterative_verified",
+      "question_id": "R02",
+      "profile": "metadata",
+      "trial": 1,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 0.5,
+      "evidence_docs_hit": 2,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.1667,
+      "passages_hit": 1,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 1,
+      "citations_total": 1,
+      "claim_support": 1.0,
+      "claims_supported": 1,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:metadata",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 4,
+      "input_tokens": 5157,
+      "output_tokens": 870,
+      "elapsed_seconds": 15.197
+    },
+    {
+      "strategy": "S3_iterative_verified",
+      "question_id": "R02",
+      "profile": "metadata",
+      "trial": 2,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 0.5,
+      "evidence_docs_hit": 2,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.0,
+      "passages_hit": 0,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 1,
+      "citations_total": 1,
+      "claim_support": 1.0,
+      "claims_supported": 1,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:metadata",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 4,
+      "input_tokens": 5099,
+      "output_tokens": 754,
+      "elapsed_seconds": 44.619
+    },
+    {
+      "strategy": "S3_iterative_verified",
+      "question_id": "R02",
+      "profile": "metadata",
+      "trial": 3,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 0.25,
+      "evidence_docs_hit": 1,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.1667,
+      "passages_hit": 1,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 2,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 1,
+      "citations_total": 1,
+      "claim_support": 1.0,
+      "claims_supported": 1,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:metadata",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 4,
+      "input_tokens": 5227,
+      "output_tokens": 887,
+      "elapsed_seconds": 43.523
+    },
+    {
+      "strategy": "S4_adversarial_reopen",
+      "question_id": "R01",
+      "profile": "metadata",
+      "trial": 1,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 1.0,
+      "evidence_docs_hit": 4,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.1667,
+      "passages_hit": 1,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.25,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 3,
+      "cited_id_and_offsets_valid": 0.0,
+      "citations_resolved": 0,
+      "citations_total": 3,
+      "claim_support": 0.0,
+      "claims_supported": 0,
+      "claims_total": 3,
+      "unsupported_conclusions_count": 3,
+      "unsupported_conclusions_rate": 1.0,
+      "kept_claims_count": 3,
+      "rejected_claims_count": 1,
+      "false_acceptance_rate": 1.0,
+      "false_acceptances": 3,
+      "false_acceptance_denom": 3,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 1,
+      "resources_used": [
+        "get_court_document",
+        "rag:metadata",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 6,
+      "input_tokens": 6476,
+      "output_tokens": 1232,
+      "elapsed_seconds": 23.538
+    },
+    {
+      "strategy": "S4_adversarial_reopen",
+      "question_id": "R01",
+      "profile": "metadata",
+      "trial": 2,
+      "issue_coverage": 1.0,
+      "findings_covered": 3,
+      "findings_total": 3,
+      "evidence_coverage": 0.75,
+      "evidence_docs_hit": 3,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.6667,
+      "passages_hit": 4,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 2,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 3,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 1.0,
+      "claims_supported": 2,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 2,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 2,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:metadata",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 7,
+      "input_tokens": 8431,
+      "output_tokens": 1653,
+      "elapsed_seconds": 60.741
+    },
+    {
+      "strategy": "S4_adversarial_reopen",
+      "question_id": "R01",
+      "profile": "metadata",
+      "trial": 3,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 1.0,
+      "evidence_docs_hit": 4,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.1667,
+      "passages_hit": 1,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.25,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 4,
+      "competing_interpretations_stated": 3,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 1,
+      "citations_total": 1,
+      "claim_support": 1.0,
+      "claims_supported": 1,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 3,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 3,
+      "resources_used": [
+        "get_court_document",
+        "rag:metadata",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 9,
+      "input_tokens": 7662,
+      "output_tokens": 1831,
+      "elapsed_seconds": 64.636
+    },
+    {
+      "strategy": "S4_adversarial_reopen",
+      "question_id": "R02",
+      "profile": "metadata",
+      "trial": 1,
+      "issue_coverage": 1.0,
+      "findings_covered": 3,
+      "findings_total": 3,
+      "evidence_coverage": 0.5,
+      "evidence_docs_hit": 2,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.0,
+      "passages_hit": 0,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 3,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 1.0,
+      "claims_supported": 2,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 2,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 2,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:metadata",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 6,
+      "input_tokens": 7452,
+      "output_tokens": 1589,
+      "elapsed_seconds": 36.523
+    },
+    {
+      "strategy": "S4_adversarial_reopen",
+      "question_id": "R02",
+      "profile": "metadata",
+      "trial": 2,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 0.5,
+      "evidence_docs_hit": 2,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.0,
+      "passages_hit": 0,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 3,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 1,
+      "citations_total": 1,
+      "claim_support": 0.0,
+      "claims_supported": 0,
+      "claims_total": 1,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 1,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 1,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:metadata",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 6,
+      "input_tokens": 6269,
+      "output_tokens": 1248,
+      "elapsed_seconds": 50.426
+    },
+    {
+      "strategy": "S4_adversarial_reopen",
+      "question_id": "R02",
+      "profile": "metadata",
+      "trial": 3,
+      "issue_coverage": 0.6667,
+      "findings_covered": 2,
+      "findings_total": 3,
+      "evidence_coverage": 0.5,
+      "evidence_docs_hit": 2,
+      "evidence_docs_total": 4,
+      "passage_coverage": 0.0,
+      "passages_hit": 0,
+      "passages_total": 6,
+      "competing_evidence_coverage": 0.5,
+      "competing_evidence_num": 1,
+      "competing_evidence_den": 2,
+      "competing_interpretations_stated": 3,
+      "cited_id_and_offsets_valid": 1.0,
+      "citations_resolved": 2,
+      "citations_total": 2,
+      "claim_support": 1.0,
+      "claims_supported": 2,
+      "claims_total": 2,
+      "unsupported_conclusions_count": 0,
+      "unsupported_conclusions_rate": 0.0,
+      "kept_claims_count": 2,
+      "rejected_claims_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptances": 0,
+      "false_acceptance_denom": 2,
+      "false_rejection_rate": 0.0,
+      "false_rejections": 0,
+      "false_rejection_denom": 0,
+      "resources_used": [
+        "get_court_document",
+        "rag:metadata",
+        "unit:citations",
+        "unit:conclusions",
+        "unit:extractive_summaries"
+      ],
+      "retrieval_modes_used": [
+        "dense_bge_m3"
+      ],
+      "model_calls": 6,
+      "input_tokens": 7228,
+      "output_tokens": 1333,
+      "elapsed_seconds": 54.675
+    }
+  ],
+  "r03_evolving_demonstration": {
+    "label": "demonstration",
+    "versions": {
+      "v1_only": {
+        "scores": {
+          "issue_coverage": 0.6667,
+          "findings_covered": 2,
+          "findings_total": 3,
+          "evidence_coverage": 0.0,
+          "evidence_docs_hit": 0,
+          "evidence_docs_total": 2,
+          "passage_coverage": 0.0,
+          "passages_hit": 0,
+          "passages_total": 4,
+          "competing_evidence_coverage": null,
+          "competing_evidence_num": null,
+          "competing_evidence_den": null,
+          "competing_interpretations_stated": 3,
+          "cited_id_and_offsets_valid": 0.0,
+          "citations_resolved": 0,
+          "citations_total": 3,
+          "claim_support": 0.0,
+          "claims_supported": 0,
+          "claims_total": 3,
+          "unsupported_conclusions_count": 3,
+          "unsupported_conclusions_rate": 1.0,
+          "kept_claims_count": 3,
+          "rejected_claims_count": 5,
+          "false_acceptance_rate": 1.0,
+          "false_acceptances": 3,
+          "false_acceptance_denom": 3,
+          "false_rejection_rate": 0.0,
+          "false_rejections": 0,
+          "false_rejection_denom": 5,
+          "resources_used": [
+            "get_court_document",
+            "rag:plain",
+            "unit:citations",
+            "unit:conclusions",
+            "unit:extractive_summaries"
+          ],
+          "retrieval_modes_used": [
+            "dense_bge_m3"
+          ],
+          "model_calls": 10,
+          "input_tokens": 6977,
+          "output_tokens": 2208,
+          "elapsed_seconds": 0.147
+        },
+        "issues_count": 2,
+        "claims_count": 3,
+        "missing_facts": [
+          "Bank statements or financial records verifying the alleged receipt of INR 80,000 by the petitioner.",
+          "Bank statements, remittance advices, or transaction logs verifying the respondent's payment of INR 480,000 under reference TXN-CEDAR-17 on 28 March 2026.",
+          "Contemporaneous communications, emails, or witness accounts concerning the circumstances surrounding the execution and demand of the no-dues certificate on 29 March 2026."
+        ],
+        "recommended_next_enquiries": [
+          "Examine the complete records and correspondence surrounding the execution of the 'No Demand Certificate' to determine if coercion or undue influence occurred.",
+          "Review the pleadings and initial Section 20 application filed under the Arbitration Act to verify the presence or absence of the coercion plea.",
+          "Evaluate precedent applications regarding the survival of arbitration clauses upon the issuance of satisfaction vouchers or 'No Demand Certificates'."
+        ]
+      },
+      "v2_plus_meeting": {
+        "scores": {
+          "issue_coverage": 1.0,
+          "findings_covered": 3,
+          "findings_total": 3,
+          "evidence_coverage": 0.0,
+          "evidence_docs_hit": 0,
+          "evidence_docs_total": 2,
+          "passage_coverage": 0.0,
+          "passages_hit": 0,
+          "passages_total": 4,
+          "competing_evidence_coverage": null,
+          "competing_evidence_num": null,
+          "competing_evidence_den": null,
+          "competing_interpretations_stated": 3,
+          "cited_id_and_offsets_valid": 0.0,
+          "citations_resolved": 0,
+          "citations_total": 3,
+          "claim_support": 0.0,
+          "claims_supported": 0,
+          "claims_total": 3,
+          "unsupported_conclusions_count": 3,
+          "unsupported_conclusions_rate": 1.0,
+          "kept_claims_count": 3,
+          "rejected_claims_count": 4,
+          "false_acceptance_rate": 1.0,
+          "false_acceptances": 3,
+          "false_acceptance_denom": 3,
+          "false_rejection_rate": 0.0,
+          "false_rejections": 0,
+          "false_rejection_denom": 4,
+          "resources_used": [
+            "get_court_document",
+            "rag:plain",
+            "unit:citations",
+            "unit:conclusions",
+            "unit:extractive_summaries"
+          ],
+          "retrieval_modes_used": [
+            "dense_bge_m3"
+          ],
+          "model_calls": 9,
+          "input_tokens": 6765,
+          "output_tokens": 1530,
+          "elapsed_seconds": 52.301
+        },
+        "issues_count": 3,
+        "claims_count": 3,
+        "missing_facts": [
+          "Bank statement entries and payment advice to verify the actual date and receipt of payment",
+          "A readable copy of the signed no-dues certificate and identification of who currently holds it"
+        ],
+        "recommended_next_enquiries": [
+          "Examine contemporaneous correspondence and communications between the insurer and the insured regarding the issuance and demand of the undated discharge voucher.",
+          "Review financial records and bank statements of the insured to assess the immediate financial necessity or duress at the time of accepting the settlement.",
+          "Lead evidence before the arbitral tribunal to determine whether the discharge of the contract by accord and satisfaction was voluntary or coerced."
+        ]
+      }
+    }
+  }
+}

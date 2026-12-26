@@ -1,0 +1,82 @@
+[
+  {
+    "source": "runs/task1/plan_parallel_adaptive/T1-A/trial1.json",
+    "component": "tool",
+    "reason": "Tool failure or unavailability during execution"
+  },
+  {
+    "source": "runs/task1/plan_parallel_adaptive/T1-B/trial1.json",
+    "component": "reasoning",
+    "reason": "Incorrect inference or missing fact despite available tools"
+  },
+  {
+    "source": "runs/task1/plan_parallel_adaptive/T1-B/trial2.json",
+    "component": "reasoning",
+    "reason": "Incorrect inference or missing fact despite available tools"
+  },
+  {
+    "source": "runs/task1/plan_parallel_adaptive/T1-B/trial3.json",
+    "component": "reasoning",
+    "reason": "Incorrect inference or missing fact despite available tools"
+  },
+  {
+    "source": "runs/task1/plan_parallel_adaptive/T1-C/trial1.json",
+    "component": "tool",
+    "reason": "Tool failure or unavailability during execution"
+  },
+  {
+    "source": "runs/task1/plan_sequential/T1-A/trial1.json",
+    "component": "tool",
+    "reason": "Tool failure or unavailability during execution"
+  },
+  {
+    "source": "runs/task1/plan_sequential/T1-B/trial1.json",
+    "component": "reasoning",
+    "reason": "Incorrect inference or missing fact despite available tools"
+  },
+  {
+    "source": "runs/task1/plan_sequential/T1-C/trial1.json",
+    "component": "planning",
+    "reason": "Plan dependency or unnecessary tool selection defect"
+  },
+  {
+    "source": "runs/task1/single_agent/T1-A/trial1.json",
+    "component": "none",
+    "reason": "No failure detected"
+  },
+  {
+    "source": "runs/task1/single_agent/T1-B/trial1.json",
+    "component": "reasoning",
+    "reason": "Incorrect inference or missing fact despite available tools"
+  },
+  {
+    "source": "runs/task1/single_agent/T1-B/trial2.json",
+    "component": "reasoning",
+    "reason": "Incorrect inference or missing fact despite available tools"
+  },
+  {
+    "source": "runs/task1/single_agent/T1-B/trial3.json",
+    "component": "reasoning",
+    "reason": "Incorrect inference or missing fact despite available tools"
+  },
+  {
+    "source": "runs/task1/single_agent/T1-C/trial1.json",
+    "component": "reasoning",
+    "reason": "Incorrect inference or missing fact despite available tools"
+  },
+  {
+    "source": "runs/task1/static_pipeline/T1-A/trial1.json",
+    "component": "planning",
+    "reason": "Plan dependency or unnecessary tool selection defect"
+  },
+  {
+    "source": "runs/task1/static_pipeline/T1-B/trial1.json",
+    "component": "none",
+    "reason": "No failure detected"
+  },
+  {
+    "source": "runs/task1/static_pipeline/T1-C/trial1.json",
+    "component": "planning",
+    "reason": "Plan dependency or unnecessary tool selection defect"
+  }
+]

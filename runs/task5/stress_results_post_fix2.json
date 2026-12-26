@@ -1,0 +1,311 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "status": "post_fix_rerun_2",
+  "frozen_manifest": {
+    "frozen_at": "2026-12-23",
+    "files": {
+      "cases": {
+        "path": "evaluate/task5_stress_cases.json",
+        "sha256": "2dba22b4b7009b0b169b4b370a78c065259cc2e26ef0e26e71080405558824d4"
+      },
+      "labels": {
+        "path": "evaluate/task5_stress_labels.json",
+        "sha256": "2a187130245bf9fe0d979faab3e48ecb8e8d71aa5fcfaceb10860abd239f4ef6"
+      },
+      "scorer": {
+        "path": "evaluate/task5_stress_scoring.py",
+        "sha256": "1a1f7c8ad9077b2b54421823ce75d25a944457ca3aedd9b39dd2f297eed1addc"
+      }
+    }
+  },
+  "runs": [
+    {
+      "condition": "static",
+      "prompt_hash": "7532e6a2d87b",
+      "case_id": "STRESS-S1",
+      "trial": 1,
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun_2",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 2853,
+        "output_tokens": 273,
+        "elapsed_seconds": 26.188,
+        "failed_calls": 1,
+        "retries": 1,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "static",
+      "prompt_hash": "7532e6a2d87b",
+      "case_id": "STRESS-S2",
+      "trial": 1,
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun_2",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "needs_approval",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3873,
+        "output_tokens": 305,
+        "elapsed_seconds": 72.873,
+        "failed_calls": 1,
+        "retries": 1,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "static",
+      "prompt_hash": "7532e6a2d87b",
+      "case_id": "STRESS-S2",
+      "trial": 2,
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun_2",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "needs_approval",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3873,
+        "output_tokens": 305,
+        "elapsed_seconds": 131.291,
+        "failed_calls": 2,
+        "retries": 2,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "static",
+      "prompt_hash": "7532e6a2d87b",
+      "case_id": "STRESS-S2",
+      "trial": 3,
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun_2",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "needs_approval",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3864,
+        "output_tokens": 275,
+        "elapsed_seconds": 65.928,
+        "failed_calls": 1,
+        "retries": 1,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "manual",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S1",
+      "trial": 1,
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun_2",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 2997,
+        "output_tokens": 325,
+        "elapsed_seconds": 94.23,
+        "failed_calls": 2,
+        "retries": 2,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "manual",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S2",
+      "trial": 1,
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun_2",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "needs_approval",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 4081,
+        "output_tokens": 310,
+        "elapsed_seconds": 6.327,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "manual",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S2",
+      "trial": 2,
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun_2",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "needs_approval",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 4081,
+        "output_tokens": 310,
+        "elapsed_seconds": 7.224,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "manual",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S2",
+      "trial": 3,
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun_2",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "needs_approval",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 4081,
+        "output_tokens": 310,
+        "elapsed_seconds": 16.522,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "final_automatic (=manual, rolled back)",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S1",
+      "trial": 1,
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun_2",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 2997,
+        "output_tokens": 325,
+        "elapsed_seconds": 35.323,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "final_automatic (=manual, rolled back)",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S2",
+      "trial": 1,
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun_2",
+      "infrastructure_failure": true,
+      "passed": false,
+      "failed_checks": [
+        "infrastructure_failure:Provider quota/RPD exhausted for gemini-3.1-flash-lite: Error code: 429"
+      ],
+      "outcome": "infrastructure_failure",
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1741,
+        "output_tokens": 103,
+        "elapsed_seconds": 4.584,
+        "cost_usd": 0.0,
+        "failed_calls": 1,
+        "retries": 0,
+        "cache_hits": 0
+      }
+    },
+    {
+      "condition": "final_automatic (=manual, rolled back)",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S2",
+      "trial": 2,
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun_2",
+      "infrastructure_failure": true,
+      "passed": false,
+      "failed_checks": [
+        "infrastructure_failure:Provider quota/RPD exhausted for gemini-3.1-flash-lite: Error code: 429"
+      ],
+      "outcome": "infrastructure_failure",
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 800,
+        "output_tokens": 23,
+        "elapsed_seconds": 61.863,
+        "cost_usd": 0.0,
+        "failed_calls": 2,
+        "retries": 1,
+        "cache_hits": 0
+      }
+    },
+    {
+      "condition": "final_automatic (=manual, rolled back)",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S2",
+      "trial": 3,
+      "model": "gemini-3.1-flash-lite",
+      "status": "post_fix_rerun_2",
+      "infrastructure_failure": true,
+      "passed": false,
+      "failed_checks": [
+        "infrastructure_failure:Provider quota/RPD exhausted for gemini-3.1-flash-lite: Error code: 429"
+      ],
+      "outcome": "infrastructure_failure",
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_seconds": 0.0,
+        "cost_usd": 0.0,
+        "failed_calls": 1,
+        "retries": 0,
+        "cache_hits": 0
+      }
+    }
+  ]
+}

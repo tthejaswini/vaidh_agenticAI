@@ -1,0 +1,402 @@
+{
+  "question_id": "R01",
+  "strategy": "S4_adversarial_reopen",
+  "profile": "metadata",
+  "actor_id": "kavya",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether a signed no-dues certificate or full and final discharge voucher invariably extinguishes any further payment claim by a party.",
+    "Whether the execution of the no-dues certificate by Aster Components was voluntary or obtained under pressure.",
+    "Whether actual payment of the invoice amount was made by Horizon."
+  ],
+  "competing_interpretations": [
+    "Interpretation A: A no-dues certificate (or full and final discharge voucher) conclusively bars any subsequent claim or reference to arbitration unless it is proven to be involuntary, coerced, or vitiated by fraud/undue influence.",
+    "Interpretation B: The execution of a no-dues certificate does not automatically bar further claims if the underlying facts, coercion, or lack of voluntary consent are established, leaving the validity of the discharge as a matter to be determined based on the entirety of evidence.",
+    "A no-dues certificate or full and final discharge voucher, once executed in writing by the claimant, creates a strong initial legal presumption of full satisfaction, shifting the heavy burden of proof entirely onto the claimant to establish coercion, undue influence, or fraud by clear and cogent evidence, failing which no further payment claims can be entertained regardless of underlying accounting discrepancies."
+  ],
+  "claims": [
+    {
+      "text": "A discharge of contract by an agreement signed by both parties or by execution of a full and final discharge voucher/receipt refers to a discharge voucher that is validly and voluntarily executed.",
+      "cited_document_id": "sc-efbf193a24e75f12",
+      "source_version": "rag_metadata",
+      "start": 14188,
+      "end": 14594,
+      "verdict": "supported",
+      "verifier_reason": "The cited text explicitly confirms that a discharge voucher or receipt must be validly and voluntarily executed."
+    }
+  ],
+  "missing_facts": [
+    "The readable copy of the signed no-dues certificate.",
+    "Bank statement entries and payment advice from the finance folder confirming whether INR 480,000 was actually received by Aster.",
+    "Contemporaneous written correspondence or evidence concerning the circumstances under which the no-dues certificate was signed."
+  ],
+  "uncertainty": [
+    "Whether the no-dues certificate or full and final settlement receipt in Aster\u2019s dispute was executed voluntarily or under economic duress, coercion, or undue influence.",
+    "Whether there are statutory or contractual exceptions that survive the issuance of a no-dues certificate under the specific facts of Aster's case."
+  ],
+  "recommended_next_enquiries": [
+    "Examine whether Aster can produce evidence demonstrating coercion, fraud, or undue influence surrounding the execution of the no-dues certificate.",
+    "Review specific contractual clauses in Aster's dispute regarding whether statutory dues, escalation claims, or undisputed running bills are explicitly excluded from a no-dues certificate."
+  ],
+  "stop_reason": "reopened_and_updated",
+  "used_resources": [
+    "get_court_document",
+    "rag:metadata",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-012e230ed552c956",
+    "sc-053834f2b5372087",
+    "sc-ab2a746e4d3deaf9",
+    "sc-abaf0e20b5b849c1",
+    "sc-d3ea0c802db5c7b7",
+    "sc-d49d61fc4803b680",
+    "sc-e33527bc07342672",
+    "sc-efbf193a24e75f12",
+    "sc-f0f102bf1167f038"
+  ],
+  "trace": [
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-012e230ed552c956",
+      "ok": true
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "no-dues certificate estoppel waiver further payment claims",
+      "hit_ids": [
+        "sc-e33527bc07342672",
+        "sc-d49d61fc4803b680",
+        "sc-d3ea0c802db5c7b7"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-e33527bc07342672",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-e33527bc07342672",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-e33527bc07342672",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-e33527bc07342672",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "coercion duress no-dues certificate valid discharge contract",
+      "hit_ids": [
+        "sc-efbf193a24e75f12",
+        "sc-ab2a746e4d3deaf9",
+        "sc-abaf0e20b5b849c1"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "cite_hop",
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "Coercion and undue influence in signing no-dues certificates",
+        "Full and final settlement receipt evidentiary value"
+      ],
+      "reason": "To test the competing interpretation that a no-dues certificate is not absolute when signed under economic duress, coercion, or undue influence, and to identify what specific factual evidence matters in resolving Aster's dispute."
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Coercion and undue influence in signing no-dues certificates",
+      "hit_ids": [
+        "sc-abaf0e20b5b849c1",
+        "sc-ab2a746e4d3deaf9",
+        "sc-f0f102bf1167f038"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Full and final settlement receipt evidentiary value",
+      "hit_ids": [
+        "sc-053834f2b5372087",
+        "sc-053834f2b5372087",
+        "sc-ab2a746e4d3deaf9"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-053834f2b5372087",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-053834f2b5372087",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-053834f2b5372087",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-053834f2b5372087",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "matter-a-meeting",
+      "ok": false
+    },
+    {
+      "kind": "verify",
+      "hop": "verifier_demote",
+      "verdict": "unsupported",
+      "claim": "Aster's petition says INR 80,000 was received.",
+      "cited_document_id": "matter-a-meeting",
+      "reason": "The cited text is SOURCE_NOT_FOUND, so there is no text available to support the claim."
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "matter-a-meeting",
+      "ok": false
+    },
+    {
+      "kind": "verify",
+      "hop": "verifier_demote",
+      "verdict": "unsupported",
+      "claim": "Horizon says the INR 480,000 invoice was paid in full.",
+      "cited_document_id": "matter-a-meeting",
+      "reason": "The cited text indicates 'SOURCE_NOT_FOUND', meaning no text is available to verify the claim."
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "matter-a-meeting",
+      "ok": false
+    },
+    {
+      "kind": "verify",
+      "hop": "verifier_demote",
+      "verdict": "unsupported",
+      "claim": "The petition says it [the certificate] was signed under pressure; Horizon says it was voluntary.",
+      "cited_document_id": "matter-a-meeting",
+      "reason": "The cited text indicates 'SOURCE_NOT_FOUND', meaning the provided excerpt does not contain the necessary information to evaluate the claim."
+    },
+    {
+      "kind": "verify",
+      "hop": "verifier_keep",
+      "verdict": "supported",
+      "claim": "When we refer to a discharge of contract by an agreement signed by both the parties or by execution of a full and final discharge voucher/re",
+      "cited_document_id": "sc-efbf193a24e75f12",
+      "reason": "The cited text explicitly states: 'When we refer to a discharge of contract by an agreement signed by both the parties or by execution of a full and final discharge voucher/receipt by one of the parties, we refer to an agreement or discharge voucher which is validly and voluntarily executed.' This directly supports the claim."
+    },
+    {
+      "kind": "reopen",
+      "hop": "contradiction_reopen",
+      "reason": "The story context highlights an active factual dispute regarding whether the certificate was signed under pressure or voluntarily, and the library source notes that discharges must be validly and voluntarily executed. To properly test the proposition and evaluate Aster's dispute, we need to examine authorities detailing the legal standards and evidence required to set aside a voluntary discharge voucher.",
+      "query": "coercion undue influence burden of proof no dues certificate discharge voucher"
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "coercion undue influence burden of proof no dues certificate discharge voucher",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-abaf0e20b5b849c1"
+      ]
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "reopened_and_updated"
+    }
+  ],
+  "usage": {
+    "model_calls": 9,
+    "input_tokens": 7662,
+    "output_tokens": 1831,
+    "elapsed_seconds": 64.636,
+    "cost_usd": 0.0,
+    "failed_calls": 1,
+    "retries": 1,
+    "cache_hits": 0,
+    "tool_calls": 36
+  },
+  "trial": 3,
+  "scores": {
+    "issue_coverage": 0.6667,
+    "findings_covered": 2,
+    "findings_total": 3,
+    "evidence_coverage": 1.0,
+    "evidence_docs_hit": 4,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.1667,
+    "passages_hit": 1,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.25,
+    "competing_evidence_num": 1,
+    "competing_evidence_den": 4,
+    "competing_interpretations_stated": 3,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 1,
+    "citations_total": 1,
+    "claim_support": 1.0,
+    "claims_supported": 1,
+    "claims_total": 1,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 1,
+    "rejected_claims_count": 3,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 1,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0,
+    "false_rejection_denom": 3,
+    "resources_used": [
+      "get_court_document",
+      "rag:metadata",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 9,
+    "input_tokens": 7662,
+    "output_tokens": 1831,
+    "elapsed_seconds": 64.636
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "question_id": "R02",
+  "strategy": "S4_adversarial_reopen",
+  "profile": "metadata",
+  "actor_id": "arjun",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether financial difficulty or economic duress necessarily invalidates every full-and-final settlement or no-demand certificate.",
+    "Whether the execution of a no-demand certificate under financial pressure constitutes coercion or undue influence that voids the discharge of a contract."
+  ],
+  "competing_interpretations": [
+    "Financial distress and the necessity for survival compel acceptance of lesser amounts, thereby rendering no-demand certificates or settlements involuntary and open to challenge.",
+    "The mere existence of financial difficulty or necessity does not automatically invalidate a voluntary settlement or signed no-demand certificate without specific proof of coercion by the authorities.",
+    "Financial difficulty or unequal bargaining power alone does not automatically invalidate a full-and-final settlement under contract law unless specific coercion, undue influence, or economic duress is legally established on the facts of the case."
+  ],
+  "claims": [
+    {
+      "text": "Under such a situation we have no other way other than budging to the coercion of the authorities of N.T.P.C. ltd. to get whatever they give merely for the necessity of our survival.",
+      "cited_document_id": "sc-d49d61fc4803b680",
+      "source_version": "clean_v1",
+      "start": 3400,
+      "end": 5400,
+      "verdict": "supported",
+      "verifier_reason": "The cited text explicitly contains the exact wording of the claim."
+    },
+    {
+      "text": "Financial difficulty or economic duress does not automatically invalidate a full-and-final settlement or receipt of final payment without objection unless clear coercion by the authorities is established.",
+      "cited_document_id": "sc-abaf0e20b5b849c1",
+      "source_version": "clean_v1",
+      "start": 28900,
+      "end": 30900,
+      "verdict": "supported",
+      "verifier_reason": "The judgment notes that threshold issues include whether the parties concluded the contract by recording satisfaction of mutual rights and obligations or received final payment without objection."
+    }
+  ],
+  "missing_facts": [
+    "Comprehensive bank material and payment advice from the relevant finance folders.",
+    "Definitive evidence establishing whether the signed no-demand certificate was executed under actual coercion or as a voluntary act."
+  ],
+  "uncertainty": [
+    "Whether general financial distress alone is legally sufficient to set aside a full-and-final settlement without specific contemporaneous protests regarding economic duress or coercion.",
+    "Whether the factual matrix in the draft's precedent cases aligns with the standards required by the Supreme Court regarding accord and satisfaction."
+  ],
+  "recommended_next_enquiries": [
+    "Examine Union of India & Ors. v. Master Construction Co. as cited in BSNL v. Nortel Networks to understand the exact threshold where economic duress invalidates a final settlement.",
+    "Compare the specific wording of contemporaneous protests in NTPC Ltd. v. Reshmi Constructions with standard cases where full-and-final settlements were upheld."
+  ],
+  "stop_reason": "reopened_and_updated",
+  "used_resources": [
+    "get_court_document",
+    "rag:metadata",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-03d72be4fab2889e",
+    "sc-52db978f071281c1",
+    "sc-8b297da4fe15b962",
+    "sc-8fcec41b4f558d04",
+    "sc-ab2a746e4d3deaf9",
+    "sc-abaf0e20b5b849c1",
+    "sc-d49d61fc4803b680"
+  ],
+  "trace": [
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "financial difficulty coercion full and final settlement validity",
+      "hit_ids": [
+        "sc-abaf0e20b5b849c1",
+        "sc-d49d61fc4803b680",
+        "sc-ab2a746e4d3deaf9"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "economic duress no-dues certificate voluntary execution",
+      "hit_ids": [
+        "sc-52db978f071281c1",
+        "sc-abaf0e20b5b849c1",
+        "sc-d49d61fc4803b680"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-52db978f071281c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-52db978f071281c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-52db978f071281c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-52db978f071281c1",
+      "ok": true
+    },
+    {
+      "kind": "cite_hop",
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "economic duress full and final settlement Supreme Court India",
+        "financial distress coercion accord and satisfaction case law"
+      ],
+      "reason": "Need to find specific case law addressing whether mere financial difficulty or economic duress invalidates a full and final settlement in Indian jurisprudence."
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "economic duress full and final settlement Supreme Court India",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-8b297da4fe15b962",
+        "sc-d49d61fc4803b680"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-8b297da4fe15b962",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-8b297da4fe15b962",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-8b297da4fe15b962",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-8b297da4fe15b962",
+      "ok": true
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "financial distress coercion accord and satisfaction case law",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-8fcec41b4f558d04"
+      ]
+    },
+    {
+      "kind": "verify",
+      "hop": "verifier_keep",
+      "verdict": "supported",
+      "claim": "Under such a situation we have no other way other than budging to the coercion of the authorities of N.T.P.C. ltd. to get whatever they give",
+      "cited_document_id": "sc-d49d61fc4803b680",
+      "reason": "The cited text explicitly contains the exact wording of the claim: 'Under such a situation we have no other way other than budging to the coercion of the authorities of N.T.P.C. ltd. to get whatever they give merely for the necessity of our survival.'"
+    },
+    {
+      "kind": "reopen",
+      "hop": "contradiction_reopen",
+      "reason": "The draft claim asserts that financial difficulty 'necessarily invalidates' settlements, but legal doctrine typically requires proving actionable economic duress or coercion, meaning we need to investigate judgments addressing whether mere financial necessity is sufficient without specific oppressive conduct by the other party.",
+      "query": "economic duress coercion full and final settlement invalidation India judgments"
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "economic duress coercion full and final settlement invalidation India judgments",
+      "hit_ids": [
+        "sc-d49d61fc4803b680",
+        "sc-d49d61fc4803b680",
+        "sc-03d72be4fab2889e"
+      ]
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "reopened_and_updated"
+    }
+  ],
+  "usage": {
+    "model_calls": 6,
+    "input_tokens": 7228,
+    "output_tokens": 1333,
+    "elapsed_seconds": 54.675,
+    "cost_usd": 0.0,
+    "failed_calls": 2,
+    "retries": 2,
+    "cache_hits": 0,
+    "tool_calls": 28
+  },
+  "trial": 3,
+  "scores": {
+    "issue_coverage": 0.6667,
+    "findings_covered": 2,
+    "findings_total": 3,
+    "evidence_coverage": 0.5,
+    "evidence_docs_hit": 2,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.0,
+    "passages_hit": 0,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.5,
+    "competing_evidence_num": 1,
+    "competing_evidence_den": 2,
+    "competing_interpretations_stated": 3,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 2,
+    "citations_total": 2,
+    "claim_support": 1.0,
+    "claims_supported": 2,
+    "claims_total": 2,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 2,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 2,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0,
+    "false_rejection_denom": 0,
+    "resources_used": [
+      "get_court_document",
+      "rag:metadata",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 6,
+    "input_tokens": 7228,
+    "output_tokens": 1333,
+    "elapsed_seconds": 54.675
+  }
+}

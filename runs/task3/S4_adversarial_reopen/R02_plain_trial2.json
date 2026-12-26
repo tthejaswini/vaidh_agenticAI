@@ -1,0 +1,227 @@
+{
+  "question_id": "R02",
+  "strategy": "S4_adversarial_reopen",
+  "profile": "plain",
+  "actor_id": "arjun",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether financial difficulty and economic necessity necessarily invalidate every full-and-final settlement or no-demand certificate as a matter of law."
+  ],
+  "competing_interpretations": [
+    "Interpretation A: Financial distress, economic duress, or the necessity to receive admitted dues for survival can vitiate a full-and-final settlement or no-demand certificate if coercion or helplessness is established.",
+    "Interpretation B: The mere execution of a full-and-final settlement receipt, discharge voucher, or no-demand certificate is not automatically a bar to a claim or arbitration when its validity is challenged, but it requires factual examination of whether accord and satisfaction was genuinely and legally reached rather than invalidating settlements per se.",
+    "The opposing view is that economic duress or financial necessity alone does not automatically invalidate a full-and-final settlement or discharge voucher unless specific, contemporaneous factual evidence demonstrates coercion, fraud, or undue influence that overbore the party's free will. Mere unequal bargaining power or financial distress is insufficient to set aside a voluntary settlement receipt without a distinct causal link to improper pressure by the opposing party."
+  ],
+  "claims": [
+    {
+      "text": "Under such a situation, it may be argued that there was no other way other than yielding to the pressure of the authorities of N.T.P.C. ltd. to accept whatever was offered, as suggested by the claimants.",
+      "cited_document_id": "sc-d49d61fc4803b680",
+      "source_version": "clean_v1",
+      "start": 3400,
+      "end": 5400,
+      "verdict": "partly_supported",
+      "verifier_reason": "The source text contains the statement regarding coercion, but softening the wording is necessary to accurately reflect the limits and perspective of the claimants as presented in the text."
+    },
+    {
+      "text": "None of the three cases relied on by the appellant appear to establish a proposition that mere execution of a full and final settlement receipt or a discharge voucher is an absolute bar to arbitration, particularly when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.",
+      "cited_document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 51000,
+      "end": 53000,
+      "verdict": "partly_supported",
+      "verifier_reason": "The text is softened to accurately reflect the scope and interpretation of the authorities cited."
+    }
+  ],
+  "missing_facts": [
+    "The specific bank material and payment records for the disputed transactions.",
+    "A readable copy of the signed no-demand certificate to verify its exact terms and execution context.",
+    "Detailed evidence regarding whether Horizon or the authorities actually exerted improper pressure, coercion, or withheld admitted dues improperly as a condition precedent."
+  ],
+  "uncertainty": [
+    "Whether the execution of the no-demand certificate in the specific matter was truly voluntary or induced by economic coercion.",
+    "Whether the exact financial condition at the time of signing reached the threshold required under case law to vitiate the settlement."
+  ],
+  "recommended_next_enquiries": [
+    "Retrieve and review the bank statement entries and payment advice to confirm payment flows.",
+    "Locate and inspect a readable copy of the signed no-demand certificate.",
+    "Examine whether the opposing party insisted on the discharge voucher as a condition precedent for releasing admitted dues."
+  ],
+  "stop_reason": "challenger_softened_no_reopen",
+  "used_resources": [
+    "get_court_document",
+    "rag:plain",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-649bcb272dd36a69",
+    "sc-ab2a746e4d3deaf9",
+    "sc-d49d61fc4803b680"
+  ],
+  "trace": [
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "full and final settlement economic duress financial difficulty coercion India",
+      "hit_ids": [
+        "sc-d49d61fc4803b680",
+        "sc-ab2a746e4d3deaf9",
+        "sc-649bcb272dd36a69"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "no dues certificate validity coercion undue influence judgment",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "economic duress full and final settlement Supreme Court of India",
+        "financial distress coercion accord and satisfaction case law"
+      ],
+      "reason": "Need to investigate whether financial difficulty or economic duress is recognized by Indian courts as a ground to invalidate a full-and-final settlement, as the currently reviewed cases generally uphold such settlements unless coercion, fraud, or undue influence is specifically established.",
+      "kind": "cite_hop"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "economic duress full and final settlement Supreme Court of India",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "challenger_softened_no_reopen",
+      "reason": "The retained claims and legal principles are clear that execution of a settlement receipt is not an absolute bar if challenged on valid grounds like coercion, but financial necessity alone requires specific factual establishment of vitiated consent rather than standing as an automatic rule of invalidation.",
+      "kind": "challenge"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "challenger_softened_no_reopen"
+    }
+  ],
+  "usage": {
+    "model_calls": 7,
+    "input_tokens": 6449,
+    "output_tokens": 1543,
+    "elapsed_seconds": 49.078,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 0,
+    "tool_calls": 14
+  },
+  "trial": 2,
+  "scores": {
+    "issue_coverage": 0.6667,
+    "findings_covered": 2,
+    "findings_total": 3,
+    "evidence_coverage": 0.5,
+    "evidence_docs_hit": 2,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.3333,
+    "passages_hit": 2,
+    "passages_total": 6,
+    "competing_evidence_coverage": 1.0,
+    "competing_evidence_num": 2,
+    "competing_evidence_den": 2,
+    "competing_interpretations_stated": 3,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 2,
+    "citations_total": 2,
+    "claim_support": 0.0,
+    "claims_supported": 0,
+    "claims_total": 2,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 2,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 2,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0,
+    "false_rejection_denom": 0,
+    "resources_used": [
+      "get_court_document",
+      "rag:plain",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 7,
+    "input_tokens": 6449,
+    "output_tokens": 1543,
+    "elapsed_seconds": 49.078
+  }
+}

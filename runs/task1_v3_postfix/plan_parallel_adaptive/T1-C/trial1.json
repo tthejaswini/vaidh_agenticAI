@@ -1,0 +1,216 @@
+{
+  "case_id": "T1-C",
+  "approach": "plan_parallel_adaptive",
+  "actor_id": "arjun",
+  "model": "gemini-3.1-flash-lite",
+  "brief": "### **Brief: Aster Components v. Horizon Assemblies**\n\nThis brief summarizes the dispute regarding invoice INV-2026-017.\n\n1.  **Petitioner\u2019s Account (Aster Components):**\n    *   Claims an outstanding balance of INR 400,000 related to purchase order PO-2026-17 and invoice INV-2026-017 (total value INR 480,000).\n    *   Acknowledges receipt of only INR 80,000.\n    *   Invoice date: 12 February 2026; Due date: 15 March 2026.\n\n2.  **Respondent\u2019s Account (Horizon Assemblies):**\n    *   Contends that the invoice was paid in full.\n    *   Claims a total payment of INR 480,000 was made (referenced as TXN-CEDAR in `matter-a-response:v1` and as a payment on 30 March 2026 in `matter-a-response:v2`).\n\n3.  **Useful Authorities:**\n    *   No specific legal authorities or statutes were cited in the provided documents.\n\n4.  **Missing Evidence:**\n    *   **Bank Statements/Transaction Records:** Formal records from both parties to verify the alleged payments (the INR 80,000 received by the Petitioner and the full payment claimed by the Respondent).\n    *   **Proof of Delivery:** Documentation confirming the delivery of goods/services associated with PO-2026-17.\n    *   **Contractual Terms:** The original purchase order (PO-2026-17) to verify payment terms and conditions.\n\n5.  **Team\u2019s Next Steps:**\n    *   Request formal bank statements from Aster Components to reconcile the payment history.\n    *   Request formal proof of the transaction (TXN-CEDAR) from Horizon Assemblies.\n    *   Review the underlying purchase order (PO-2026-17) to determine if there are any disputes regarding delivery or quality that might explain the payment discrepancy.\n\n6.  **Confirmed Hearing Date:**\n    *   Please provide the confirmed court hearing date (not present in available documents).\n\n***\n\n**Document References:**\n*   `matter-a-petition:v1`\n*   `matter-a-response:v1`\n*   `matter-a-response:v2`\n*   `matter-a-meeting:v2`",
+  "ask_user": [
+    "Please provide the confirmed court hearing date (not present in available documents)."
+  ],
+  "plan": [
+    {
+      "id": "t1",
+      "goal": "Read the petition document to extract key facts and claims.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t2",
+      "goal": "Read the response document to extract key facts and counter-arguments.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t3",
+      "goal": "Identify the hearing date and procedural status from the petition and response.",
+      "allowed_tools": [
+        "search_story_documents"
+      ],
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "id": "synthesize",
+      "goal": "Synthesize the brief, identify missing evidence, and outline next steps.",
+      "allowed_tools": [],
+      "depends_on": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    {
+      "id": "t4",
+      "goal": "Analyze Horizon's corrected reply (matter-a-response:v2) and the client preparation meeting (matter-a-meeting:v2).",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    }
+  ],
+  "replan_log": [
+    {
+      "event": "adaptive_replan",
+      "reason": "New documents (Horizon's corrected reply and client preparation meeting) have been provided, requiring analysis and integration into the synthesis process.",
+      "added_docs": [
+        [
+          "matter-a-response",
+          "v2"
+        ],
+        [
+          "matter-a-meeting",
+          "v2"
+        ]
+      ]
+    }
+  ],
+  "task_intervals": [
+    {
+      "task_id": "t2",
+      "start_s": 2.9326,
+      "end_s": 7.4494,
+      "depends_on": []
+    },
+    {
+      "task_id": "t1",
+      "start_s": 2.9322,
+      "end_s": 59.8662,
+      "depends_on": []
+    },
+    {
+      "task_id": "t4",
+      "start_s": 60.9746,
+      "end_s": 62.7656,
+      "depends_on": []
+    },
+    {
+      "task_id": "t3",
+      "start_s": 60.9727,
+      "end_s": 65.681,
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "task_id": "synthesize",
+      "start_s": 65.6816,
+      "end_s": 67.4286,
+      "depends_on": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "v1",
+        "document_id": "matter-a-petition"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "v1",
+        "document_id": "matter-a-response"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t1",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-petition",
+        "version": "v1"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t1",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "v1",
+        "document_id": "matter-a-response"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t4",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-response",
+        "version": "v2"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t4",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "v2",
+        "document_id": "matter-a-meeting"
+      },
+      "ok": true
+    }
+  ],
+  "seen_court_doc_ids": [],
+  "execution_errors": 0,
+  "final_available_docs": [
+    "matter-a-meeting:v2",
+    "matter-a-petition:v1",
+    "matter-a-response:v1",
+    "matter-a-response:v2"
+  ],
+  "usage": {
+    "model_calls": 11,
+    "input_tokens": 10399,
+    "output_tokens": 2984,
+    "elapsed_seconds": 67.429,
+    "cost_usd": 0.0,
+    "failed_calls": 1,
+    "retries": 1,
+    "cache_hits": 0,
+    "tool_calls": 6
+  },
+  "infrastructure_failure": false,
+  "status": "post_fix_rerun",
+  "scores": {
+    "task_success": 0.0,
+    "facts_hit": 4,
+    "facts_total": 5,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 1.0,
+    "capability_recall": 0.3333,
+    "unnecessary_tools_used": [],
+    "planning_errors": 0,
+    "execution_errors": 0,
+    "redundant_execution": 2,
+    "parallel_overlaps": [
+      [
+        "t2",
+        "t1"
+      ],
+      [
+        "t4",
+        "t3"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "question_id": "R02",
+  "strategy": "S2_iterative",
+  "profile": "plain",
+  "actor_id": "arjun",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether financial difficulty and the pressure to satisfy creditors or banks necessarily invalidates every full-and-final settlement or 'No Demand Certificate'.",
+    "Whether the execution of a discharge voucher or settlement receipt operates as an absolute bar to pursuing underlying claims or arbitration."
+  ],
+  "competing_interpretations": [
+    "Strict interpretation: The execution of a full and final settlement receipt or discharge voucher conclusively discharges the contract and bars further claims or arbitration, regardless of surrounding economic pressures.",
+    "Contextual interpretation: Mere execution of a discharge voucher is not a per se bar; where a settlement is challenged on grounds of coercion, undue influence, or economic necessity (necessitas non habet legem), each case must be examined on its own facts to determine if genuine accord and satisfaction existed."
+  ],
+  "claims": [
+    {
+      "text": "None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.",
+      "cited_document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 51000,
+      "end": 53000,
+      "verdict": "supported"
+    },
+    {
+      "text": "Although it may not be strictly in place but we cannot shut our eyes to the ground reality that in a case where a contractor has made huge investment, he cannot afford not to take from the employer the amount under the bills, for various reasons which may include discharge of his liability towards the banks, financial institutions and other persons. In such a situation, the public sector undertakings would have an upper hand. They would not ordinarily release the money unless a 'No-Demand Certificate' is signed. Each case, therefore, is required to be considered on its own facts.",
+      "cited_document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 10200,
+      "end": 12200,
+      "verdict": "supported"
+    }
+  ],
+  "missing_facts": [
+    "Bank material and payment records confirming whether the disputed invoice amounts were actually received.",
+    "A readable copy of the signed no-dues certificate or discharge voucher and specific evidence detailing the exact circumstances under which it was executed.",
+    "Direct proof of specific coercion, undue influence, or economic compulsion exerted by the opposing party in the particular transaction."
+  ],
+  "uncertainty": [
+    "Whether the execution of the settlement document in this specific matter was truly voluntary or extracted under economic duress.",
+    "Whether the factual matrix satisfies the threshold for establishing lack of genuine accord and satisfaction under the standards set by National Insurance Co. and NTPC v. Reshmi Constructions."
+  ],
+  "recommended_next_enquiries": [
+    "Obtain and review the bank statement entries and payment advice to verify the actual flow of funds.",
+    "Locate and inspect a clear, readable copy of the signed no-dues certificate.",
+    "Gather specific factual evidence regarding the communications and leverage exerted by the opposing party at the time of signing the discharge voucher."
+  ],
+  "stop_reason": "completed",
+  "used_resources": [
+    "get_court_document",
+    "rag:plain",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-7e4e483983b04ca5",
+    "sc-ab2a746e4d3deaf9",
+    "sc-cf338d30644c6dd6",
+    "sc-d49d61fc4803b680",
+    "sc-efbf193a24e75f12"
+  ],
+  "trace": [
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "full and final settlement financial difficulty coercion invalidation India",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-d49d61fc4803b680"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "no dues certificate signed under pressure economic duress precedent",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-d49d61fc4803b680",
+        "sc-efbf193a24e75f12"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "Supreme Court jurisprudence on economic duress or financial coercion invalidating full and final settlement of claims",
+        "Ambica Construction v. Union of India"
+      ],
+      "reason": "Need to check specific case law examining whether mere financial difficulty amounts to coercion or undue influence sufficient to invalidate a full and final settlement, and review Ambica Construction for its specific holding on settlements.",
+      "kind": "cite_hop"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Supreme Court jurisprudence on economic duress or financial coercion invalidating full and final settlement of claims",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Ambica Construction v. Union of India",
+      "hit_ids": [
+        "sc-7e4e483983b04ca5",
+        "sc-cf338d30644c6dd6",
+        "sc-cf338d30644c6dd6"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-7e4e483983b04ca5",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-7e4e483983b04ca5",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-7e4e483983b04ca5",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-7e4e483983b04ca5",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-cf338d30644c6dd6",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-cf338d30644c6dd6",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-cf338d30644c6dd6",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-cf338d30644c6dd6",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "completed"
+    }
+  ],
+  "usage": {
+    "model_calls": 4,
+    "input_tokens": 5681,
+    "output_tokens": 1312,
+    "elapsed_seconds": 37.167,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 0,
+    "tool_calls": 23
+  },
+  "trial": 3,
+  "scores": {
+    "issue_coverage": 0.6667,
+    "findings_covered": 2,
+    "findings_total": 3,
+    "evidence_coverage": 0.5,
+    "evidence_docs_hit": 2,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.5,
+    "passages_hit": 3,
+    "passages_total": 6,
+    "competing_evidence_coverage": 1.0,
+    "competing_evidence_num": 2,
+    "competing_evidence_den": 2,
+    "competing_interpretations_stated": 2,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 2,
+    "citations_total": 2,
+    "claim_support": 1.0,
+    "claims_supported": 2,
+    "claims_total": 2,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 2,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 2,
+    "false_rejection_rate": null,
+    "false_rejections": 0,
+    "false_rejection_denom": null,
+    "resources_used": [
+      "get_court_document",
+      "rag:plain",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 4,
+    "input_tokens": 5681,
+    "output_tokens": 1312,
+    "elapsed_seconds": 37.167
+  }
+}

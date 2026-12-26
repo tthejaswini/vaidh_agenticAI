@@ -1,0 +1,138 @@
+{
+  "case_id": "T1-C",
+  "approach": "plan_sequential",
+  "actor_id": "arjun",
+  "model": "gemini-3.1-flash-lite",
+  "brief": "### **Matter Brief: Aster Components vs. Horizon Assemblies**\n\n#### **1. Account Summaries**\n*   **Matter A (PO-2026-17):**\n    *   **Claimant:** Aster Components (Document ID: `matter-a-petition`).\n    *   **Respondent:** Horizon Assemblies (Document ID: `matter-a-response`).\n    *   **Dispute:** Claim for INR 480,000 under invoice INV-2026-017.\n    *   **Status:** Response filed; defense details are currently limited.\n*   **Matter B:**\n    *   **Status:** Information is unavailable. Documents `matter-b-petition` and `matter-b-response` were not accessible for this review.\n\n#### **2. Useful Authorities**\n*   No specific legal authorities (statutes or case law) were cited in the retrieved documents.\n\n#### **3. Missing Evidence**\n*   **Matter A:** Full text of the Respondent's defense, proof of delivery or acceptance of goods, and correspondence regarding the disputed invoice.\n*   **Matter B:** All case metadata, pleadings, and evidence are missing.\n\n#### **4. Team's Next Steps**\n*   **Matter A:** Conduct a deeper search for internal communications and email logs, verify payment history, and draft a request for production of documents regarding PO-2026-17.\n*   **Matter B:** Monitor the system for the availability of `matter-b-petition` and `matter-b-response` to begin analysis.\n\n#### **5. Confirmed Hearing Date**\n*   **Unknown.** The retrieved documents do not contain a confirmed hearing date for either matter. Please confirm if a hearing has been scheduled in another system or provide the relevant document ID for further review.",
+  "ask_user": [],
+  "plan": [
+    {
+      "id": "t1",
+      "goal": "Search and retrieve all relevant client/story documents for the matter.",
+      "allowed_tools": [
+        "search_story_documents"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t2",
+      "goal": "Extract case metadata and hearing dates from retrieved documents.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": [
+        "t1"
+      ]
+    },
+    {
+      "id": "synthesize",
+      "goal": "Synthesize the brief, identify missing evidence, and outline next steps.",
+      "allowed_tools": [],
+      "depends_on": [
+        "t2"
+      ]
+    }
+  ],
+  "replan_log": [],
+  "task_intervals": [
+    {
+      "task_id": "t1",
+      "start_s": 1.3182,
+      "end_s": 7.7542,
+      "depends_on": []
+    },
+    {
+      "task_id": "t2",
+      "start_s": 7.7543,
+      "end_s": 101.7978,
+      "depends_on": [
+        "t1"
+      ]
+    },
+    {
+      "task_id": "synthesize",
+      "start_s": 101.7978,
+      "end_s": 105.2787,
+      "depends_on": [
+        "t2"
+      ]
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "t1",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "accounts evidence hearing date authorities"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t1",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "hearing date evidence missing authorities"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t1",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "hearing date next steps evidence missing authorities"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-b-petition",
+        "version": "v1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "v1",
+        "document_id": "matter-b-response"
+      },
+      "ok": false
+    }
+  ],
+  "seen_court_doc_ids": [],
+  "execution_errors": 2,
+  "final_available_docs": [
+    "matter-a-petition:v1",
+    "matter-a-response:v1"
+  ],
+  "usage": {
+    "model_calls": 8,
+    "input_tokens": 5995,
+    "output_tokens": 1594,
+    "elapsed_seconds": 105.279,
+    "cost_usd": 0.0,
+    "failed_calls": 1,
+    "retries": 1,
+    "cache_hits": 0,
+    "tool_calls": 5
+  },
+  "scores": {
+    "task_success": 0.0,
+    "facts_hit": 3,
+    "facts_total": 5,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 1.0,
+    "capability_recall": 0.6667,
+    "unnecessary_tools_used": [],
+    "planning_errors": 1,
+    "execution_errors": 2,
+    "redundant_execution": 0,
+    "parallel_overlaps": []
+  }
+}

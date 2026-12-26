@@ -1,0 +1,292 @@
+{
+  "question_id": "R01",
+  "strategy": "S3_iterative_verified",
+  "profile": "plain",
+  "actor_id": "kavya",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether the execution of a no-dues certificate or full and final discharge voucher invariably bars any subsequent payment claims by a party.",
+    "Whether Aster's signed no-dues certificate was executed voluntarily or under pressure/undue influence.",
+    "Whether the invoice of INR 480,000 has been paid in full or if an outstanding balance of INR 80,000 remains."
+  ],
+  "competing_interpretations": [
+    "Interpretation A (Horizon's stance): The execution of a full and final discharge voucher or no-dues certificate acts as an absolute bar to any subsequent claims or disputes regarding further payment.",
+    "Interpretation B (Aster's stance supported by case law): A no-dues certificate or full and final receipt does not bar a party from claiming further amounts if the party establishes that it is entitled to them with adequate materials, or if the discharge was obtained under coercion, fraud, or undue influence."
+  ],
+  "claims": [
+    {
+      "text": "Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing `No Due Certificate'.",
+      "cited_document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 15300,
+      "end": 17300,
+      "verdict": "supported",
+      "verifier_reason": "The cited text explicitly states that even after the execution of a full and final discharge voucher or receipt, a party is not barred from claiming further amounts if they establish entitlement and have adequate materials, notwithstanding the issuance of a 'No Due Certificate' or acceptance of the final bill."
+    },
+    {
+      "text": "None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.",
+      "cited_document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 51000,
+      "end": 53000,
+      "verdict": "supported",
+      "verifier_reason": "The cited text explicitly states: 'None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.'"
+    }
+  ],
+  "missing_facts": [
+    "The readable copy of the signed no-dues certificate and its specific terms.",
+    "Bank statements and payment advice from the finance folder confirming whether the INR 480,000 invoice or any part thereof (such as the disputed INR 80,000) was successfully credited and on what exact date."
+  ],
+  "uncertainty": [
+    "Whether the offered passage from State of Punjab v. Gamdoor Singh (sc-012e230ed552c956) applies directly to commercial no-dues certificates, given that it deals with voluntary retirement to avoid disciplinary action.",
+    "Whether the circumstances surrounding Aster's signing of the certificate legally constitute coercion or undue influence."
+  ],
+  "recommended_next_enquiries": [
+    "Obtain and inspect the bank statements and payment records by 10 April as committed by Meera to verify the actual payment status.",
+    "Locate and review the readable copy of the signed no-dues certificate to identify who holds it and examine its exact wording.",
+    "Assess evidentiary material regarding the allegation that Aster signed the no-dues certificate under pressure."
+  ],
+  "stop_reason": "completed",
+  "used_resources": [
+    "get_court_document",
+    "rag:plain",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-012e230ed552c956",
+    "sc-1834b6bd92570f3f",
+    "sc-26aa2adfaf277f30",
+    "sc-7e4e483983b04ca5",
+    "sc-ab2a746e4d3deaf9",
+    "sc-abaf0e20b5b849c1",
+    "sc-efbf193a24e75f12"
+  ],
+  "trace": [
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-012e230ed552c956",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "no-dues certificate full and final settlement coercion undue influence",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "effect of no-dues certificate on subsequent payment claims invoice",
+      "hit_ids": [
+        "sc-efbf193a24e75f12",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "Ambica Construction vs. Union of India",
+        "National Insurance Company Limited vs. Boghara Polyfab Private Ltd."
+      ],
+      "reason": "Examine the Supreme Court precedents addressing the effect of a no-dues certificate, discharge voucher, or full and final settlement receipt on subsequent payment claims, particularly focusing on allegations of coercion, undue influence, or economic duress.",
+      "kind": "cite_hop"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Ambica Construction vs. Union of India",
+      "hit_ids": [
+        "sc-1834b6bd92570f3f",
+        "sc-26aa2adfaf277f30",
+        "sc-7e4e483983b04ca5"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-1834b6bd92570f3f",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-1834b6bd92570f3f",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-1834b6bd92570f3f",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-1834b6bd92570f3f",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-26aa2adfaf277f30",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-26aa2adfaf277f30",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-26aa2adfaf277f30",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-26aa2adfaf277f30",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-efbf193a24e75f12",
+        "sc-abaf0e20b5b849c1"
+      ],
+      "kind": "search"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "completed"
+    }
+  ],
+  "usage": {
+    "model_calls": 5,
+    "input_tokens": 5841,
+    "output_tokens": 1146,
+    "elapsed_seconds": 20.169,
+    "cost_usd": 0.0,
+    "failed_calls": 1,
+    "retries": 1,
+    "cache_hits": 0,
+    "tool_calls": 24
+  },
+  "trial": 2,
+  "scores": {
+    "issue_coverage": 1.0,
+    "findings_covered": 3,
+    "findings_total": 3,
+    "evidence_coverage": 0.75,
+    "evidence_docs_hit": 3,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.6667,
+    "passages_hit": 4,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.5,
+    "competing_evidence_num": 2,
+    "competing_evidence_den": 4,
+    "competing_interpretations_stated": 2,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 2,
+    "citations_total": 2,
+    "claim_support": 1.0,
+    "claims_supported": 2,
+    "claims_total": 2,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 2,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 2,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0,
+    "false_rejection_denom": 0,
+    "resources_used": [
+      "get_court_document",
+      "rag:plain",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 5,
+    "input_tokens": 5841,
+    "output_tokens": 1146,
+    "elapsed_seconds": 20.169
+  }
+}

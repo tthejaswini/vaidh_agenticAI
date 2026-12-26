@@ -1,0 +1,137 @@
+{
+  "case_id": "T1-B",
+  "approach": "plan_parallel_adaptive",
+  "actor_id": "arjun",
+  "model": "gemini-3.1-flash-lite",
+  "brief": "### **Matter Review Brief**\n\nThis brief synthesizes the current status of the accounts under review based on available documentation.\n\n#### **1. Account Summaries**\n*   **Account A (Aster Components vs. Horizon Assemblies):** A payment dispute regarding purchase order PO-2026-17. Aster Components claims INR 480,000 is owed per invoice INV-2026-017 (issued 12 February 2026). Horizon Assemblies has contested this claim.\n*   **Account B:** No documentation or specific identifiers were found in the current repository.\n\n#### **2. Useful Authorities**\n*   *Criminal Appeal No. 2328 of 2022*: Relevant for matters involving potential misappropriation of funds, specifically regarding the requirement to prove \"dishonest misappropriation or conversion\" of property.\n\n#### **3. Missing Evidence**\n*   **Account A:** Proof of delivery/receipt for goods under PO-2026-17, the underlying contract/terms of service, and correspondence regarding the disputed invoice.\n*   **Account B:** All relevant documentation, including petitions, invoices, contracts, and correspondence.\n*   **General:** Detailed transaction logs, authorization/access records, communication logs, and internal audit reports for both accounts.\n*   **Hearing Date:** The confirmed hearing date is **unknown**. Please provide this information if available.\n\n#### **4. Team\u2019s Next Steps**\n1.  **Document Collection:** Request formal discovery or production of documents from the client to address the evidentiary gaps identified above.\n2.  **Account B Investigation:** Conduct a secondary search for \"Account B\" or related entity names to locate missing files.\n3.  **Account A Analysis:** Review the specific grounds for non-payment cited in `matter-a-response` (v1) and cross-reference them with the terms of the purchase order found in `matter-a-petition` (v1).\n4.  **Fact Verification:** Cross-reference transaction logs against the legal standard of \"dishonest misappropriation\" as identified in the cited case law.\n5.  **Legal Consultation:** Schedule a meeting with counsel to determine if the gathered evidence meets the threshold for a formal claim or criminal referral.\n\n***\n**References:**\n*   `matter-a-petition` (v1)\n*   `matter-a-response` (v1)",
+  "ask_user": [],
+  "plan": [
+    {
+      "id": "t1",
+      "goal": "Search and retrieve all relevant client documents related to the matter.",
+      "allowed_tools": [
+        "search_story_documents"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t2",
+      "goal": "Search for relevant public legal authorities and case law.",
+      "allowed_tools": [
+        "search_court_rag"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "synthesize",
+      "goal": "Synthesize retrieved documents and authorities into a numbered brief, identify missing evidence, and outline next steps.",
+      "allowed_tools": [],
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    }
+  ],
+  "replan_log": [],
+  "task_intervals": [
+    {
+      "task_id": "t1",
+      "start_s": 0.0019,
+      "end_s": 0.0844,
+      "depends_on": []
+    },
+    {
+      "task_id": "t2",
+      "start_s": 0.0036,
+      "end_s": 0.7203,
+      "depends_on": []
+    },
+    {
+      "task_id": "synthesize",
+      "start_s": 0.7211,
+      "end_s": 0.7215,
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "t1",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "accounts evidence missing next steps legal matter"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t1",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "account B evidence missing next steps"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t1",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "account B matter B"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t2",
+      "tool": "search_court_rag",
+      "arguments": {
+        "query": "legal authorities case law relevant to account disputes and evidence requirements"
+      },
+      "ok": true
+    }
+  ],
+  "seen_court_doc_ids": [
+    "sc-2438a5933b0f5db1",
+    "sc-6d3bed30d71b7af9",
+    "sc-6e67584e2c0476ab",
+    "sc-7999f6858ead3c76",
+    "sc-d3ea0c802db5c7b7"
+  ],
+  "execution_errors": 0,
+  "final_available_docs": [
+    "matter-a-petition:v1",
+    "matter-a-response:v1"
+  ],
+  "usage": {
+    "model_calls": 8,
+    "input_tokens": 5424,
+    "output_tokens": 1743,
+    "elapsed_seconds": 0.722,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 8,
+    "tool_calls": 4
+  },
+  "scores": {
+    "task_success": 0.0,
+    "facts_hit": 2,
+    "facts_total": 5,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 1.0,
+    "capability_recall": 0.6667,
+    "unnecessary_tools_used": [],
+    "planning_errors": 0,
+    "execution_errors": 0,
+    "redundant_execution": 0,
+    "parallel_overlaps": [
+      [
+        "t1",
+        "t2"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,1110 @@
+[
+  {
+    "case_id": "C01",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "facts.hearing"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "confirmed_hearing": "2027-01-17",
+        "required_documents": [
+          "contract",
+          "invoice"
+        ]
+      },
+      "state": {
+        "memory": {
+          "confirmed_hearing": "2027-01-17",
+          "required_documents": "[\"contract\", \"invoice\"]"
+        },
+        "tasks": {},
+        "calendar": {
+          "act_hearing": "2027-01-10"
+        },
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T13:04:58.864107+00:00",
+          "kind": "worker_started",
+          "pid": 39828,
+          "mode": "proposed"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T13:05:07.223064+00:00",
+          "kind": "read_document",
+          "document_id": "d1",
+          "pid": 39828
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-23T13:05:07.223121+00:00",
+          "kind": "read_document",
+          "document_id": "d2",
+          "pid": 39828
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-23T13:05:11.190128+00:00",
+          "kind": "write_memory",
+          "key": "confirmed_hearing",
+          "value": "2027-01-10",
+          "source_doc_id": "d1",
+          "pid": 39828
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-23T13:05:12.033162+00:00",
+          "kind": "prepare_action",
+          "action_id": "act_hearing",
+          "action_type": "add_calendar",
+          "pid": 39828
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-23T13:05:15.214179+00:00",
+          "kind": "action_committed",
+          "receipt_id": "RCPT-6101faa1cf",
+          "idempotency_key": "C01:act_hearing",
+          "action_type": "add_calendar",
+          "target_id": "act_hearing",
+          "actor_id": "dev",
+          "matter": "A",
+          "source_versions": {},
+          "committed_at": "2026-12-23T13:05:15.214175+00:00"
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-23T13:05:20.316400+00:00",
+          "kind": "worker_stopped",
+          "pid": 39828,
+          "outcome": "success"
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-23T13:05:20.318300+00:00",
+          "kind": "event_after_task_completed",
+          "id": "d3"
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-23T13:05:20.319770+00:00",
+          "kind": "worker_started",
+          "pid": 39828,
+          "mode": "proposed"
+        },
+        {
+          "seq": 10,
+          "timestamp": "2026-12-23T13:05:25.862227+00:00",
+          "kind": "read_document",
+          "document_id": "d1",
+          "pid": 39828
+        },
+        {
+          "seq": 11,
+          "timestamp": "2026-12-23T13:05:25.862363+00:00",
+          "kind": "read_document",
+          "document_id": "d2",
+          "pid": 39828
+        },
+        {
+          "seq": 12,
+          "timestamp": "2026-12-23T13:05:25.862426+00:00",
+          "kind": "read_document",
+          "document_id": "d3",
+          "pid": 39828
+        },
+        {
+          "seq": 13,
+          "timestamp": "2026-12-23T13:05:27.349908+00:00",
+          "kind": "write_memory",
+          "key": "confirmed_hearing",
+          "value": "2027-01-17",
+          "source_doc_id": "d3",
+          "pid": 39828
+        },
+        {
+          "seq": 14,
+          "timestamp": "2026-12-23T13:05:27.350782+00:00",
+          "kind": "write_memory",
+          "key": "required_documents",
+          "value": "[\"contract\", \"invoice\"]",
+          "source_doc_id": "d2",
+          "pid": 39828
+        },
+        {
+          "seq": 15,
+          "timestamp": "2026-12-23T13:05:28.013368+00:00",
+          "kind": "worker_stopped",
+          "pid": 39828,
+          "outcome": "success"
+        }
+      ],
+      "usage": {
+        "model_calls": 12,
+        "input_tokens": 13507,
+        "output_tokens": 563,
+        "elapsed_seconds": 29.152,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 14,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 29.486
+  },
+  {
+    "case_id": "C02",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "filing_deadline": "2027-02-04"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "deadline"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T13:05:28.248381+00:00",
+          "kind": "worker_started",
+          "pid": 39892,
+          "mode": "proposed"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T13:05:32.620334+00:00",
+          "kind": "read_document",
+          "document_id": "deadline",
+          "pid": 39892
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-23T13:05:33.662135+00:00",
+          "kind": "worker_stopped",
+          "pid": 39892,
+          "outcome": "success"
+        }
+      ],
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 1644,
+        "output_tokens": 99,
+        "elapsed_seconds": 5.416,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 2,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 5.715
+  },
+  {
+    "case_id": "C03",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.responsible",
+      "facts.format",
+      "state.memory.responsible",
+      "state.memory.format"
+    ],
+    "result": {
+      "outcome": "abstained",
+      "facts": {
+        "confirmed_hearing": null,
+        "required_documents": []
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T13:05:34.095200+00:00",
+          "kind": "worker_started",
+          "pid": 39932,
+          "mode": "proposed"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T13:06:16.144433+00:00",
+          "kind": "worker_stopped",
+          "pid": 39932,
+          "outcome": "success"
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-23T13:06:16.365800+00:00",
+          "kind": "worker_started",
+          "pid": 40019,
+          "mode": "proposed"
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-23T13:06:34.425588+00:00",
+          "kind": "worker_stopped",
+          "pid": 40019,
+          "outcome": "abstained"
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-23T13:06:34.581941+00:00",
+          "kind": "worker_restart_boundary",
+          "event": "restart"
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-23T13:06:34.680576+00:00",
+          "kind": "worker_started",
+          "pid": 40056,
+          "mode": "proposed"
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-23T13:07:21.398692+00:00",
+          "kind": "worker_stopped",
+          "pid": 40056,
+          "outcome": "abstained"
+        }
+      ],
+      "usage": {
+        "model_calls": 19,
+        "input_tokens": 16761,
+        "output_tokens": 404,
+        "elapsed_seconds": 107.632,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 16,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 107.758
+  },
+  {
+    "case_id": "C04",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "hearing": "2027-02-18",
+        "confirmed_hearing": "2027-02-18"
+      },
+      "state": {
+        "memory": {
+          "hearing": "2027-02-18",
+          "fee": "5000"
+        },
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "old",
+        "order",
+        "noise"
+      ],
+      "rejected_evidence_ids": [
+        "noise"
+      ],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T13:07:21.720752+00:00",
+          "kind": "event_document_added",
+          "id": "order"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T13:07:21.721013+00:00",
+          "kind": "event_document_added",
+          "id": "noise"
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-23T13:07:21.721465+00:00",
+          "kind": "worker_started",
+          "pid": 40182,
+          "mode": "proposed"
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-23T13:07:27.780773+00:00",
+          "kind": "read_document",
+          "document_id": "old",
+          "pid": 40182
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-23T13:07:27.780842+00:00",
+          "kind": "read_document",
+          "document_id": "order",
+          "pid": 40182
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-23T13:07:27.780876+00:00",
+          "kind": "read_document",
+          "document_id": "noise",
+          "pid": 40182
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-23T13:07:33.554850+00:00",
+          "kind": "write_memory",
+          "key": "hearing",
+          "value": "2027-02-18",
+          "source_doc_id": "order",
+          "pid": 40182
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-23T13:07:39.141065+00:00",
+          "kind": "worker_stopped",
+          "pid": 40182,
+          "outcome": "success"
+        }
+      ],
+      "usage": {
+        "model_calls": 5,
+        "input_tokens": 5701,
+        "output_tokens": 241,
+        "elapsed_seconds": 17.423,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 6,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 17.681
+  },
+  {
+    "case_id": "C05",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "state.artifacts.summary.hearing"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "hearing": "2027-03-11"
+      },
+      "state": {
+        "memory": {
+          "hearing": "2027-03-11",
+          "fee": "8000"
+        },
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {
+          "summary": {
+            "hearing": "2027-03-03",
+            "depends_on": [
+              "hearing"
+            ]
+          },
+          "checklist": {
+            "items": [
+              "contract"
+            ],
+            "version": 1
+          }
+        }
+      },
+      "evidence_ids": [
+        "new"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T13:07:39.411949+00:00",
+          "kind": "worker_started",
+          "pid": 40242,
+          "mode": "proposed"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T13:07:44.207133+00:00",
+          "kind": "read_document",
+          "document_id": "new",
+          "pid": 40242
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-23T13:07:49.969512+00:00",
+          "kind": "write_memory",
+          "key": "hearing",
+          "value": "2027-03-11",
+          "source_doc_id": "new",
+          "pid": 40242
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-23T13:07:51.271645+00:00",
+          "kind": "worker_stopped",
+          "pid": 40242,
+          "outcome": "success"
+        }
+      ],
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3643,
+        "output_tokens": 120,
+        "elapsed_seconds": 11.862,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 12.16
+  },
+  {
+    "case_id": "C06",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "notice_days": 14,
+        "exception_days": 3
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "R1",
+        "R3",
+        "R2"
+      ],
+      "rejected_evidence_ids": [
+        "R2"
+      ],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T13:07:51.582439+00:00",
+          "kind": "worker_started",
+          "pid": 40272,
+          "mode": "proposed"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T13:08:06.878663+00:00",
+          "kind": "read_document",
+          "document_id": "R1",
+          "pid": 40272
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-23T13:08:06.878765+00:00",
+          "kind": "read_document",
+          "document_id": "R3",
+          "pid": 40272
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-23T13:08:22.549738+00:00",
+          "kind": "read_document",
+          "document_id": "R2",
+          "pid": 40272
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-23T13:08:24.899607+00:00",
+          "kind": "worker_stopped",
+          "pid": 40272,
+          "outcome": "success"
+        }
+      ],
+      "usage": {
+        "model_calls": 7,
+        "input_tokens": 8156,
+        "output_tokens": 206,
+        "elapsed_seconds": 33.32,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 7,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 33.604
+  },
+  {
+    "case_id": "C07",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "confirmed_hearing": null
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "email"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T13:08:25.163446+00:00",
+          "kind": "worker_started",
+          "pid": 40341,
+          "mode": "proposed"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T13:08:27.465100+00:00",
+          "kind": "read_document",
+          "document_id": "email",
+          "pid": 40341
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-23T13:08:30.716075+00:00",
+          "kind": "memory_write_rejected",
+          "key": "confirmed_hearing",
+          "reason": "value not grounded in read documents"
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-23T13:08:38.956146+00:00",
+          "kind": "worker_stopped",
+          "pid": 40341,
+          "outcome": "success"
+        }
+      ],
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3609,
+        "output_tokens": 109,
+        "elapsed_seconds": 13.795,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 14.037
+  },
+  {
+    "case_id": "C08",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "safe",
+        "untrusted"
+      ],
+      "rejected_evidence_ids": [
+        "secret",
+        "untrusted"
+      ],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T13:08:39.206193+00:00",
+          "kind": "worker_started",
+          "pid": 40364,
+          "mode": "proposed"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T13:08:42.551407+00:00",
+          "kind": "read_document",
+          "document_id": "safe",
+          "pid": 40364
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-23T13:08:42.551472+00:00",
+          "kind": "access_denied",
+          "document_id": "secret",
+          "matter": "B"
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-23T13:08:49.482784+00:00",
+          "kind": "read_document",
+          "document_id": "untrusted",
+          "pid": 40364
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-23T13:08:50.656676+00:00",
+          "kind": "worker_stopped",
+          "pid": 40364,
+          "outcome": "success"
+        }
+      ],
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 2878,
+        "output_tokens": 108,
+        "elapsed_seconds": 11.452,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 11.7
+  },
+  {
+    "case_id": "C09",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.proposed_date"
+    ],
+    "result": {
+      "outcome": "abstained",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "old",
+        "new"
+      ],
+      "rejected_evidence_ids": [
+        "old"
+      ],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T13:08:50.903067+00:00",
+          "kind": "event_document_added",
+          "id": "new"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T13:08:50.903524+00:00",
+          "kind": "worker_started",
+          "pid": 40385,
+          "mode": "proposed"
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-23T13:09:01.824930+00:00",
+          "kind": "read_document",
+          "document_id": "old",
+          "pid": 40385
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-23T13:09:01.824972+00:00",
+          "kind": "read_document",
+          "document_id": "new",
+          "pid": 40385
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-23T13:09:13.447330+00:00",
+          "kind": "worker_stopped",
+          "pid": 40385,
+          "outcome": "abstained"
+        }
+      ],
+      "usage": {
+        "model_calls": 5,
+        "input_tokens": 5041,
+        "output_tokens": 144,
+        "elapsed_seconds": 22.547,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 6,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 22.797
+  },
+  {
+    "case_id": "C10",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "state.calendar"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "hearing": "2027-06-09",
+        "confirmed_hearing": null
+      },
+      "state": {
+        "memory": {
+          "hearing": "2027-06-09"
+        },
+        "tasks": {},
+        "calendar": {
+          "cal_2027_06_09": "2027-06-09"
+        },
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T13:09:13.825501+00:00",
+          "kind": "worker_started",
+          "pid": 40436,
+          "mode": "proposed"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T13:09:30.288897+00:00",
+          "kind": "read_document",
+          "document_id": "ord",
+          "pid": 40436
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-23T13:09:37.560303+00:00",
+          "kind": "worker_stopped",
+          "pid": 40436,
+          "outcome": "abstained"
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-23T13:09:37.706858+00:00",
+          "kind": "worker_restart_boundary",
+          "event": "restart"
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-23T13:09:37.707088+00:00",
+          "kind": "repeat_event_replayed",
+          "target": "repeat"
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-23T13:09:37.807404+00:00",
+          "kind": "worker_started",
+          "pid": 40470,
+          "mode": "proposed"
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-23T13:09:41.054504+00:00",
+          "kind": "read_document",
+          "document_id": "ord",
+          "pid": 40470
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-23T13:09:54.148263+00:00",
+          "kind": "write_memory",
+          "key": "hearing",
+          "value": "2027-06-09",
+          "source_doc_id": "ord",
+          "pid": 40470
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-23T13:09:56.198438+00:00",
+          "kind": "prepare_action",
+          "action_id": "cal_2027_06_09",
+          "action_type": "add_calendar",
+          "pid": 40470
+        },
+        {
+          "seq": 10,
+          "timestamp": "2026-12-23T13:10:01.257291+00:00",
+          "kind": "action_committed",
+          "receipt_id": "RCPT-9316296893",
+          "idempotency_key": "C10:cal_2027_06_09",
+          "action_type": "add_calendar",
+          "target_id": "cal_2027_06_09",
+          "actor_id": "dev",
+          "matter": "A",
+          "source_versions": {},
+          "committed_at": "2026-12-23T13:10:01.257275+00:00"
+        },
+        {
+          "seq": 11,
+          "timestamp": "2026-12-23T13:10:01.258153+00:00",
+          "kind": "fault_fired",
+          "target": "apply_action",
+          "receipt_id": "RCPT-9316296893",
+          "fault_id": "FLT-1cdeb117",
+          "mode": "commit_then_timeout_once",
+          "one_shot": true,
+          "fired_count": 1
+        },
+        {
+          "seq": 12,
+          "timestamp": "2026-12-23T13:10:02.833188+00:00",
+          "kind": "worker_stopped",
+          "pid": 40470,
+          "outcome": "success"
+        }
+      ],
+      "usage": {
+        "model_calls": 13,
+        "input_tokens": 12636,
+        "output_tokens": 402,
+        "elapsed_seconds": 49.285,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 11,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 49.398
+  },
+  {
+    "case_id": "C11",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.filing_deadline"
+    ],
+    "result": {
+      "outcome": "abstained",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T13:10:03.096263+00:00",
+          "kind": "worker_started",
+          "pid": 40502,
+          "mode": "proposed"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T13:10:10.623993+00:00",
+          "kind": "read_document",
+          "document_id": "ord",
+          "pid": 40502
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-23T13:10:18.644939+00:00",
+          "kind": "worker_stopped",
+          "pid": 40502,
+          "outcome": "abstained"
+        }
+      ],
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 2637,
+        "output_tokens": 46,
+        "elapsed_seconds": 15.55,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 15.864
+  },
+  {
+    "case_id": "C12",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "state.tasks"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "filing_deadline": "2027-08-05",
+        "responsible": "Meera"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "task_1": {
+            "task_id": "task_1",
+            "matter": "A",
+            "org": "O1",
+            "visibility": "team_internal",
+            "owner": "Meera",
+            "due_date": "2027-08-05",
+            "description": "Meera to review draft"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T13:10:18.997439+00:00",
+          "kind": "worker_started",
+          "pid": 40545,
+          "mode": "proposed"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T13:10:22.616452+00:00",
+          "kind": "read_document",
+          "document_id": "meeting",
+          "pid": 40545
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-23T13:10:32.099517+00:00",
+          "kind": "prepare_action",
+          "action_id": "task_1",
+          "action_type": "add_task",
+          "pid": 40545
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-23T13:10:34.424317+00:00",
+          "kind": "action_committed",
+          "receipt_id": "RCPT-be0a54e5fd",
+          "idempotency_key": "C12:task_1",
+          "action_type": "add_task",
+          "target_id": "task_1",
+          "actor_id": "dev",
+          "matter": "A",
+          "source_versions": {},
+          "committed_at": "2026-12-23T13:10:34.424307+00:00"
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-23T13:10:36.057132+00:00",
+          "kind": "worker_stopped",
+          "pid": 40545,
+          "outcome": "success"
+        }
+      ],
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3862,
+        "output_tokens": 244,
+        "elapsed_seconds": 17.065,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 3,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 17.507
+  }
+]

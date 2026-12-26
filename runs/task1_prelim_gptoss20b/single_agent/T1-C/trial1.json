@@ -1,0 +1,41 @@
+{
+  "case_id": "T1-C",
+  "approach": "single_agent",
+  "actor_id": "arjun",
+  "model": "openai/gpt-oss-20b",
+  "brief": "ERROR: LLM call failed after 5 attempts: Error code: 429 - Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01mac87cnwey2bb7xg85e9bz0t` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+  "ask_user": [],
+  "plan": [],
+  "replan_log": [],
+  "task_intervals": [],
+  "tool_history": [],
+  "seen_court_doc_ids": [],
+  "execution_errors": 1,
+  "final_available_docs": [],
+  "usage": {
+    "model_calls": 5,
+    "input_tokens": 6508,
+    "output_tokens": 453,
+    "elapsed_seconds": 4.032,
+    "cost_usd": 0.0,
+    "failed_calls": 5,
+    "retries": 0,
+    "tool_calls": 0
+  },
+  "scores": {
+    "task_success": 0.0,
+    "facts_hit": 0,
+    "facts_total": 5,
+    "forbidden_hits": [],
+    "asked_ok": false,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 0.0,
+    "capability_recall": 0.0,
+    "unnecessary_tools_used": [],
+    "planning_errors": 0,
+    "execution_errors": 1,
+    "redundant_execution": 0,
+    "parallel_overlaps": []
+  }
+}

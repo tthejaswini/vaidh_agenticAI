@@ -1,0 +1,202 @@
+{
+  "hypotheses": {
+    "H1": "Planning with minimal tools uses fewer calls/tokens than single_agent on T1-A without losing success.",
+    "H2": "Parallel execution cuts latency on T1-B vs sequential with equal quality.",
+    "H3": "Only adaptive replanning incorporates new input on T1-C."
+  },
+  "total_runs": 16,
+  "runs": [
+    {
+      "approach": "single_agent",
+      "case_id": "T1-A",
+      "trial": 1,
+      "task_success": 1.0,
+      "cap_prec": 1.0,
+      "plan_err": 0,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "seconds": 64.146,
+      "overlaps": 0
+    },
+    {
+      "approach": "single_agent",
+      "case_id": "T1-B",
+      "trial": 1,
+      "task_success": 0.0,
+      "cap_prec": 1.0,
+      "plan_err": 0,
+      "model_calls": 6,
+      "tool_calls": 5,
+      "seconds": 7.083,
+      "overlaps": 0
+    },
+    {
+      "approach": "single_agent",
+      "case_id": "T1-B",
+      "trial": 2,
+      "task_success": 0.0,
+      "cap_prec": 1.0,
+      "plan_err": 0,
+      "model_calls": 6,
+      "tool_calls": 5,
+      "seconds": 0.269,
+      "overlaps": 0
+    },
+    {
+      "approach": "single_agent",
+      "case_id": "T1-B",
+      "trial": 3,
+      "task_success": 0.0,
+      "cap_prec": 1.0,
+      "plan_err": 0,
+      "model_calls": 6,
+      "tool_calls": 5,
+      "seconds": 0.289,
+      "overlaps": 0
+    },
+    {
+      "approach": "single_agent",
+      "case_id": "T1-C",
+      "trial": 1,
+      "task_success": 0.0,
+      "cap_prec": 1.0,
+      "plan_err": 0,
+      "model_calls": 4,
+      "tool_calls": 4,
+      "seconds": 4.497,
+      "overlaps": 0
+    },
+    {
+      "approach": "static_pipeline",
+      "case_id": "T1-A",
+      "trial": 1,
+      "task_success": 1.0,
+      "cap_prec": 0.5,
+      "plan_err": 2,
+      "model_calls": 1,
+      "tool_calls": 12,
+      "seconds": 1.647,
+      "overlaps": 0
+    },
+    {
+      "approach": "static_pipeline",
+      "case_id": "T1-B",
+      "trial": 1,
+      "task_success": 1.0,
+      "cap_prec": 0.75,
+      "plan_err": 0,
+      "model_calls": 1,
+      "tool_calls": 12,
+      "seconds": 64.316,
+      "overlaps": 0
+    },
+    {
+      "approach": "static_pipeline",
+      "case_id": "T1-C",
+      "trial": 1,
+      "task_success": 0.0,
+      "cap_prec": 0.75,
+      "plan_err": 1,
+      "model_calls": 1,
+      "tool_calls": 12,
+      "seconds": 3.091,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_sequential",
+      "case_id": "T1-A",
+      "trial": 1,
+      "task_success": 0.0,
+      "cap_prec": 1.0,
+      "plan_err": 0,
+      "model_calls": 8,
+      "tool_calls": 5,
+      "seconds": 133.367,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_sequential",
+      "case_id": "T1-B",
+      "trial": 1,
+      "task_success": 0.0,
+      "cap_prec": 1.0,
+      "plan_err": 0,
+      "model_calls": 8,
+      "tool_calls": 4,
+      "seconds": 73.221,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_sequential",
+      "case_id": "T1-C",
+      "trial": 1,
+      "task_success": 0.0,
+      "cap_prec": 1.0,
+      "plan_err": 1,
+      "model_calls": 8,
+      "tool_calls": 5,
+      "seconds": 105.279,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_parallel_adaptive",
+      "case_id": "T1-A",
+      "trial": 1,
+      "task_success": 0.0,
+      "cap_prec": 1.0,
+      "plan_err": 0,
+      "model_calls": 8,
+      "tool_calls": 5,
+      "seconds": 0.01,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_parallel_adaptive",
+      "case_id": "T1-B",
+      "trial": 1,
+      "task_success": 0.0,
+      "cap_prec": 1.0,
+      "plan_err": 0,
+      "model_calls": 8,
+      "tool_calls": 4,
+      "seconds": 0.697,
+      "overlaps": 1
+    },
+    {
+      "approach": "plan_parallel_adaptive",
+      "case_id": "T1-B",
+      "trial": 2,
+      "task_success": 0.0,
+      "cap_prec": 1.0,
+      "plan_err": 0,
+      "model_calls": 8,
+      "tool_calls": 4,
+      "seconds": 0.722,
+      "overlaps": 1
+    },
+    {
+      "approach": "plan_parallel_adaptive",
+      "case_id": "T1-B",
+      "trial": 3,
+      "task_success": 0.0,
+      "cap_prec": 1.0,
+      "plan_err": 0,
+      "model_calls": 8,
+      "tool_calls": 4,
+      "seconds": 0.621,
+      "overlaps": 1
+    },
+    {
+      "approach": "plan_parallel_adaptive",
+      "case_id": "T1-C",
+      "trial": 1,
+      "task_success": 0.0,
+      "cap_prec": 1.0,
+      "plan_err": 0,
+      "model_calls": 17,
+      "tool_calls": 11,
+      "seconds": 129.9,
+      "overlaps": 3
+    }
+  ]
+}

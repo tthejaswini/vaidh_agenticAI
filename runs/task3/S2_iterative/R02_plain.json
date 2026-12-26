@@ -1,0 +1,257 @@
+{
+  "question_id": "R02",
+  "strategy": "S2_iterative",
+  "profile": "plain",
+  "actor_id": "arjun",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether financial difficulty or economic necessity necessarily invalidates every full-and-final settlement or discharge voucher.",
+    "Whether the execution of a 'no-due certificate' or full-and-final settlement receipt acts as an absolute bar to raising disputes or seeking arbitration."
+  ],
+  "competing_interpretations": [
+    "Interpretation that financial necessity and the routine insistence on no-due certificates by dominant parties or public sector undertakings mean each case must be considered on its own facts rather than applying a blanket invalidation rule.",
+    "Interpretation that the mere execution of a full-and-final settlement receipt or discharge voucher does not automatically bar arbitration or claims when challenged on grounds like coercion, undue influence, or economic duress, requiring an examination of whether genuine accord and satisfaction existed."
+  ],
+  "claims": [
+    {
+      "text": "None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.",
+      "cited_document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 51000,
+      "end": 53000,
+      "verdict": "supported"
+    },
+    {
+      "text": "Each case, therefore, is required to be considered on its own facts. Further, necessitas non habet legem is an age-old maxim which means necessity knows no law.",
+      "cited_document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 10200,
+      "end": 12200,
+      "verdict": "unsupported"
+    }
+  ],
+  "missing_facts": [
+    "The actual bank material and payment references for the disputed transactions.",
+    "A readable and verified copy of the signed no-dues certificate or full-and-final settlement receipt.",
+    "Specific factual evidence detailing whether financial pressure was directly applied as a condition precedent to releasing admitted dues in the immediate matter."
+  ],
+  "uncertainty": [
+    "The second claim references a document ID sc-efbf193a24e75f12 and text about the maxim 'necessitas non habet legem' which was not provided in the evidence snippet."
+  ],
+  "recommended_next_enquiries": [
+    "Obtain and review the bank statement entries and payment advice to reconcile invoice totals.",
+    "Locate and inspect a readable copy of the signed no-dues certificate.",
+    "Analyze the factual background of the case to determine if it meets the threshold for economic duress or coercion under the framework set out in National Insurance Co. Ltd. vs Boghara Polyfab."
+  ],
+  "stop_reason": "completed",
+  "used_resources": [
+    "get_court_document",
+    "rag:plain",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-8fcec41b4f558d04",
+    "sc-ab2a746e4d3deaf9",
+    "sc-abaf0e20b5b849c1",
+    "sc-d49d61fc4803b680",
+    "sc-efbf193a24e75f12"
+  ],
+  "trace": [
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "full and final settlement financial difficulty coercion undue influence invalidation",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "no dues certificate signed under pressure economic duress validity",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-efbf193a24e75f12",
+        "sc-d49d61fc4803b680"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "Economic duress as a ground for setting aside full and final settlement in contracts",
+        "Supreme Court of India financial distress coercion full and final settlement"
+      ],
+      "reason": "Need to investigate specific judicial standards regarding whether financial difficulty or economic duress alone can invalidate a full-and-final settlement under Indian contract law.",
+      "kind": "cite_hop"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Economic duress as a ground for setting aside full and final settlement in contracts",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-8fcec41b4f558d04",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-8fcec41b4f558d04",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-8fcec41b4f558d04",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-8fcec41b4f558d04",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-8fcec41b4f558d04",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Supreme Court of India financial distress coercion full and final settlement",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-abaf0e20b5b849c1"
+      ],
+      "kind": "search"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "completed"
+    }
+  ],
+  "usage": {
+    "model_calls": 4,
+    "input_tokens": 5591,
+    "output_tokens": 1204,
+    "elapsed_seconds": 52.444,
+    "cost_usd": 0.0,
+    "failed_calls": 1,
+    "retries": 1,
+    "cache_hits": 0,
+    "tool_calls": 19
+  },
+  "trial": 1,
+  "scores": {
+    "issue_coverage": 0.6667,
+    "findings_covered": 2,
+    "findings_total": 3,
+    "evidence_coverage": 0.5,
+    "evidence_docs_hit": 2,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.5,
+    "passages_hit": 3,
+    "passages_total": 6,
+    "competing_evidence_coverage": 1.0,
+    "competing_evidence_num": 2,
+    "competing_evidence_den": 2,
+    "competing_interpretations_stated": 2,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 2,
+    "citations_total": 2,
+    "claim_support": 0.5,
+    "claims_supported": 1,
+    "claims_total": 2,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 1,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 1,
+    "false_rejection_rate": null,
+    "false_rejections": 0,
+    "false_rejection_denom": null,
+    "resources_used": [
+      "get_court_document",
+      "rag:plain",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 4,
+    "input_tokens": 5591,
+    "output_tokens": 1204,
+    "elapsed_seconds": 52.444
+  }
+}

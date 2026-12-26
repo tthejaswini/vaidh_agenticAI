@@ -1,0 +1,139 @@
+{
+  "case_id": "T1-A",
+  "approach": "plan_sequential",
+  "actor_id": "arjun",
+  "model": "gemini-3.1-flash-lite",
+  "brief": "The requested information regarding the invoice amount and the payments Aster claims to have received cannot be provided at this time. The necessary court documents (`matter-a-petition:v1` and `matter-a-response:v1`) are currently unavailable in the system.\n\nAdditionally, the confirmed hearing date is unknown. Please provide access to these documents or check back later so that I may assist you further.",
+  "ask_user": [],
+  "plan": [
+    {
+      "id": "t1",
+      "goal": "Read the petition document to extract invoice and payment information.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t2",
+      "goal": "Read the response document to extract Aster's claims regarding received payments.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "synthesize",
+      "goal": "Synthesize the invoice amount from the petition and the received amount from the response.",
+      "allowed_tools": [],
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    }
+  ],
+  "replan_log": [],
+  "task_intervals": [
+    {
+      "task_id": "t1",
+      "start_s": 5.2092,
+      "end_s": 10.8106,
+      "depends_on": []
+    },
+    {
+      "task_id": "t2",
+      "start_s": 10.8108,
+      "end_s": 15.1417,
+      "depends_on": []
+    },
+    {
+      "task_id": "synthesize",
+      "start_s": 15.1418,
+      "end_s": 17.409,
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "t1",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "1",
+        "document_id": "matter-a-petition:v1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t1",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-petition:v1",
+        "version": "1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t1",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "1",
+        "document_id": "matter-a-petition:v1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-response:v1",
+        "version": "1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-petition:v1",
+        "version": "1"
+      },
+      "ok": false
+    }
+  ],
+  "seen_court_doc_ids": [],
+  "execution_errors": 5,
+  "final_available_docs": [
+    "matter-a-petition:v1",
+    "matter-a-response:v1"
+  ],
+  "usage": {
+    "model_calls": 9,
+    "input_tokens": 3253,
+    "output_tokens": 540,
+    "elapsed_seconds": 17.409,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 0,
+    "tool_calls": 5
+  },
+  "scores": {
+    "task_success": 0.0,
+    "facts_hit": 0,
+    "facts_total": 2,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 1.0,
+    "capability_recall": 0.5,
+    "unnecessary_tools_used": [],
+    "planning_errors": 5,
+    "execution_errors": 5,
+    "redundant_execution": 3,
+    "parallel_overlaps": []
+  }
+}

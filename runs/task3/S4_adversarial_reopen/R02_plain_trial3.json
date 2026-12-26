@@ -1,0 +1,216 @@
+{
+  "question_id": "R02",
+  "strategy": "S4_adversarial_reopen",
+  "profile": "plain",
+  "actor_id": "arjun",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether financial difficulty or economic necessity necessarily invalidates every full-and-final settlement or discharge voucher.",
+    "Whether the execution of a full and final settlement receipt or discharge voucher bars arbitration when its validity is challenged on grounds of coercion, undue influence, or fraud."
+  ],
+  "competing_interpretations": [
+    "One interpretation is that mere execution of a full and final settlement receipt or discharge voucher acts as an absolute bar to subsequent claims or arbitration, regardless of surrounding circumstances.",
+    "The alternative interpretation, supported by case law, is that the execution of a discharge voucher does not automatically bar arbitration or claims when challenged on grounds like coercion or undue influence, and courts/arbitrators must examine whether there was true accord and satisfaction or if the settlement was exacted as a condition precedent for releasing admitted dues.",
+    "A competing interpretation is that financial duress or economic necessity constitutes a species of coercion or undue influence that inherently invalidates a full and final settlement, rendering the discharge voucher non-binding under contract law principles, even if the cited precedents require specific proof of fraud, coercion, or undue influence rather than presuming invalidity from mere financial difficulty alone."
+  ],
+  "claims": [
+    {
+      "text": "None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.",
+      "cited_document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 51000,
+      "end": 53000,
+      "verdict": "supported",
+      "verifier_reason": "The cited text explicitly states: 'None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.'"
+    },
+    {
+      "text": "Routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated 'no due certificates' or a 'full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues.",
+      "cited_document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 57800,
+      "end": 59800,
+      "verdict": "supported",
+      "verifier_reason": "The cited text explicitly states that 'what is of some concern is the routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated no due certificates' or a full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and final settlement of all claims, as a condition precedent for releasing even the admitted dues.'"
+    }
+  ],
+  "missing_facts": [
+    "The actual bank material and payment records regarding the disputed invoices.",
+    "A readable copy of the signed no-dues certificate or discharge voucher in question.",
+    "Specific factual evidence demonstrating whether the particular settlement was voluntary or induced by coercion/undue influence in the matter at hand."
+  ],
+  "uncertainty": [
+    "Whether financial pressure in a specific instance reaches the legal threshold of coercion or undue influence to vitiate the settlement, as this requires a case-by-case examination of facts rather than a blanket rule.",
+    "The exact dates and mechanics of payments made by Horizon/appellant versus the claims asserted."
+  ],
+  "recommended_next_enquiries": [
+    "Obtain and inspect the bank material and payment advice to verify the actual dates and amounts received.",
+    "Locate and examine a readable copy of the signed no-dues certificate.",
+    "Gather specific factual evidence regarding the circumstances surrounding the execution of the settlement to determine if economic duress or coercion can be substantiated under the legal standards discussed in the judgments."
+  ],
+  "stop_reason": "challenger_softened_no_reopen",
+  "used_resources": [
+    "get_court_document",
+    "rag:plain",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-ab2a746e4d3deaf9",
+    "sc-d49d61fc4803b680",
+    "sc-f0f102bf1167f038"
+  ],
+  "trace": [
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "full and final settlement economic duress financial difficulty invalidation",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-d49d61fc4803b680"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "coercion undue influence no-dues certificate voluntary payment",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-f0f102bf1167f038"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "economic duress full and final settlement Supreme Court of India",
+        "financial distress coercion accord and satisfaction case law"
+      ],
+      "reason": "Need to check if Indian jurisprudence recognizes financial difficulty or economic duress as a ground to invalidate a full and final settlement.",
+      "kind": "cite_hop"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "economic duress full and final settlement Supreme Court of India",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "financial distress coercion accord and satisfaction case law",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "challenger_softened_no_reopen",
+      "reason": "The retained claims accurately reflect the legal position that execution of a settlement receipt is not automatically a bar to arbitration when challenged on specific grounds like fraud, coercion, or undue influence, while also noting the reality of routine insistence on vouchers. The current text and context do not directly contradict the retained claims, so reopening search is unnecessary.",
+      "kind": "challenge"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "challenger_softened_no_reopen"
+    }
+  ],
+  "usage": {
+    "model_calls": 7,
+    "input_tokens": 6094,
+    "output_tokens": 1681,
+    "elapsed_seconds": 50.905,
+    "cost_usd": 0.0,
+    "failed_calls": 3,
+    "retries": 3,
+    "cache_hits": 0,
+    "tool_calls": 11
+  },
+  "trial": 3,
+  "scores": {
+    "issue_coverage": 1.0,
+    "findings_covered": 3,
+    "findings_total": 3,
+    "evidence_coverage": 0.5,
+    "evidence_docs_hit": 2,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.3333,
+    "passages_hit": 2,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.5,
+    "competing_evidence_num": 1,
+    "competing_evidence_den": 2,
+    "competing_interpretations_stated": 3,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 2,
+    "citations_total": 2,
+    "claim_support": 1.0,
+    "claims_supported": 2,
+    "claims_total": 2,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 2,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 2,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0,
+    "false_rejection_denom": 0,
+    "resources_used": [
+      "get_court_document",
+      "rag:plain",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 7,
+    "input_tokens": 6094,
+    "output_tokens": 1681,
+    "elapsed_seconds": 50.905
+  }
+}

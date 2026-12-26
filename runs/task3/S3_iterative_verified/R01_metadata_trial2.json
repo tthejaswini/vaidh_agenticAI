@@ -1,0 +1,340 @@
+{
+  "question_id": "R01",
+  "strategy": "S3_iterative_verified",
+  "profile": "metadata",
+  "actor_id": "kavya",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether a no-dues certificate or full and final discharge voucher always bars a party from raising further payment claims.",
+    "Whether Aster's signed no-dues certificate was executed under pressure or coercion, and whether payment was made in full by Horizon."
+  ],
+  "competing_interpretations": [
+    "Interpretation A: A no-dues certificate or full and final discharge operates as a complete estoppel, extinguishing all further payment claims and concluding the transaction.",
+    "Interpretation B: A party is not barred from claiming further amounts if they can establish entitlement with adequate materials and prove that the certificate/discharge was signed under coercion, duress, or helplessness."
+  ],
+  "claims": [
+    {
+      "text": "Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing `No Due Certificate'.",
+      "cited_document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 15300,
+      "end": 17300,
+      "verdict": "supported",
+      "verifier_reason": "The cited text explicitly states that even after the execution of a full and final discharge voucher/receipt or 'No Due Certificate', a party is not barred from claiming further amounts if they are able to establish entitlement with adequate materials."
+    }
+  ],
+  "missing_facts": [
+    "A readable copy of the signed no-dues certificate.",
+    "Bank statement entries and payment advice from Horizon to verify the exact date and amount of payment."
+  ],
+  "uncertainty": [
+    "Whether the no-dues certificate was executed voluntarily or under pressure.",
+    "Discrepancies in Horizon's reply regarding the exact date of payment (28 March vs 30 March)."
+  ],
+  "recommended_next_enquiries": [
+    "Obtain the bank statement entries and payment advice to reconcile the INR 480,000 invoice and verify if INR 80,000 was indeed received.",
+    "Locate and inspect the readable copy of the signed no-dues certificate.",
+    "Finalize the document comparison table incorporating the corrected Horizon reply once bank materials are reviewed."
+  ],
+  "stop_reason": "completed",
+  "used_resources": [
+    "get_court_document",
+    "rag:metadata",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-012e230ed552c956",
+    "sc-21e75a2f99f45d2b",
+    "sc-2438a5933b0f5db1",
+    "sc-354d1a8b8e2589ce",
+    "sc-4c4284c9c3e39208",
+    "sc-ab2a746e4d3deaf9",
+    "sc-abaf0e20b5b849c1",
+    "sc-d49d61fc4803b680",
+    "sc-efbf193a24e75f12"
+  ],
+  "trace": [
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-012e230ed552c956",
+      "ok": true
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "no-dues certificate coercion full and final settlement validity",
+      "hit_ids": [
+        "sc-abaf0e20b5b849c1",
+        "sc-d49d61fc4803b680",
+        "sc-ab2a746e4d3deaf9"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-abaf0e20b5b849c1",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "subsequent payment claim after no-dues certificate execution",
+      "hit_ids": [
+        "sc-4c4284c9c3e39208",
+        "sc-354d1a8b8e2589ce",
+        "sc-efbf193a24e75f12"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-4c4284c9c3e39208",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-4c4284c9c3e39208",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-4c4284c9c3e39208",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-4c4284c9c3e39208",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-354d1a8b8e2589ce",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-354d1a8b8e2589ce",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-354d1a8b8e2589ce",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-354d1a8b8e2589ce",
+      "ok": true
+    },
+    {
+      "kind": "cite_hop",
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors",
+        "Ambica Construction vs. Union of India"
+      ],
+      "reason": "To examine the legal effect of a no-dues certificate or discharge voucher on subsequent payment claims under Supreme Court precedents."
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors",
+      "hit_ids": [
+        "sc-efbf193a24e75f12",
+        "sc-efbf193a24e75f12",
+        "sc-efbf193a24e75f12"
+      ]
+    },
+    {
+      "kind": "search",
+      "hop": "search_court_rag",
+      "profile": "metadata",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Ambica Construction vs. Union of India",
+      "hit_ids": [
+        "sc-efbf193a24e75f12",
+        "sc-21e75a2f99f45d2b",
+        "sc-2438a5933b0f5db1"
+      ]
+    },
+    {
+      "kind": "read",
+      "hop": "get_court_document",
+      "document_id": "sc-21e75a2f99f45d2b",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:citations",
+      "document_id": "sc-21e75a2f99f45d2b",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:conclusions",
+      "document_id": "sc-21e75a2f99f45d2b",
+      "ok": true
+    },
+    {
+      "kind": "read",
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-21e75a2f99f45d2b",
+      "ok": true
+    },
+    {
+      "kind": "verify",
+      "hop": "verifier_keep",
+      "verdict": "supported",
+      "claim": "Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entit",
+      "cited_document_id": "sc-efbf193a24e75f12",
+      "reason": "The cited text explicitly states that even after the execution of a full and final discharge voucher/receipt or 'No Due Certificate', a party is not barred from claiming further amounts if they are able to establish entitlement with adequate materials."
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "completed"
+    }
+  ],
+  "usage": {
+    "model_calls": 4,
+    "input_tokens": 5358,
+    "output_tokens": 799,
+    "elapsed_seconds": 48.371,
+    "cost_usd": 0.0,
+    "failed_calls": 3,
+    "retries": 3,
+    "cache_hits": 0,
+    "tool_calls": 32
+  },
+  "trial": 2,
+  "scores": {
+    "issue_coverage": 0.3333,
+    "findings_covered": 1,
+    "findings_total": 3,
+    "evidence_coverage": 1.0,
+    "evidence_docs_hit": 4,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.1667,
+    "passages_hit": 1,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.25,
+    "competing_evidence_num": 1,
+    "competing_evidence_den": 4,
+    "competing_interpretations_stated": 2,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 1,
+    "citations_total": 1,
+    "claim_support": 1.0,
+    "claims_supported": 1,
+    "claims_total": 1,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 1,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 1,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0,
+    "false_rejection_denom": 0,
+    "resources_used": [
+      "get_court_document",
+      "rag:metadata",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 4,
+    "input_tokens": 5358,
+    "output_tokens": 799,
+    "elapsed_seconds": 48.371
+  }
+}

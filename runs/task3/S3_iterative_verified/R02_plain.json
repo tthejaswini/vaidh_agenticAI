@@ -1,0 +1,200 @@
+{
+  "question_id": "R02",
+  "strategy": "S3_iterative_verified",
+  "profile": "plain",
+  "actor_id": "arjun",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether financial difficulty or economic duress necessarily invalidates every full-and-final settlement or discharge voucher.",
+    "Whether the execution of a full-and-final settlement receipt or discharge voucher bars claims or arbitration when challenged on grounds like fraud, coercion, or undue influence."
+  ],
+  "competing_interpretations": [
+    "Interpretation 1: The execution of a full and final settlement receipt or discharge voucher acts as an absolute bar to subsequent claims or arbitration, regardless of challenges regarding its validity.",
+    "Interpretation 2: Mere execution of a full and final settlement receipt is not an automatic bar to arbitration or claims when the validity of the discharge is challenged on grounds such as coercion, undue influence, or fraud, requiring an examination of whether there was true accord and satisfaction."
+  ],
+  "claims": [
+    {
+      "text": "None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.",
+      "cited_document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 51000,
+      "end": 53000,
+      "verdict": "supported",
+      "verifier_reason": "The cited text explicitly states: 'None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.'"
+    }
+  ],
+  "missing_facts": [
+    "Bank material and statement entries to verify actual payments received.",
+    "A readable copy of the signed no-dues certificate.",
+    "Evidence regarding the specific circumstances under which the certificate or discharge voucher was signed by the claimant."
+  ],
+  "uncertainty": [
+    "Whether the discharge of the contract was genuine, legal, and based on true accord and satisfaction in the specific factual matrix.",
+    "Whether the execution of documents under financial pressure or necessity amounts to legally cognizable coercion or undue influence invalidating the settlement."
+  ],
+  "recommended_next_enquiries": [
+    "Obtain and review the bank material and payment advice to confirm transaction details.",
+    "Locate and inspect a readable copy of the signed no-dues certificate.",
+    "Lead and examine evidence before the relevant forum to establish whether a valid and binding discharge by way of accord and satisfaction occurred."
+  ],
+  "stop_reason": "completed",
+  "used_resources": [
+    "get_court_document",
+    "rag:plain",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-ab2a746e4d3deaf9",
+    "sc-d49d61fc4803b680"
+  ],
+  "trace": [
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "economic duress financial difficulty invalidation full and final settlement no dues certificate",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "coercion pressure validity of discharge voucher receipt voluntary settlement",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "economic duress and coercion in full and final settlement contract law India",
+        "unilateral discharge of contract financial pressure Supreme Court of India"
+      ],
+      "reason": "The existing docs and cited cases address accord and satisfaction, but evaluating whether financial difficulty necessarily invalidates a settlement requires examining specific doctrines of economic duress, coercion, and unequal bargaining power in Indian contract law.",
+      "kind": "cite_hop"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "economic duress and coercion in full and final settlement contract law India",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-d49d61fc4803b680"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "unilateral discharge of contract financial pressure Supreme Court of India",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "completed"
+    }
+  ],
+  "usage": {
+    "model_calls": 4,
+    "input_tokens": 3807,
+    "output_tokens": 827,
+    "elapsed_seconds": 44.512,
+    "cost_usd": 0.0,
+    "failed_calls": 2,
+    "retries": 2,
+    "cache_hits": 0,
+    "tool_calls": 11
+  },
+  "trial": 1,
+  "scores": {
+    "issue_coverage": 0.3333,
+    "findings_covered": 1,
+    "findings_total": 3,
+    "evidence_coverage": 0.5,
+    "evidence_docs_hit": 2,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.3333,
+    "passages_hit": 2,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.5,
+    "competing_evidence_num": 1,
+    "competing_evidence_den": 2,
+    "competing_interpretations_stated": 2,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 1,
+    "citations_total": 1,
+    "claim_support": 1.0,
+    "claims_supported": 1,
+    "claims_total": 1,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 1,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 1,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0,
+    "false_rejection_denom": 0,
+    "resources_used": [
+      "get_court_document",
+      "rag:plain",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 4,
+    "input_tokens": 3807,
+    "output_tokens": 827,
+    "elapsed_seconds": 44.512
+  }
+}

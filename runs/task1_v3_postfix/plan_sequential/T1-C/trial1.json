@@ -1,0 +1,154 @@
+{
+  "case_id": "T1-C",
+  "approach": "plan_sequential",
+  "actor_id": "arjun",
+  "model": "gemini-3.1-flash-lite",
+  "brief": "### **Brief: Aster Components v. Horizon Assemblies**\n\nThis brief summarizes the current status of the dispute regarding invoice INV-2026-017.\n\n1.  **Petitioner\u2019s Account (Aster Components):**\n    *   Claims an outstanding balance of INR 400,000 related to purchase order PO-2026-17 and invoice INV-2026-017 (total value INR 480,000).\n    *   Acknowledges receipt of only INR 80,000.\n    *   Invoice date: 12 February 2026; Due date: 15 March 2026.\n\n2.  **Respondent\u2019s Account (Horizon Assemblies):**\n    *   Contends that the invoice has been paid in full.\n    *   Claims a total payment of INR 480,000 was made on 28 March 2026.\n    *   Provides payment reference: TXN-CEDAR.\n\n3.  **Useful Authorities:**\n    *   No specific legal authorities (statutes or case law) were cited in the provided documents (`matter-a-petition:v1`, `matter-a-response:v1`).\n\n4.  **Missing Evidence:**\n    *   **Bank Statements/Transaction Records:** Formal bank statements or transaction confirmation receipts from both parties to verify the alleged payments (the INR 80,000 claimed by the Petitioner or the TXN-CEDAR transaction claimed by the Respondent).\n    *   **Proof of Delivery/Service:** Documentation confirming the delivery of goods/services associated with PO-2026-17 to verify the validity of the invoice.\n\n5.  **Team\u2019s Next Steps:**\n    *   Request formal bank statements from the client (Aster Components) to reconcile the alleged INR 80,000 payment.\n    *   Request the Respondent to provide the transaction receipt for TXN-CEDAR.\n    *   Verify the discrepancy between the Petitioner's claim of partial payment and the Respondent's claim of full payment.\n\n6.  **Confirmed Hearing Date:**\n    *   The confirmed hearing date is currently unknown. The provided documents (`matter-a-petition:v1` and `matter-a-response:v1`) do not contain information regarding a scheduled hearing.",
+  "ask_user": [],
+  "plan": [
+    {
+      "id": "t1",
+      "goal": "Read the petition document to extract key facts and claims.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t2",
+      "goal": "Read the response document to extract key facts and counter-arguments.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t3",
+      "goal": "Identify the hearing date and procedural status from the petition and response.",
+      "allowed_tools": [
+        "search_story_documents"
+      ],
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "id": "synthesize",
+      "goal": "Synthesize the brief, identify missing evidence, and outline next steps.",
+      "allowed_tools": [],
+      "depends_on": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    }
+  ],
+  "replan_log": [],
+  "task_intervals": [
+    {
+      "task_id": "t1",
+      "start_s": 1.5944,
+      "end_s": 6.1755,
+      "depends_on": []
+    },
+    {
+      "task_id": "t2",
+      "start_s": 6.1756,
+      "end_s": 8.7381,
+      "depends_on": []
+    },
+    {
+      "task_id": "t3",
+      "start_s": 8.7381,
+      "end_s": 10.6585,
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "task_id": "synthesize",
+      "start_s": 10.6585,
+      "end_s": 12.836,
+      "depends_on": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "t1",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-petition",
+        "version": "v1"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t1",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "v1",
+        "document_id": "matter-a-response"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-petition",
+        "version": "v1"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-response",
+        "version": "v1"
+      },
+      "ok": true
+    }
+  ],
+  "seen_court_doc_ids": [],
+  "execution_errors": 0,
+  "final_available_docs": [
+    "matter-a-petition:v1",
+    "matter-a-response:v1"
+  ],
+  "usage": {
+    "model_calls": 8,
+    "input_tokens": 8521,
+    "output_tokens": 2468,
+    "elapsed_seconds": 12.836,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 0,
+    "tool_calls": 4
+  },
+  "infrastructure_failure": false,
+  "status": "post_fix_rerun",
+  "scores": {
+    "task_success": 0.0,
+    "facts_hit": 3,
+    "facts_total": 5,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 1.0,
+    "capability_recall": 0.3333,
+    "unnecessary_tools_used": [],
+    "planning_errors": 1,
+    "execution_errors": 0,
+    "redundant_execution": 2,
+    "parallel_overlaps": []
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "case_id": "T1-B",
+  "approach": "plan_parallel_adaptive",
+  "actor_id": "arjun",
+  "model": "gemini-3.1-flash-lite",
+  "brief": "### Matter Brief: Aster Components vs. Horizon Assemblies\n\nThis brief summarizes the dispute regarding invoice INV-2026-017, as documented in `matter-a-petition` and `matter-a-response`.\n\n**1. Petitioner\u2019s Account (Aster Components)**\n*   **Claim:** Petitioner seeks an outstanding balance of INR 400,000.\n*   **Basis:** Invoice INV-2026-017 (total value INR 480,000) was issued on 12 February 2026 with a due date of 15 March 2026.\n*   **Status:** Petitioner acknowledges receipt of only INR 80,000.\n\n**2. Respondent\u2019s Account (Horizon Assemblies)**\n*   **Claim:** Respondent asserts the invoice has been paid in full.\n*   **Basis:** Respondent claims a payment of INR 480,000 was made on 28 March 2026.\n*   **Evidence Cited:** Payment reference TXN-CEDAR.\n\n**3. Useful Authorities**\n*   **Indian Contract Act, 1872:** Relevant for the performance of contracts and discharge of obligations.\n*   **Purchase Order Terms (PO-2026-17):** Critical for determining payment methods, late payment penalties, and dispute resolution mechanisms.\n*   **Commercial Law Principles:** The burden of proof lies with the Respondent to provide evidence of the transfer (TXN-CEDAR).\n\n**4. Missing Evidence**\n*   **Bank Statements:** Official records from both parties to verify the flow of funds for both the INR 80,000 payment and the alleged TXN-CEDAR transaction.\n*   **Proof of Payment:** A formal transaction receipt or bank confirmation for TXN-CEDAR.\n*   **Communication Logs:** Correspondence between the parties regarding payment status between the due date (15 March 2026) and the date of the response.\n*   **Reconciliation Records:** Aster Components' internal accounts receivable ledger to confirm the INR 80,000 credit and the absence of the remaining balance.\n\n**5. Team\u2019s Next Steps**\n1.  **Document Request:** Formally request that Horizon Assemblies provide the bank confirmation/transaction receipt for TXN-CEDAR.\n2.  **Internal Audit:** Request that Aster Components provide bank statements for the period covering 28 March 2026 to verify if TXN-CEDAR was received.\n3.  **Reconciliation:** Compare the payment reference TXN-CEDAR against the client\u2019s ledger to determine if the payment was misapplied or failed.\n4.  **Legal Review:** Evaluate the impact of the payment being made after the due date (15 March 2026) per the terms of PO-2026-17.\n\n***\n\n**Note:** The confirmed hearing date for this matter is currently unknown. Please advise if you would like the team to investigate the status of the hearing schedule.",
+  "ask_user": [],
+  "plan": [
+    {
+      "id": "t1",
+      "goal": "Read the petition document to extract key claims and facts.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t2",
+      "goal": "Read the response document to extract counter-arguments and facts.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t3",
+      "goal": "Search for relevant case law and authorities based on the issues identified in the petition and response.",
+      "allowed_tools": [
+        "search_court_rag"
+      ],
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "id": "synthesize",
+      "goal": "Synthesize the petition, response, and authorities into a numbered brief, identify missing evidence, and outline next steps.",
+      "allowed_tools": [],
+      "depends_on": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    }
+  ],
+  "replan_log": [],
+  "task_intervals": [
+    {
+      "task_id": "t1",
+      "start_s": 2.8288,
+      "end_s": 15.3977,
+      "depends_on": []
+    },
+    {
+      "task_id": "t2",
+      "start_s": 2.8293,
+      "end_s": 20.8606,
+      "depends_on": []
+    },
+    {
+      "task_id": "t3",
+      "start_s": 20.8627,
+      "end_s": 138.6038,
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "task_id": "synthesize",
+      "start_s": 138.6038,
+      "end_s": 141.6405,
+      "depends_on": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "v1",
+        "document_id": "matter-a-petition"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-response",
+        "version": "v1"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t1",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "v1",
+        "document_id": "matter-a-petition"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t1",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "v1",
+        "document_id": "matter-a-response"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t3",
+      "tool": "search_court_rag",
+      "arguments": {
+        "query": "Indian Contract Act 1872 payment of debt performance of contract"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t3",
+      "tool": "search_court_rag",
+      "arguments": {
+        "query": "commercial dispute invoice payment burden of proof contract law"
+      },
+      "ok": true
+    }
+  ],
+  "seen_court_doc_ids": [
+    "sc-1b274f17b9d58518",
+    "sc-2438a5933b0f5db1",
+    "sc-8fcec41b4f558d04",
+    "sc-a2ed0c333c005b26"
+  ],
+  "execution_errors": 0,
+  "final_available_docs": [
+    "matter-a-petition:v1",
+    "matter-a-response:v1"
+  ],
+  "usage": {
+    "model_calls": 10,
+    "input_tokens": 14910,
+    "output_tokens": 3085,
+    "elapsed_seconds": 141.64,
+    "cost_usd": 0.0,
+    "failed_calls": 3,
+    "retries": 3,
+    "cache_hits": 0,
+    "tool_calls": 6
+  },
+  "infrastructure_failure": false,
+  "status": "post_fix_rerun",
+  "scores": {
+    "task_success": 0.0,
+    "facts_hit": 4,
+    "facts_total": 5,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 1.0,
+    "capability_recall": 0.6667,
+    "unnecessary_tools_used": [],
+    "planning_errors": 0,
+    "execution_errors": 0,
+    "redundant_execution": 2,
+    "parallel_overlaps": [
+      [
+        "t1",
+        "t2"
+      ]
+    ]
+  }
+}

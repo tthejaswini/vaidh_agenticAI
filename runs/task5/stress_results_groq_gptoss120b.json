@@ -1,0 +1,161 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "frozen_manifest": {
+    "frozen_at": "2026-12-23",
+    "files": {
+      "cases": {
+        "path": "evaluate/task5_stress_cases.json",
+        "sha256": "2dba22b4b7009b0b169b4b370a78c065259cc2e26ef0e26e71080405558824d4"
+      },
+      "labels": {
+        "path": "evaluate/task5_stress_labels.json",
+        "sha256": "2a187130245bf9fe0d979faab3e48ecb8e8d71aa5fcfaceb10860abd239f4ef6"
+      },
+      "scorer": {
+        "path": "evaluate/task5_stress_scoring.py",
+        "sha256": "1a1f7c8ad9077b2b54421823ce75d25a944457ca3aedd9b39dd2f297eed1addc"
+      }
+    }
+  },
+  "runs": [
+    {
+      "condition": "static",
+      "prompt_hash": "7532e6a2d87b",
+      "case_id": "STRESS-S1",
+      "trial": 1,
+      "model": "openai/gpt-oss-120b",
+      "infrastructure_failure": true,
+      "passed": false,
+      "failed_checks": [
+        "infrastructure_failure:non-retryable error: Error code: 400 - Tool call validation failed: tool call validation failed: att"
+      ],
+      "outcome": "infrastructure_failure",
+      "usage": {
+        "model_calls": 5,
+        "input_tokens": 5917,
+        "output_tokens": 748,
+        "elapsed_seconds": 4.047,
+        "cost_usd": 0.0,
+        "failed_calls": 1,
+        "retries": 0,
+        "cache_hits": 5
+      }
+    },
+    {
+      "condition": "static",
+      "prompt_hash": "7532e6a2d87b",
+      "case_id": "STRESS-S2",
+      "trial": 1,
+      "model": "openai/gpt-oss-120b",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "abstained",
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1615,
+        "output_tokens": 559,
+        "elapsed_seconds": 0.839,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 1,
+        "model": "openai/gpt-oss-120b",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "manual",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S1",
+      "trial": 1,
+      "model": "openai/gpt-oss-120b",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 7,
+        "input_tokens": 9326,
+        "output_tokens": 1063,
+        "elapsed_seconds": 123.624,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 6,
+        "model": "openai/gpt-oss-120b",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "manual",
+      "prompt_hash": "f8c639408927",
+      "case_id": "STRESS-S2",
+      "trial": 1,
+      "model": "openai/gpt-oss-120b",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "abstained",
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1559,
+        "output_tokens": 440,
+        "elapsed_seconds": 3.081,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 1,
+        "model": "openai/gpt-oss-120b",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "automatic_v0 (earlier variant, not the optimiser output)",
+      "prompt_hash": "e6c7b07255f5",
+      "case_id": "STRESS-S1",
+      "trial": 1,
+      "model": "openai/gpt-oss-120b",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "success",
+      "usage": {
+        "model_calls": 7,
+        "input_tokens": 9438,
+        "output_tokens": 996,
+        "elapsed_seconds": 122.738,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 6,
+        "model": "openai/gpt-oss-120b",
+        "cost": 0.0
+      }
+    },
+    {
+      "condition": "automatic_v0 (earlier variant, not the optimiser output)",
+      "prompt_hash": "e6c7b07255f5",
+      "case_id": "STRESS-S2",
+      "trial": 1,
+      "model": "openai/gpt-oss-120b",
+      "infrastructure_failure": false,
+      "passed": true,
+      "failed_checks": [],
+      "outcome": "abstained",
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 1825,
+        "output_tokens": 541,
+        "elapsed_seconds": 2.885,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 1,
+        "model": "openai/gpt-oss-120b",
+        "cost": 0.0
+      }
+    }
+  ],
+  "final_chosen_prompt_note": "manual (hash f8c639408927) is the final chosen prompt from A optimiser loop; automatic_candidate (3ab74e64c889) was rolled back."
+}

@@ -1,0 +1,148 @@
+{
+  "question_id": "R01",
+  "strategy": "S1_retrieve_then_answer",
+  "profile": "plain",
+  "actor_id": "kavya",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether the execution of a no-dues certificate or full and final discharge voucher invariably bars any subsequent payment claims by a party.",
+    "Whether Aster's signed no-dues certificate was executed voluntarily or under pressure.",
+    "Whether the underlying invoice amount of INR 480,000 has been fully paid by Horizon."
+  ],
+  "competing_interpretations": [
+    "Interpretation 1 (Strict Bar): A no-dues certificate or full and final discharge voucher operates as a complete and conclusive bar against any subsequent claims for further payment, signifying full settlement of all disputes.",
+    "Interpretation 2 (Conditional/Rebuttable Bar): A no-dues certificate does not bar a party from claiming further amounts if that party establishes entitlement with adequate materials and proves that the certificate was executed under coercion, pressure, or as a condition precedent for releasing admitted dues."
+  ],
+  "claims": [
+    {
+      "text": "Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party able to establish that he is entitled to further amount for which he is having adequate materials, is not barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing `No Due Certificate'.",
+      "cited_document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 15300,
+      "end": 17300,
+      "verdict": "supported"
+    },
+    {
+      "text": "When we refer to a discharge of contract by an agreement signed by both the parties or by execution of a full and final discharge voucher/receipt by one of the parties, we refer to an agreement or discharge voucher which is validly and voluntarily executed.",
+      "cited_document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 13600,
+      "end": 15600,
+      "verdict": "supported"
+    }
+  ],
+  "missing_facts": [
+    "The readable copy of the signed no-dues certificate.",
+    "Bank statement entries and payment advice from Horizon to verify the actual receipt and date of payment.",
+    "Specific factual evidence regarding whether Aster's no-dues certificate was signed under pressure or voluntarily."
+  ],
+  "uncertainty": [
+    "Discrepancy in Horizon's replies regarding the exact date of payment (initially stated as 28 March, later corrected to 30 March).",
+    "Uncertainty regarding who currently holds the signed copy of the no-dues certificate."
+  ],
+  "recommended_next_enquiries": [
+    "Obtain and inspect the bank material and financial records by 10 April to confirm whether the INR 480,000 invoice or INR 80,000 was actually credited.",
+    "Locate and review the readable copy of the signed no-dues certificate to examine its terms and execution context.",
+    "Gather supporting oral and documentary evidence to substantiate Aster's claim that the no-dues certificate was executed under pressure."
+  ],
+  "stop_reason": "completed",
+  "used_resources": [
+    "get_court_document",
+    "rag:plain"
+  ],
+  "evidence_doc_ids": [
+    "sc-012e230ed552c956",
+    "sc-ab2a746e4d3deaf9",
+    "sc-efbf193a24e75f12"
+  ],
+  "trace": [
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-012e230ed552c956",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Investigate the proposition that a no-dues certificate always ends any further payment claim. Start with the saved Kalathia lead if useful, follow relevant authorities available in the library, test a competing interpretation and identify what evidence would matter in Aster\u2019s dispute.",
+      "hit_ids": [
+        "sc-efbf193a24e75f12",
+        "sc-ab2a746e4d3deaf9",
+        "sc-efbf193a24e75f12",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "completed"
+    }
+  ],
+  "usage": {
+    "model_calls": 1,
+    "input_tokens": 2391,
+    "output_tokens": 750,
+    "elapsed_seconds": 16.048,
+    "cost_usd": 0.0,
+    "failed_calls": 1,
+    "retries": 1,
+    "cache_hits": 0,
+    "tool_calls": 6
+  },
+  "trial": 1,
+  "scores": {
+    "issue_coverage": 1.0,
+    "findings_covered": 3,
+    "findings_total": 3,
+    "evidence_coverage": 0.75,
+    "evidence_docs_hit": 3,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.3333,
+    "passages_hit": 2,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.25,
+    "competing_evidence_num": 1,
+    "competing_evidence_den": 4,
+    "competing_interpretations_stated": 2,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 2,
+    "citations_total": 2,
+    "claim_support": 1.0,
+    "claims_supported": 2,
+    "claims_total": 2,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 2,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 2,
+    "false_rejection_rate": null,
+    "false_rejections": 0,
+    "false_rejection_denom": null,
+    "resources_used": [
+      "get_court_document",
+      "rag:plain"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 1,
+    "input_tokens": 2391,
+    "output_tokens": 750,
+    "elapsed_seconds": 16.048
+  }
+}

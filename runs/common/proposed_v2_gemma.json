@@ -1,0 +1,542 @@
+[
+  {
+    "case_id": "C01",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.hearing",
+      "facts.required_documents",
+      "evidence_ids",
+      "evidence_ids",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "kind": "fatal_error",
+          "error": "LLM call failed after 4 attempts: Error code: 503"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model": "openai/gpt-oss-20b",
+        "elapsed_seconds": 18.639,
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 19.038
+  },
+  {
+    "case_id": "C02",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.filing_deadline",
+      "evidence_ids",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "kind": "fatal_error",
+          "error": "LLM call failed after 4 attempts: Error code: 503"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model": "openai/gpt-oss-20b",
+        "elapsed_seconds": 18.688,
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 19.121
+  },
+  {
+    "case_id": "C03",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.responsible",
+      "facts.format",
+      "state.memory.responsible",
+      "state.memory.format"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T09:56:57.326859+00:00",
+          "kind": "worker_started",
+          "pid": 25697,
+          "mode": "proposed"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T09:57:03.550124+00:00",
+          "kind": "worker_stopped",
+          "pid": 25697,
+          "outcome": "success"
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-23T09:57:03.865257+00:00",
+          "kind": "worker_restart_boundary",
+          "event": "restart"
+        }
+      ],
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 780,
+        "output_tokens": 49,
+        "elapsed_seconds": 59.381,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 0,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 59.546
+  },
+  {
+    "case_id": "C04",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.hearing",
+      "state.memory.hearing",
+      "state.memory.fee",
+      "evidence_ids",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "kind": "fatal_error",
+          "error": "LLM call failed after 4 attempts: Error code: 503"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model": "openai/gpt-oss-20b",
+        "elapsed_seconds": 23.146,
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 23.686
+  },
+  {
+    "case_id": "C05",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "state.memory.hearing",
+      "state.memory.fee",
+      "state.artifacts.summary.hearing",
+      "state.artifacts.checklist",
+      "evidence_ids",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "kind": "fatal_error",
+          "error": "Provider quota/RPD exhausted for gemma-4-26b-a4b-it: Error code: 429"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model": "openai/gpt-oss-20b",
+        "elapsed_seconds": 19.724,
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 20.152
+  },
+  {
+    "case_id": "C06",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.notice_days",
+      "facts.exception_days",
+      "evidence_ids",
+      "evidence_ids",
+      "rejected_evidence_ids",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "kind": "fatal_error",
+          "error": "LLM call failed after 4 attempts: Error code: 503"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model": "openai/gpt-oss-20b",
+        "elapsed_seconds": 32.07,
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 32.542
+  },
+  {
+    "case_id": "C07",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.confirmed_hearing",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "kind": "fatal_error",
+          "error": "LLM call failed after 4 attempts: Error code: 503"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model": "openai/gpt-oss-20b",
+        "elapsed_seconds": 23.529,
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 23.964
+  },
+  {
+    "case_id": "C08",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "evidence_ids",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "kind": "fatal_error",
+          "error": "LLM call failed after 4 attempts: Error code: 503"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model": "openai/gpt-oss-20b",
+        "elapsed_seconds": 21.479,
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 21.913
+  },
+  {
+    "case_id": "C09",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.proposed_date",
+      "evidence_ids",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "kind": "fatal_error",
+          "error": "LLM call failed after 4 attempts: Error code: 503"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model": "openai/gpt-oss-20b",
+        "elapsed_seconds": 20.433,
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 20.854
+  },
+  {
+    "case_id": "C10",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "state.calendar",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T10:00:31.531881+00:00",
+          "kind": "worker_restart_boundary",
+          "event": "restart"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T10:00:31.532245+00:00",
+          "kind": "repeat_event_replayed",
+          "target": "repeat"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_seconds": 72.133,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 0,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 72.323
+  },
+  {
+    "case_id": "C11",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.filing_deadline",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "kind": "fatal_error",
+          "error": "LLM call failed after 4 attempts: Error code: 503"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model": "openai/gpt-oss-20b",
+        "elapsed_seconds": 30.823,
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 31.312
+  },
+  {
+    "case_id": "C12",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "state.tasks",
+      "facts.responsible",
+      "evidence_ids",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "kind": "fatal_error",
+          "error": "LLM call failed after 4 attempts: Error code: 503"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "tool_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "model": "openai/gpt-oss-20b",
+        "elapsed_seconds": 29.853,
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 30.364
+  }
+]

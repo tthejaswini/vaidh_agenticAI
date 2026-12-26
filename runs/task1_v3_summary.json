@@ -1,0 +1,163 @@
+{
+  "experiment": "task1_v3_gemini31",
+  "model": "gemini-3.1-flash-lite",
+  "valid_runs": 12,
+  "total_cells": 12,
+  "total_calls_spent": 85,
+  "per_approach": {
+    "single_agent": {
+      "valid": 3,
+      "total": 3,
+      "passes": 1
+    },
+    "static_pipeline": {
+      "valid": 3,
+      "total": 3,
+      "passes": 2
+    },
+    "plan_sequential": {
+      "valid": 3,
+      "total": 3,
+      "passes": 0
+    },
+    "plan_parallel_adaptive": {
+      "valid": 3,
+      "total": 3,
+      "passes": 0
+    }
+  },
+  "runs": [
+    {
+      "approach": "single_agent",
+      "case_id": "T1-A",
+      "model": "gemini-3.1-flash-lite",
+      "status": "final_rerun",
+      "task_success": 1.0,
+      "planning_errors": 0,
+      "model_calls": 3,
+      "seconds": 77.429,
+      "overlaps": 0
+    },
+    {
+      "approach": "single_agent",
+      "case_id": "T1-B",
+      "model": "gemini-3.1-flash-lite",
+      "status": "final_rerun",
+      "task_success": 0.0,
+      "planning_errors": 0,
+      "model_calls": 6,
+      "seconds": 71.047,
+      "overlaps": 0
+    },
+    {
+      "approach": "single_agent",
+      "case_id": "T1-C",
+      "model": "gemini-3.1-flash-lite",
+      "status": "final_rerun",
+      "task_success": 0.0,
+      "planning_errors": 0,
+      "model_calls": 4,
+      "seconds": 53.823,
+      "overlaps": 0
+    },
+    {
+      "approach": "static_pipeline",
+      "case_id": "T1-A",
+      "model": "gemini-3.1-flash-lite",
+      "status": "final_rerun",
+      "task_success": 1.0,
+      "planning_errors": 3,
+      "model_calls": 1,
+      "seconds": 3.658,
+      "overlaps": 0
+    },
+    {
+      "approach": "static_pipeline",
+      "case_id": "T1-B",
+      "model": "gemini-3.1-flash-lite",
+      "status": "final_rerun",
+      "task_success": 1.0,
+      "planning_errors": 1,
+      "model_calls": 1,
+      "seconds": 2.616,
+      "overlaps": 0
+    },
+    {
+      "approach": "static_pipeline",
+      "case_id": "T1-C",
+      "model": "gemini-3.1-flash-lite",
+      "status": "final_rerun",
+      "task_success": 0.0,
+      "planning_errors": 2,
+      "model_calls": 1,
+      "seconds": 2.9,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_sequential",
+      "case_id": "T1-A",
+      "model": "gemini-3.1-flash-lite",
+      "status": "final_rerun",
+      "task_success": 0.0,
+      "planning_errors": 5,
+      "model_calls": 9,
+      "seconds": 255.222,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_sequential",
+      "case_id": "T1-B",
+      "model": "gemini-3.1-flash-lite",
+      "status": "final_rerun",
+      "task_success": 0.0,
+      "planning_errors": 4,
+      "model_calls": 9,
+      "seconds": 36.502,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_sequential",
+      "case_id": "T1-C",
+      "model": "gemini-3.1-flash-lite",
+      "status": "final_rerun",
+      "task_success": 0.0,
+      "planning_errors": 5,
+      "model_calls": 8,
+      "seconds": 32.192,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_parallel_adaptive",
+      "case_id": "T1-A",
+      "model": "gemini-3.1-flash-lite",
+      "status": "final_rerun",
+      "task_success": 0.0,
+      "planning_errors": 5,
+      "model_calls": 9,
+      "seconds": 122.52,
+      "overlaps": 1
+    },
+    {
+      "approach": "plan_parallel_adaptive",
+      "case_id": "T1-B",
+      "model": "gemini-3.1-flash-lite",
+      "status": "final_rerun",
+      "task_success": 0.0,
+      "planning_errors": 4,
+      "model_calls": 8,
+      "seconds": 134.504,
+      "overlaps": 1
+    },
+    {
+      "approach": "plan_parallel_adaptive",
+      "case_id": "T1-C",
+      "model": "gemini-3.1-flash-lite",
+      "status": "final_rerun",
+      "task_success": 0.0,
+      "planning_errors": 8,
+      "model_calls": 15,
+      "seconds": 177.413,
+      "overlaps": 2
+    }
+  ]
+}

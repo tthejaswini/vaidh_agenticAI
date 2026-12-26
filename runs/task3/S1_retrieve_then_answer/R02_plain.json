@@ -1,0 +1,122 @@
+{
+  "question_id": "R02",
+  "strategy": "S1_retrieve_then_answer",
+  "profile": "plain",
+  "actor_id": "arjun",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether financial difficulty or economic pressure necessarily invalidates every full-and-final settlement or discharge voucher under the supplied judgments."
+  ],
+  "competing_interpretations": [
+    "One interpretation is that financial pressure or routine insistence on full-and-final settlement vouchers as a condition precedent for releasing admitted dues invalidates the settlement.",
+    "Another interpretation is that the mere execution of a full-and-final settlement receipt or discharge voucher is not an absolute bar to claims or arbitration when its validity is challenged on grounds like fraud, coercion, or undue influence, requiring an examination of specific facts rather than establishing a per se rule of invalidity."
+  ],
+  "claims": [
+    {
+      "text": "None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.",
+      "cited_document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 51000,
+      "end": 53000,
+      "verdict": "supported"
+    }
+  ],
+  "missing_facts": [
+    "Actual bank material and payment records between Aster Components and Horizon.",
+    "Specific factual circumstances surrounding the signing of the no-dues certificate or full-and-final settlement voucher in this matter."
+  ],
+  "uncertainty": [
+    "Whether the specific settlement voucher in this dispute was executed under actionable coercion, undue influence, or fraud, as opposed to generalized financial difficulty.",
+    "Whether the supplied excerpts represent the entirety of the court's reasoning on economic duress versus statutory coercion."
+  ],
+  "recommended_next_enquiries": [
+    "Obtain and examine the bank statement entries and payment advice to verify actual receipt of funds.",
+    "Locate and review the complete text of the judgments referenced in the court evidence to confirm the exact legal standard applied to full-and-final settlements executed under financial pressure."
+  ],
+  "stop_reason": "completed",
+  "used_resources": [
+    "rag:plain"
+  ],
+  "evidence_doc_ids": [
+    "sc-2438a5933b0f5db1",
+    "sc-ab2a746e4d3deaf9",
+    "sc-be3a73f3012233ce"
+  ],
+  "trace": [
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-be3a73f3012233ce",
+        "sc-ab2a746e4d3deaf9",
+        "sc-2438a5933b0f5db1"
+      ],
+      "kind": "search"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "completed"
+    }
+  ],
+  "usage": {
+    "model_calls": 1,
+    "input_tokens": 1799,
+    "output_tokens": 487,
+    "elapsed_seconds": 13.014,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 0,
+    "tool_calls": 4
+  },
+  "trial": 1,
+  "scores": {
+    "issue_coverage": 1.0,
+    "findings_covered": 3,
+    "findings_total": 3,
+    "evidence_coverage": 0.25,
+    "evidence_docs_hit": 1,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.3333,
+    "passages_hit": 2,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.5,
+    "competing_evidence_num": 1,
+    "competing_evidence_den": 2,
+    "competing_interpretations_stated": 2,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 1,
+    "citations_total": 1,
+    "claim_support": 1.0,
+    "claims_supported": 1,
+    "claims_total": 1,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 1,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 1,
+    "false_rejection_rate": null,
+    "false_rejections": 0,
+    "false_rejection_denom": null,
+    "resources_used": [
+      "rag:plain"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 1,
+    "input_tokens": 1799,
+    "output_tokens": 487,
+    "elapsed_seconds": 13.014
+  }
+}

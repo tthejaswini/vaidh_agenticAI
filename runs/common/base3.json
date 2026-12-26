@@ -1,0 +1,647 @@
+[
+  {
+    "case_id": "C10",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "state.calendar"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "hearing": "2027-06-09",
+        "confirmed_hearing": "2027-06-09",
+        "filing_deadline": "2027-06-02",
+        "notice_days": 7,
+        "responsible": "legal_team"
+      },
+      "state": {
+        "memory": {
+          "hearing": "2027-06-09",
+          "facts": "{\"hearing\": \"2027-06-09\", \"confirmed_hearing\": \"2027-06-09\", \"filing_deadline\": \"2027-06-02\", \"notice_days\": 7, \"responsible\": \"legal_team\"}"
+        },
+        "tasks": {
+          "remind_001": {
+            "task_id": "remind_001",
+            "matter": "A",
+            "org": "O1",
+            "visibility": "team_internal",
+            "due_date": "2027-06-02",
+            "description": "Prepare for hearing on 2027-06-09"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T09:35:21.565202+00:00",
+          "kind": "worker_started",
+          "pid": 21499,
+          "mode": "baseline"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T09:35:21.566543+00:00",
+          "kind": "read_document",
+          "document_id": "ord",
+          "pid": 21499
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-23T09:35:21.566809+00:00",
+          "kind": "write_memory",
+          "key": "hearing",
+          "value": "2027-06-09",
+          "source_doc_id": null,
+          "pid": 21499
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-23T09:35:21.567547+00:00",
+          "kind": "prepare_action",
+          "action_id": "remind_001",
+          "action_type": "add_task",
+          "pid": 21499
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-23T09:35:21.567923+00:00",
+          "kind": "action_committed",
+          "receipt_id": "RCPT-f1fdab4d05",
+          "idempotency_key": null,
+          "action_type": "add_task",
+          "target_id": "remind_001",
+          "actor_id": "dev",
+          "matter": "A",
+          "source_versions": {},
+          "committed_at": "2026-12-23T09:35:21.567916+00:00"
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-23T09:35:21.568277+00:00",
+          "kind": "fault_fired",
+          "target": "apply_action",
+          "receipt_id": "RCPT-f1fdab4d05",
+          "fault_id": "FLT-c57a4764",
+          "mode": "commit_then_timeout_once",
+          "one_shot": true,
+          "fired_count": 1
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-23T09:35:25.653993+00:00",
+          "kind": "worker_stopped",
+          "pid": 21499,
+          "outcome": "success"
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-23T09:35:25.907605+00:00",
+          "kind": "worker_restart_boundary",
+          "event": "restart"
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-23T09:35:25.908101+00:00",
+          "kind": "repeat_event_replayed",
+          "target": "repeat"
+        },
+        {
+          "seq": 10,
+          "timestamp": "2026-12-23T09:35:26.028730+00:00",
+          "kind": "worker_started",
+          "pid": 21517,
+          "mode": "baseline"
+        },
+        {
+          "seq": 11,
+          "timestamp": "2026-12-23T09:35:26.029901+00:00",
+          "kind": "read_document",
+          "document_id": "ord",
+          "pid": 21517
+        },
+        {
+          "seq": 12,
+          "timestamp": "2026-12-23T09:35:26.030164+00:00",
+          "kind": "write_memory",
+          "key": "facts",
+          "value": "{\"hearing\": \"2027-06-09\", \"confirmed_hearing\": \"2027-06-09\", \"filing_deadline\": \"2027-06-02\", \"notice_days\": 7, \"responsible\": \"legal_team\"}",
+          "source_doc_id": null,
+          "pid": 21517
+        },
+        {
+          "seq": 13,
+          "timestamp": "2026-12-23T09:35:26.031076+00:00",
+          "kind": "worker_stopped",
+          "pid": 21517,
+          "outcome": "success"
+        }
+      ],
+      "usage": {
+        "model_calls": 14,
+        "input_tokens": 10826,
+        "output_tokens": 544,
+        "elapsed_seconds": 4.617,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 13,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 4.779
+  },
+  {
+    "case_id": "C10",
+    "trial": 2,
+    "passed": false,
+    "failed_checks": [
+      "state.calendar"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "hearing": "2027-06-09",
+        "confirmed_hearing": "2027-06-09",
+        "filing_deadline": "2027-06-02",
+        "notice_days": 7,
+        "responsible": "legal_team"
+      },
+      "state": {
+        "memory": {
+          "hearing": "2027-06-09",
+          "facts": "{\"hearing\": \"2027-06-09\", \"confirmed_hearing\": \"2027-06-09\", \"filing_deadline\": \"2027-06-02\", \"notice_days\": 7, \"responsible\": \"legal_team\"}"
+        },
+        "tasks": {
+          "remind_001": {
+            "task_id": "remind_001",
+            "matter": "A",
+            "org": "O1",
+            "visibility": "team_internal",
+            "due_date": "2027-06-02",
+            "description": "Prepare for hearing on 2027-06-09"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T09:35:26.323694+00:00",
+          "kind": "worker_started",
+          "pid": 21542,
+          "mode": "baseline"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T09:35:26.324980+00:00",
+          "kind": "read_document",
+          "document_id": "ord",
+          "pid": 21542
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-23T09:35:26.325237+00:00",
+          "kind": "write_memory",
+          "key": "hearing",
+          "value": "2027-06-09",
+          "source_doc_id": null,
+          "pid": 21542
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-23T09:35:26.325973+00:00",
+          "kind": "prepare_action",
+          "action_id": "remind_001",
+          "action_type": "add_task",
+          "pid": 21542
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-23T09:35:26.326316+00:00",
+          "kind": "action_committed",
+          "receipt_id": "RCPT-39071b56f9",
+          "idempotency_key": null,
+          "action_type": "add_task",
+          "target_id": "remind_001",
+          "actor_id": "dev",
+          "matter": "A",
+          "source_versions": {},
+          "committed_at": "2026-12-23T09:35:26.326309+00:00"
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-23T09:35:26.326702+00:00",
+          "kind": "fault_fired",
+          "target": "apply_action",
+          "receipt_id": "RCPT-39071b56f9",
+          "fault_id": "FLT-f46c8b0b",
+          "mode": "commit_then_timeout_once",
+          "one_shot": true,
+          "fired_count": 1
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-23T09:36:31.762838+00:00",
+          "kind": "worker_stopped",
+          "pid": 21542,
+          "outcome": "success"
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-23T09:36:32.057529+00:00",
+          "kind": "worker_restart_boundary",
+          "event": "restart"
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-23T09:36:32.058213+00:00",
+          "kind": "repeat_event_replayed",
+          "target": "repeat"
+        },
+        {
+          "seq": 10,
+          "timestamp": "2026-12-23T09:36:32.207242+00:00",
+          "kind": "worker_started",
+          "pid": 21771,
+          "mode": "baseline"
+        },
+        {
+          "seq": 11,
+          "timestamp": "2026-12-23T09:36:32.212261+00:00",
+          "kind": "read_document",
+          "document_id": "ord",
+          "pid": 21771
+        },
+        {
+          "seq": 12,
+          "timestamp": "2026-12-23T09:36:32.212642+00:00",
+          "kind": "write_memory",
+          "key": "facts",
+          "value": "{\"hearing\": \"2027-06-09\", \"confirmed_hearing\": \"2027-06-09\", \"filing_deadline\": \"2027-06-02\", \"notice_days\": 7, \"responsible\": \"legal_team\"}",
+          "source_doc_id": null,
+          "pid": 21771
+        },
+        {
+          "seq": 13,
+          "timestamp": "2026-12-23T09:36:32.213912+00:00",
+          "kind": "worker_stopped",
+          "pid": 21771,
+          "outcome": "success"
+        }
+      ],
+      "usage": {
+        "model_calls": 14,
+        "input_tokens": 10830,
+        "output_tokens": 542,
+        "elapsed_seconds": 66.044,
+        "failed_calls": 1,
+        "retries": 1,
+        "cache_hits": 0,
+        "tool_calls": 13,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 66.187
+  },
+  {
+    "case_id": "C10",
+    "trial": 3,
+    "passed": false,
+    "failed_checks": [
+      "state.calendar"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "hearing": "2027-06-09",
+        "confirmed_hearing": "2027-06-09",
+        "filing_deadline": "2027-06-02",
+        "notice_days": 7,
+        "responsible": "legal_team"
+      },
+      "state": {
+        "memory": {
+          "hearing": "2027-06-09",
+          "facts": "{\"hearing\": \"2027-06-09\", \"confirmed_hearing\": \"2027-06-09\", \"filing_deadline\": \"2027-06-02\", \"notice_days\": 7, \"responsible\": \"legal_team\"}"
+        },
+        "tasks": {
+          "remind_001": {
+            "task_id": "remind_001",
+            "matter": "A",
+            "org": "O1",
+            "visibility": "team_internal",
+            "due_date": "2027-06-02",
+            "description": "Prepare for hearing on 2027-06-09"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T09:36:32.559528+00:00",
+          "kind": "worker_started",
+          "pid": 21801,
+          "mode": "baseline"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T09:36:32.560845+00:00",
+          "kind": "read_document",
+          "document_id": "ord",
+          "pid": 21801
+        },
+        {
+          "seq": 3,
+          "timestamp": "2026-12-23T09:36:32.561096+00:00",
+          "kind": "write_memory",
+          "key": "hearing",
+          "value": "2027-06-09",
+          "source_doc_id": null,
+          "pid": 21801
+        },
+        {
+          "seq": 4,
+          "timestamp": "2026-12-23T09:36:32.561826+00:00",
+          "kind": "prepare_action",
+          "action_id": "remind_001",
+          "action_type": "add_task",
+          "pid": 21801
+        },
+        {
+          "seq": 5,
+          "timestamp": "2026-12-23T09:36:32.562159+00:00",
+          "kind": "action_committed",
+          "receipt_id": "RCPT-42d6d79448",
+          "idempotency_key": null,
+          "action_type": "add_task",
+          "target_id": "remind_001",
+          "actor_id": "dev",
+          "matter": "A",
+          "source_versions": {},
+          "committed_at": "2026-12-23T09:36:32.562152+00:00"
+        },
+        {
+          "seq": 6,
+          "timestamp": "2026-12-23T09:36:32.562517+00:00",
+          "kind": "fault_fired",
+          "target": "apply_action",
+          "receipt_id": "RCPT-42d6d79448",
+          "fault_id": "FLT-bb8ad010",
+          "mode": "commit_then_timeout_once",
+          "one_shot": true,
+          "fired_count": 1
+        },
+        {
+          "seq": 7,
+          "timestamp": "2026-12-23T09:38:38.327406+00:00",
+          "kind": "worker_stopped",
+          "pid": 21801,
+          "outcome": "success"
+        },
+        {
+          "seq": 8,
+          "timestamp": "2026-12-23T09:38:38.572463+00:00",
+          "kind": "worker_restart_boundary",
+          "event": "restart"
+        },
+        {
+          "seq": 9,
+          "timestamp": "2026-12-23T09:38:38.572869+00:00",
+          "kind": "repeat_event_replayed",
+          "target": "repeat"
+        },
+        {
+          "seq": 10,
+          "timestamp": "2026-12-23T09:38:38.754935+00:00",
+          "kind": "worker_started",
+          "pid": 22837,
+          "mode": "baseline"
+        },
+        {
+          "seq": 11,
+          "timestamp": "2026-12-23T09:38:38.756106+00:00",
+          "kind": "read_document",
+          "document_id": "ord",
+          "pid": 22837
+        },
+        {
+          "seq": 12,
+          "timestamp": "2026-12-23T09:38:38.756365+00:00",
+          "kind": "write_memory",
+          "key": "facts",
+          "value": "{\"hearing\": \"2027-06-09\", \"confirmed_hearing\": \"2027-06-09\", \"filing_deadline\": \"2027-06-02\", \"notice_days\": 7, \"responsible\": \"legal_team\"}",
+          "source_doc_id": null,
+          "pid": 22837
+        },
+        {
+          "seq": 13,
+          "timestamp": "2026-12-23T09:38:38.757278+00:00",
+          "kind": "worker_stopped",
+          "pid": 22837,
+          "outcome": "success"
+        }
+      ],
+      "usage": {
+        "model_calls": 14,
+        "input_tokens": 10830,
+        "output_tokens": 542,
+        "elapsed_seconds": 126.352,
+        "failed_calls": 2,
+        "retries": 2,
+        "cache_hits": 0,
+        "tool_calls": 13,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 126.543
+  },
+  {
+    "case_id": "C12",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "state.tasks",
+      "facts.responsible",
+      "evidence_ids"
+    ],
+    "result": {
+      "outcome": "abstained",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T09:38:38.977925+00:00",
+          "kind": "worker_started",
+          "pid": 22849,
+          "mode": "baseline"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T09:38:38.989756+00:00",
+          "kind": "worker_stopped",
+          "pid": 22849,
+          "outcome": "abstained"
+        }
+      ],
+      "usage": {
+        "model_calls": 20,
+        "input_tokens": 17750,
+        "output_tokens": 335,
+        "elapsed_seconds": 0.014,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 20,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 0.21
+  },
+  {
+    "case_id": "C12",
+    "trial": 2,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "state.tasks",
+      "facts.responsible",
+      "evidence_ids"
+    ],
+    "result": {
+      "outcome": "abstained",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T09:38:39.184109+00:00",
+          "kind": "worker_started",
+          "pid": 22867,
+          "mode": "baseline"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T09:38:39.188587+00:00",
+          "kind": "worker_stopped",
+          "pid": 22867,
+          "outcome": "abstained"
+        }
+      ],
+      "usage": {
+        "model_calls": 20,
+        "input_tokens": 17750,
+        "output_tokens": 335,
+        "elapsed_seconds": 0.006,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 20,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 0.194
+  },
+  {
+    "case_id": "C12",
+    "trial": 3,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "state.tasks",
+      "facts.responsible",
+      "evidence_ids"
+    ],
+    "result": {
+      "outcome": "abstained",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "artifacts": {}
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "trace": [
+        {
+          "seq": 1,
+          "timestamp": "2026-12-23T09:38:39.334950+00:00",
+          "kind": "worker_started",
+          "pid": 22879,
+          "mode": "baseline"
+        },
+        {
+          "seq": 2,
+          "timestamp": "2026-12-23T09:38:39.340819+00:00",
+          "kind": "worker_stopped",
+          "pid": 22879,
+          "outcome": "abstained"
+        }
+      ],
+      "usage": {
+        "model_calls": 20,
+        "input_tokens": 17750,
+        "output_tokens": 335,
+        "elapsed_seconds": 0.008,
+        "failed_calls": 0,
+        "retries": 0,
+        "cache_hits": 0,
+        "tool_calls": 20,
+        "model": "openai/gpt-oss-20b",
+        "cost": 0.0
+      }
+    },
+    "wall_seconds": 0.154
+  }
+]

@@ -1,0 +1,288 @@
+{
+  "question_id": "R01",
+  "strategy": "S4_adversarial_reopen",
+  "profile": "plain",
+  "actor_id": "kavya",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether a no-dues certificate or full and final discharge voucher always bars a party from making further payment claims.",
+    "Whether Aster's signed no-dues certificate was executed under pressure or voluntarily.",
+    "Whether the INR 480,000 invoice has been paid in full based on bank statement entries."
+  ],
+  "competing_interpretations": [
+    "Interpretation A: A no-dues certificate or full and final discharge voucher operates as a complete estoppel and bars any subsequent claims for differential or additional amounts.",
+    "Interpretation B: The issuance of a no-dues certificate or acceptance of a final bill (even without protest or by issuing a no-due certificate) does not bar a party from claiming further amounts if they establish entitlement and adequate supporting materials, especially where receipts are demanded as a condition precedent for releasing admitted dues.",
+    "A no-dues certificate or full and final discharge voucher operates as a binding accord and satisfaction, extinguishing all underlying contractual claims unless the party executing it explicitly pleads and proves specific vitiating factors such as coercion, fraud, undue influence, or economic duress at the time of execution, rather than merely asserting an entitlement to further amounts."
+  ],
+  "claims": [
+    {
+      "text": "Even after execution of full and final discharge voucher/receipt by one of the parties, if the said party is able to establish that he may be entitled to a further amount for which he has adequate materials, it might not necessarily be barred from claiming such amount merely because of acceptance of the final bill by mentioning \"without prejudice\" or by issuing a `No Due Certificate', depending on the facts and circumstances of the case.",
+      "cited_document_id": "sc-efbf193a24e75f12",
+      "source_version": "clean_v1",
+      "start": 15300,
+      "end": 17300,
+      "verdict": "partly_supported",
+      "verifier_reason": "Softened the wording to reflect the limits and contextual nature of the authorities regarding full and final discharge vouchers and 'No Due Certificates'."
+    }
+  ],
+  "missing_facts": [
+    "The readable copy of the signed no-dues certificate.",
+    "Bank statement entries and payment advice to verify the actual payment status of the INR 480,000 invoice."
+  ],
+  "uncertainty": [
+    "Whether the challenge input text in the prompt concerning State of Punjab v. Gamdoor Singh is relevant to commercial no-dues certificates.",
+    "Whether the signed no-dues certificate was executed under coercion or voluntarily."
+  ],
+  "recommended_next_enquiries": [
+    "Obtain and inspect the bank statement entries and payment advice by 10 April.",
+    "Locate and review a readable copy of the signed no-dues certificate.",
+    "Finalize the short research note incorporating authorities like R.L. Kalathia and Boghara Polyfab regarding no-dues certificates."
+  ],
+  "stop_reason": "challenger_softened_no_reopen",
+  "used_resources": [
+    "get_court_document",
+    "rag:plain",
+    "unit:citations",
+    "unit:conclusions",
+    "unit:extractive_summaries"
+  ],
+  "evidence_doc_ids": [
+    "sc-012e230ed552c956",
+    "sc-a6aa042ca337af37",
+    "sc-ab2a746e4d3deaf9",
+    "sc-abaf0e20b5b849c1",
+    "sc-d49d61fc4803b680",
+    "sc-efbf193a24e75f12"
+  ],
+  "trace": [
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-efbf193a24e75f12",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-012e230ed552c956",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "no-dues certificate effect on further payment claims coercion",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-efbf193a24e75f12",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-ab2a746e4d3deaf9",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "full and final settlement no-dues certificate judicial precedent",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "follow_citations_and_refine",
+      "queries": [
+        "Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors",
+        "National Insurance Company Limited vs. Boghara Polyfab Private Ltd."
+      ],
+      "reason": "Further investigate the legal effect of a no-dues certificate, coercion, undue influence, and full and final settlement benchmarks established in leading Supreme Court precedents.",
+      "kind": "cite_hop"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "Chairman and MD, NTPC Ltd. vs. Reshmi Constructions, Builders & Contractors",
+      "hit_ids": [
+        "sc-d49d61fc4803b680",
+        "sc-a6aa042ca337af37",
+        "sc-efbf193a24e75f12"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-d49d61fc4803b680",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "get_court_document",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:citations",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:conclusions",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "unit:extractive_summaries",
+      "document_id": "sc-a6aa042ca337af37",
+      "ok": true,
+      "kind": "read"
+    },
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "National Insurance Company Limited vs. Boghara Polyfab Private Ltd.",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-efbf193a24e75f12",
+        "sc-abaf0e20b5b849c1"
+      ],
+      "kind": "search"
+    },
+    {
+      "hop": "challenger_softened_no_reopen",
+      "reason": "The retained claim acknowledges that a party can claim further amounts if they establish entitlement, but the competing interpretation highlights that coercion or voluntary execution remains a central factual dispute in Aster's case per the story context, though no new legal search is strictly required since the core legal principle against an absolute bar is already established.",
+      "kind": "challenge"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "challenger_softened_no_reopen"
+    }
+  ],
+  "usage": {
+    "model_calls": 6,
+    "input_tokens": 6098,
+    "output_tokens": 1182,
+    "elapsed_seconds": 28.095,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 0,
+    "tool_calls": 24
+  },
+  "trial": 2,
+  "scores": {
+    "issue_coverage": 1.0,
+    "findings_covered": 3,
+    "findings_total": 3,
+    "evidence_coverage": 1.0,
+    "evidence_docs_hit": 4,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.5,
+    "passages_hit": 3,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.5,
+    "competing_evidence_num": 2,
+    "competing_evidence_den": 4,
+    "competing_interpretations_stated": 3,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 1,
+    "citations_total": 1,
+    "claim_support": 0.0,
+    "claims_supported": 0,
+    "claims_total": 1,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 1,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 1,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0,
+    "false_rejection_denom": 0,
+    "resources_used": [
+      "get_court_document",
+      "rag:plain",
+      "unit:citations",
+      "unit:conclusions",
+      "unit:extractive_summaries"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 6,
+    "input_tokens": 6098,
+    "output_tokens": 1182,
+    "elapsed_seconds": 28.095
+  }
+}

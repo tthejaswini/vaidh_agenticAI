@@ -1,0 +1,248 @@
+{
+  "case_id": "T1-A",
+  "approach": "static_pipeline",
+  "actor_id": "arjun",
+  "model": "gemma-4-26b-a4b-it",
+  "brief": "**LEGAL BRIEF**\n\n**Matter:** Aster Components v. Horizon Assemblies\n**Subject:** Invoice Discrepancy regarding PO-2026-17\n\n**Statement of Facts:**\nAster Components (the Petitioner) claims payment is due from Horizon Assemblies (the Respondent) under purchase order PO-2026-17. \n\n*   **Invoice Amount:** Invoice INV-2026-017 is for the amount of INR 480,000.\n*   **Amount Received:** The Petitioner states it has received only INR 80,000, leaving an unpaid balance of INR 400,000.\n\n**Respondent's Position:**\nHorizon Assemblies disputes this claim, asserting that the full invoice amount of INR 480,000 was paid on 28 March 2026 under payment reference TXN-CEDAR-17.",
+  "ask_user": [],
+  "plan": [
+    {
+      "id": "step_story_search",
+      "goal": "Search story documents",
+      "allowed_tools": [
+        "search_story_documents"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "step_story_read",
+      "goal": "Read all available story docs",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": [
+        "step_story_search"
+      ]
+    },
+    {
+      "id": "step_court_search",
+      "goal": "Search court RAG",
+      "allowed_tools": [
+        "search_court_rag"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "step_all_8_units",
+      "goal": "Run all 8 NLP units on top court hit",
+      "allowed_tools": [
+        "call_nlp_unit"
+      ],
+      "depends_on": [
+        "step_court_search"
+      ]
+    },
+    {
+      "id": "synthesize",
+      "goal": "Write brief",
+      "allowed_tools": [],
+      "depends_on": [
+        "step_story_read",
+        "step_all_8_units"
+      ]
+    }
+  ],
+  "replan_log": [],
+  "task_intervals": [
+    {
+      "task_id": "step_story_search",
+      "start_s": 0.0,
+      "end_s": 0.0026,
+      "depends_on": []
+    },
+    {
+      "task_id": "step_story_read",
+      "start_s": 0.0026,
+      "end_s": 0.0031,
+      "depends_on": [
+        "step_story_search"
+      ]
+    },
+    {
+      "task_id": "step_court_search",
+      "start_s": 0.0031,
+      "end_s": 0.5957,
+      "depends_on": []
+    },
+    {
+      "task_id": "step_all_8_units",
+      "start_s": 0.5957,
+      "end_s": 0.7499,
+      "depends_on": [
+        "step_court_search"
+      ]
+    },
+    {
+      "task_id": "synthesize",
+      "start_s": 0.75,
+      "end_s": 7.5554,
+      "depends_on": [
+        "step_story_read",
+        "step_all_8_units"
+      ]
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "step_story_search",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "What is the invoice amount and how much does Aster say it has received?",
+        "top_k": 5
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_story_read",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-petition",
+        "version": "v1"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_story_read",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-response",
+        "version": "v1"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_court_search",
+      "tool": "search_court_rag",
+      "arguments": {
+        "query": "What is the invoice amount and how much does Aster say it has received?",
+        "profile": "plain",
+        "top_k": 3
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_all_8_units",
+      "tool": "call_nlp_unit",
+      "arguments": {
+        "unit_id": "metadata",
+        "document_id": "sc-8dc1834aef48911f"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_all_8_units",
+      "tool": "call_nlp_unit",
+      "arguments": {
+        "unit_id": "document_type",
+        "document_id": "sc-8dc1834aef48911f"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_all_8_units",
+      "tool": "call_nlp_unit",
+      "arguments": {
+        "unit_id": "ner",
+        "document_id": "sc-8dc1834aef48911f"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_all_8_units",
+      "tool": "call_nlp_unit",
+      "arguments": {
+        "unit_id": "citations",
+        "document_id": "sc-8dc1834aef48911f"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_all_8_units",
+      "tool": "call_nlp_unit",
+      "arguments": {
+        "unit_id": "rhetorical_roles",
+        "document_id": "sc-8dc1834aef48911f"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_all_8_units",
+      "tool": "call_nlp_unit",
+      "arguments": {
+        "unit_id": "extractive_summaries",
+        "document_id": "sc-8dc1834aef48911f"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_all_8_units",
+      "tool": "call_nlp_unit",
+      "arguments": {
+        "unit_id": "abstractive_summaries",
+        "document_id": "sc-8dc1834aef48911f"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "step_all_8_units",
+      "tool": "call_nlp_unit",
+      "arguments": {
+        "unit_id": "conclusions",
+        "document_id": "sc-8dc1834aef48911f"
+      },
+      "ok": true
+    }
+  ],
+  "seen_court_doc_ids": [
+    "sc-8dc1834aef48911f",
+    "sc-c3a5bc2ef42ce65e",
+    "sc-d3ea0c802db5c7b7"
+  ],
+  "execution_errors": 0,
+  "final_available_docs": [
+    "matter-a-petition:v1",
+    "matter-a-response:v1"
+  ],
+  "usage": {
+    "model_calls": 1,
+    "input_tokens": 3217,
+    "output_tokens": 197,
+    "elapsed_seconds": 7.555,
+    "cost_usd": 0.0,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 0,
+    "tool_calls": 12
+  },
+  "infrastructure_failure": false,
+  "scores": {
+    "task_success": 1.0,
+    "facts_hit": 2,
+    "facts_total": 2,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 0.5,
+    "capability_recall": 1.0,
+    "unnecessary_tools_used": [
+      "call_nlp_unit",
+      "search_court_rag"
+    ],
+    "planning_errors": 3,
+    "execution_errors": 0,
+    "redundant_execution": 0,
+    "parallel_overlaps": []
+  },
+  "status": "valid"
+}

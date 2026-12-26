@@ -1,0 +1,41 @@
+[
+  {
+    "step": 0,
+    "candidate": "static",
+    "hash": "7532e6a2d87b",
+    "dev_passes": 0,
+    "dev_total": 2,
+    "decision": "baseline",
+    "reason": "Initial static prompt"
+  },
+  {
+    "step": 1,
+    "candidate": "manual",
+    "hash": "f8c639408927",
+    "dev_passes": 1,
+    "dev_total": 2,
+    "decision": "accepted",
+    "reason": "Hand-improved prompt"
+  },
+  {
+    "step": 2,
+    "candidate": "automatic_candidate",
+    "hash": "3ab74e64c889",
+    "dev_passes": 0,
+    "dev_total": 2,
+    "decision": "rejected_rollback",
+    "reason": "Did not strictly improve dev pass count (0 <= 1); rolled back to manual",
+    "candidate_text": null,
+    "candidate_text_source": "not_recovered_use_cache_false",
+    "candidate_text_note": "Optimiser ran with use_cache=False on openai/gpt-oss-120b; only hash 3ab74e64c889 was persisted; rolled back to manual."
+  },
+  {
+    "step": 3,
+    "candidate": "degraded_rollback_check",
+    "hash": "4edc382f5d93",
+    "dev_passes": 0,
+    "dev_total": 2,
+    "decision": "rejected_rollback",
+    "reason": "Deliberate degraded instruction (0 vs best 1)"
+  }
+]

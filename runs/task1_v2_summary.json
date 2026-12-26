@@ -1,0 +1,160 @@
+{
+  "experiment": "task1_v2",
+  "valid_runs": 4,
+  "total_cells": 12,
+  "per_approach": {
+    "single_agent": {
+      "valid": 2,
+      "total": 3,
+      "passes": 1
+    },
+    "static_pipeline": {
+      "valid": 2,
+      "total": 3,
+      "passes": 1
+    },
+    "plan_sequential": {
+      "valid": 0,
+      "total": 3,
+      "passes": 0
+    },
+    "plan_parallel_adaptive": {
+      "valid": 0,
+      "total": 3,
+      "passes": 0
+    }
+  },
+  "runs": [
+    {
+      "approach": "single_agent",
+      "case_id": "T1-A",
+      "status": "valid",
+      "reason": null,
+      "task_success": 1.0,
+      "planning_errors": 0,
+      "model_calls": 3,
+      "seconds": 417.851,
+      "overlaps": 0
+    },
+    {
+      "approach": "single_agent",
+      "case_id": "T1-B",
+      "status": "valid",
+      "reason": null,
+      "task_success": 0.0,
+      "planning_errors": 0,
+      "model_calls": 6,
+      "seconds": 510.906,
+      "overlaps": 0
+    },
+    {
+      "approach": "single_agent",
+      "case_id": "T1-C",
+      "status": "infrastructure_failure",
+      "reason": "gemma 503 outage",
+      "task_success": null,
+      "planning_errors": 0,
+      "model_calls": 5,
+      "seconds": 91.199,
+      "overlaps": 0
+    },
+    {
+      "approach": "static_pipeline",
+      "case_id": "T1-A",
+      "status": "valid",
+      "reason": null,
+      "task_success": 1.0,
+      "planning_errors": 3,
+      "model_calls": 1,
+      "seconds": 7.555,
+      "overlaps": 0
+    },
+    {
+      "approach": "static_pipeline",
+      "case_id": "T1-B",
+      "status": "valid",
+      "reason": null,
+      "task_success": 0.0,
+      "planning_errors": 1,
+      "model_calls": 1,
+      "seconds": 67.545,
+      "overlaps": 0
+    },
+    {
+      "approach": "static_pipeline",
+      "case_id": "T1-C",
+      "status": "infrastructure_failure",
+      "task_success": null,
+      "planning_errors": 0,
+      "model_calls": 0,
+      "seconds": 0.0,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_sequential",
+      "case_id": "T1-A",
+      "status": "infrastructure_failure",
+      "reason": "gemma 503 outage",
+      "task_success": null,
+      "planning_errors": 0,
+      "model_calls": 0,
+      "seconds": 0.0,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_sequential",
+      "case_id": "T1-B",
+      "status": "infrastructure_failure",
+      "reason": "gemma 503 outage",
+      "task_success": null,
+      "planning_errors": 0,
+      "model_calls": 0,
+      "seconds": 0.0,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_sequential",
+      "case_id": "T1-C",
+      "status": "infrastructure_failure",
+      "reason": "gemma 503 outage",
+      "task_success": null,
+      "planning_errors": 1,
+      "model_calls": 2,
+      "seconds": 108.856,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_parallel_adaptive",
+      "case_id": "T1-A",
+      "status": "infrastructure_failure",
+      "reason": "gemma 503 outage",
+      "task_success": null,
+      "planning_errors": 0,
+      "model_calls": 1,
+      "seconds": 94.176,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_parallel_adaptive",
+      "case_id": "T1-B",
+      "status": "infrastructure_failure",
+      "reason": "gemma 503 outage",
+      "task_success": null,
+      "planning_errors": 0,
+      "model_calls": 0,
+      "seconds": 0.0,
+      "overlaps": 0
+    },
+    {
+      "approach": "plan_parallel_adaptive",
+      "case_id": "T1-C",
+      "status": "infrastructure_failure",
+      "reason": "gemma 503 outage",
+      "task_success": null,
+      "planning_errors": 1,
+      "model_calls": 1,
+      "seconds": 54.177,
+      "overlaps": 0
+    }
+  ]
+}

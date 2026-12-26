@@ -1,0 +1,72 @@
+{
+  "case_id": "T1-A",
+  "approach": "single_agent",
+  "actor_id": "arjun",
+  "model": "gemini-3.1-flash-lite",
+  "brief": "According to the petition (document `matter-a-petition`), the invoice amount for INV-2026-017 is **INR 480,000**.\n\nAster Components states that it has received **INR 80,000** toward this invoice.",
+  "ask_user": [],
+  "plan": [],
+  "replan_log": [],
+  "task_intervals": [
+    {
+      "task_id": "single_agent",
+      "start_s": 0.0,
+      "end_s": 77.4292,
+      "depends_on": []
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "single_agent",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "invoice amount Aster received"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "single_agent",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-petition",
+        "version": "v1"
+      },
+      "ok": true
+    }
+  ],
+  "seen_court_doc_ids": [],
+  "execution_errors": 0,
+  "final_available_docs": [
+    "matter-a-petition:v1",
+    "matter-a-response:v1"
+  ],
+  "usage": {
+    "model_calls": 3,
+    "input_tokens": 3384,
+    "output_tokens": 113,
+    "elapsed_seconds": 77.429,
+    "cost_usd": 0.0,
+    "failed_calls": 2,
+    "retries": 2,
+    "cache_hits": 0,
+    "tool_calls": 2
+  },
+  "infrastructure_failure": false,
+  "status": "final_rerun",
+  "scores": {
+    "task_success": 1.0,
+    "facts_hit": 2,
+    "facts_total": 2,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 1.0,
+    "capability_recall": 1.0,
+    "unnecessary_tools_used": [],
+    "planning_errors": 0,
+    "execution_errors": 0,
+    "redundant_execution": 0,
+    "parallel_overlaps": []
+  }
+}

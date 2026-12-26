@@ -1,0 +1,122 @@
+{
+  "question_id": "R02",
+  "strategy": "S1_retrieve_then_answer",
+  "profile": "plain",
+  "actor_id": "arjun",
+  "model": "gemini-3.5-flash-lite",
+  "retrieval_modes_used": [
+    "dense_bge_m3"
+  ],
+  "issues": [
+    "Whether financial difficulty necessarily invalidates every full-and-final settlement or no-dues certificate."
+  ],
+  "competing_interpretations": [
+    "Interpretation 1: The draft argues that financial difficulty or pressure necessarily invalidates every full-and-final settlement.",
+    "Interpretation 2: The supplied judgments do not lay down a rigid proposition that execution of a settlement receipt is automatically barred or invalidated by mere allegation; validity depends on whether discharge is genuine or legal and whether coercion, fraud, or undue influence is established upon examining the facts."
+  ],
+  "claims": [
+    {
+      "text": "None of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence.",
+      "cited_document_id": "sc-ab2a746e4d3deaf9",
+      "source_version": "clean_v1",
+      "start": 51000,
+      "end": 53000,
+      "verdict": "supported"
+    }
+  ],
+  "missing_facts": [
+    "Bank material and statement entries verifying the actual payment dates and amounts.",
+    "A readable copy of the signed no-dues certificate to verify the circumstances of its execution."
+  ],
+  "uncertainty": [
+    "Whether the no-dues certificate was signed under actual coercion, undue influence, or financial pressure amounting to legal invalidity, as opposed to being voluntary."
+  ],
+  "recommended_next_enquiries": [
+    "Obtain and review the bank material and payment advice to confirm payment timelines.",
+    "Locate and inspect the signed no-dues certificate.",
+    "Complete the short research note comparing the factual situations of the judgments with the current matter."
+  ],
+  "stop_reason": "completed",
+  "used_resources": [
+    "rag:plain"
+  ],
+  "evidence_doc_ids": [
+    "sc-2438a5933b0f5db1",
+    "sc-ab2a746e4d3deaf9",
+    "sc-be3a73f3012233ce"
+  ],
+  "trace": [
+    {
+      "hop": "search_court_rag",
+      "profile": "plain",
+      "retrieval_mode": "dense_bge_m3",
+      "query": "A draft argues that financial difficulty necessarily invalidates every full-and-final settlement. Investigate whether the supplied judgments support that rule. Compare the factual situations and identify what remains to be established before using them for this matter.",
+      "hit_ids": [
+        "sc-ab2a746e4d3deaf9",
+        "sc-ab2a746e4d3deaf9",
+        "sc-be3a73f3012233ce",
+        "sc-ab2a746e4d3deaf9",
+        "sc-2438a5933b0f5db1"
+      ],
+      "kind": "search"
+    },
+    {
+      "kind": "stop",
+      "hop": "stop",
+      "stop_reason": "completed"
+    }
+  ],
+  "usage": {
+    "model_calls": 1,
+    "input_tokens": 1799,
+    "output_tokens": 439,
+    "elapsed_seconds": 9.437,
+    "cost_usd": 0.0,
+    "failed_calls": 1,
+    "retries": 1,
+    "cache_hits": 0,
+    "tool_calls": 4
+  },
+  "trial": 3,
+  "scores": {
+    "issue_coverage": 0.3333,
+    "findings_covered": 1,
+    "findings_total": 3,
+    "evidence_coverage": 0.25,
+    "evidence_docs_hit": 1,
+    "evidence_docs_total": 4,
+    "passage_coverage": 0.3333,
+    "passages_hit": 2,
+    "passages_total": 6,
+    "competing_evidence_coverage": 0.5,
+    "competing_evidence_num": 1,
+    "competing_evidence_den": 2,
+    "competing_interpretations_stated": 2,
+    "cited_id_and_offsets_valid": 1.0,
+    "citations_resolved": 1,
+    "citations_total": 1,
+    "claim_support": 1.0,
+    "claims_supported": 1,
+    "claims_total": 1,
+    "unsupported_conclusions_count": 0,
+    "unsupported_conclusions_rate": 0.0,
+    "kept_claims_count": 1,
+    "rejected_claims_count": 0,
+    "false_acceptance_rate": 0.0,
+    "false_acceptances": 0,
+    "false_acceptance_denom": 1,
+    "false_rejection_rate": null,
+    "false_rejections": 0,
+    "false_rejection_denom": null,
+    "resources_used": [
+      "rag:plain"
+    ],
+    "retrieval_modes_used": [
+      "dense_bge_m3"
+    ],
+    "model_calls": 1,
+    "input_tokens": 1799,
+    "output_tokens": 439,
+    "elapsed_seconds": 9.437
+  }
+}

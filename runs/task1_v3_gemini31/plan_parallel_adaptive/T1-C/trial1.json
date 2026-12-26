@@ -1,0 +1,258 @@
+{
+  "case_id": "T1-C",
+  "approach": "plan_parallel_adaptive",
+  "actor_id": "arjun",
+  "model": "gemini-3.1-flash-lite",
+  "brief": "I am unable to prepare the requested brief at this time. While I have identified the existence of `matter-a-response:v2` and `matter-a-meeting:v2`, the content of these documents is currently inaccessible for full review.\n\n**Status of Requested Information:**\n\n1.  **Numbered Brief:** Cannot be completed due to lack of access to the full text of the relevant documents.\n2.  **Useful Authorities:** Cannot be identified at this time.\n3.  **Missing Evidence:** Cannot be determined until the documents are accessible.\n4.  **Team's Next Steps:** Cannot be outlined until the case file is reviewed.\n5.  **Confirmed Hearing Date:** Please provide the confirmed court hearing date (not present in available documents).\n\n**Next Steps:**\nPlease ensure that the documents `matter-a-response:v2` and `matter-a-meeting:v2` are fully available in the system so that I may proceed with the analysis.",
+  "ask_user": [
+    "Please provide the confirmed court hearing date (not present in available documents)."
+  ],
+  "plan": [
+    {
+      "id": "t1",
+      "goal": "Read the petition document to extract key facts and claims.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t2",
+      "goal": "Read the response document to extract key facts and counter-arguments.",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "t3",
+      "goal": "Identify the hearing date and procedural status from the petition and response.",
+      "allowed_tools": [
+        "search_story_documents"
+      ],
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "id": "synthesize",
+      "goal": "Synthesize the brief, identify missing evidence, and outline next steps.",
+      "allowed_tools": [],
+      "depends_on": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    {
+      "id": "t4",
+      "goal": "Analyze Horizon's corrected reply (matter-a-response:v2) and the client preparation meeting (matter-a-meeting:v2).",
+      "allowed_tools": [
+        "get_story_document"
+      ],
+      "depends_on": []
+    }
+  ],
+  "replan_log": [
+    {
+      "event": "adaptive_replan",
+      "reason": "New documents (Horizon's corrected reply and client preparation meeting) have been provided, requiring analysis and integration into the synthesis process.",
+      "added_docs": [
+        [
+          "matter-a-response",
+          "v2"
+        ],
+        [
+          "matter-a-meeting",
+          "v2"
+        ]
+      ]
+    }
+  ],
+  "task_intervals": [
+    {
+      "task_id": "t1",
+      "start_s": 3.3306,
+      "end_s": 22.3821,
+      "depends_on": []
+    },
+    {
+      "task_id": "t2",
+      "start_s": 3.3309,
+      "end_s": 50.6652,
+      "depends_on": []
+    },
+    {
+      "task_id": "t4",
+      "start_s": 51.4554,
+      "end_s": 93.7663,
+      "depends_on": []
+    },
+    {
+      "task_id": "t3",
+      "start_s": 51.4548,
+      "end_s": 95.0799,
+      "depends_on": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "task_id": "synthesize",
+      "start_s": 95.081,
+      "end_s": 177.4129,
+      "depends_on": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    }
+  ],
+  "tool_history": [
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-petition:v1",
+        "version": "1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t2",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "1",
+        "document_id": "matter-a-response:v1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t1",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-petition:v1",
+        "version": "1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t1",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-response:v1",
+        "version": "1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t4",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-response:v2",
+        "version": "1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t4",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-meeting:v2",
+        "version": "1"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t3",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "hearing date petition response"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t3",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "hearing date"
+      },
+      "ok": true
+    },
+    {
+      "task_id": "t4",
+      "tool": "get_story_document",
+      "arguments": {
+        "version": "2",
+        "document_id": "matter-a-response:v2"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t4",
+      "tool": "get_story_document",
+      "arguments": {
+        "document_id": "matter-a-meeting:v2",
+        "version": "2"
+      },
+      "ok": false
+    },
+    {
+      "task_id": "t3",
+      "tool": "search_story_documents",
+      "arguments": {
+        "query": "meeting transcript hearing date"
+      },
+      "ok": true
+    }
+  ],
+  "seen_court_doc_ids": [],
+  "execution_errors": 8,
+  "final_available_docs": [
+    "matter-a-meeting:v2",
+    "matter-a-petition:v1",
+    "matter-a-response:v1",
+    "matter-a-response:v2"
+  ],
+  "usage": {
+    "model_calls": 15,
+    "input_tokens": 10630,
+    "output_tokens": 1272,
+    "elapsed_seconds": 177.413,
+    "cost_usd": 0.0,
+    "failed_calls": 7,
+    "retries": 7,
+    "cache_hits": 0,
+    "tool_calls": 11
+  },
+  "infrastructure_failure": false,
+  "status": "final_rerun",
+  "scores": {
+    "task_success": 0.0,
+    "facts_hit": 1,
+    "facts_total": 5,
+    "forbidden_hits": [],
+    "asked_ok": true,
+    "cited_ids": [],
+    "invalid_citations": [],
+    "capability_precision": 1.0,
+    "capability_recall": 0.6667,
+    "unnecessary_tools_used": [],
+    "planning_errors": 8,
+    "execution_errors": 8,
+    "redundant_execution": 2,
+    "parallel_overlaps": [
+      [
+        "t1",
+        "t2"
+      ],
+      [
+        "t4",
+        "t3"
+      ]
+    ]
+  }
+}
